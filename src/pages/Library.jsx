@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { PiPlayFill, PiPlus } from "react-icons/pi";
+import SavedVerses from "../components/library/SavedVerses";
 import TrackRow from "../components/library/TrackRow";
 import Avatar from "../components/ui/Avatar";
 import { Button } from "../components/ui/Button";
@@ -11,7 +12,7 @@ import PageHead from "../components/ui/PageHead";
 import { useSeo } from "../hooks/useSeo";
 import { useSuwar } from "../hooks/useQuran";
 import { useT } from "../i18n/useT";
-import { accountsEnabled } from "../services/firebase";
+import { accountsEnabled } from "../services/supabase";
 import { libraryCreated, libraryDeleted, libraryRenamed, selectLibraries } from "../store/librarySlice";
 import { playTrack } from "../store/playerSlice";
 import { NavLink } from "../components/ui/Link";
@@ -51,6 +52,9 @@ const NameDialog = ({ open, initial = "", title, action, onSave, onClose }) => {
   );
 };
 
+// Beside the libraries people make: what was played lately, and the verses they kept.
+const EXTRA = ["recent", "verses"];
+
 const Library = () => {
   const { libraryId } = useParams();
   const { t } = useT();
@@ -60,13 +64,17 @@ const Library = () => {
   const user = useSelector((s) => s.auth.user);
   const { suwar } = useSuwar();
   const [dialog, setDialog] = useState(null); // "new" | "rename" | "delete"
-  const library = libraries.find((l) => l.id === libraryId);
+  const history = useSelector((s) => s.player.history);
+  const extra = EXTRA.find((id) => id === libraryId);
+  const library = extra ? { id: extra, type: "extra", items: extra === "recent" ? history.map((h) => h.track) : [] } : libraries.find((l) => l.id === libraryId);
   useSeo({ title: t("library"), noindex: true });
 
   if (!libraryId) return <Navigate to="/library/favorites" replace />;
   if (!library) return <Message title={t("noSuchLibrary")} action={<Button to="/library/favorites">{t("library")}</Button>} />;
 
-  const nameOf = (l) => (l.type === "system" ? t("favorites") : l.name);
+  const nameOf = (l) => (l.type === "system" ? t("favorites") : l.type === "extra" ? t(l.id === "recent" ? "recent" : "savedVerses") : l.name);
+  const [favorites, ...made] = libraries;
+  const tabs = [favorites, ...EXTRA.map((id) => ({ id, type: "extra" })), ...made];
   const surahName = (track) => suwar.find((s) => String(s.id) === String(track.surahId))?.name ?? track.name;
   const { items } = library;
 
@@ -78,7 +86,7 @@ const Library = () => {
         </Button>
       </PageHead>
       <nav aria-label={t("library")} className="flex gap-2 overflow-x-auto pb-4">
-        {libraries.map((l) => (
+        {tabs.map((l) => (
           <NavLink
             key={l.id}
             to={`/library/${l.id}`}
@@ -94,7 +102,7 @@ const Library = () => {
       <section aria-label={nameOf(library)} className="border-t border-line pt-4">
         {(items.length > 0 || library.type === "user") && (
           <div className="flex flex-wrap gap-2 pb-2">
-            {items.length > 0 && (
+            {items.length > 0 && !extra && (
               <Button onClick={() => dispatch(playTrack({ track: items[0], queue: items }))}>
                 <PiPlayFill /> {t("playAll")}
               </Button>
@@ -111,7 +119,9 @@ const Library = () => {
             )}
           </div>
         )}
-        {items.length ? (
+        {extra === "verses" ? (
+          <SavedVerses suwar={suwar} />
+        ) : items.length ? (
           <ul className="max-w-4xl">
             {items.map((track) => (
               <TrackRow
@@ -126,7 +136,7 @@ const Library = () => {
           </ul>
         ) : (
           <Message action={<Button to="/reciters">{t("browseReciters")}</Button>}>
-            {t(library.type === "system" ? "emptyFavorites" : "emptyLibrary")}
+            {t(extra ? "emptyRecent" : library.type === "system" ? "emptyFavorites" : "emptyLibrary")}
           </Message>
         )}
       </section>

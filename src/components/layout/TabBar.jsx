@@ -8,7 +8,7 @@ const TabBar = () => {
   const { pathname } = useLocation();
   return (
     <nav aria-label={t("mainNav")} className="grid grid-cols-5 border-t border-line bg-ground pb-[env(safe-area-inset-bottom)] md:hidden">
-      {nav.map(({ to, key, Icon, end, also }) => (
+      {nav.filter((n) => !n.wide).map(({ to, key, Icon, end, also }) => (
         <NavLink
           key={key}
           to={to}

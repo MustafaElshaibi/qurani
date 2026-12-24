@@ -3,7 +3,7 @@ import { readJSON } from "../lib/storage";
 
 const FAVORITES = "favorites";
 
-// Saved shape (localStorage and Firestore) is unchanged: { userLibraries, favoritesItems }.
+// Shape in localStorage, unchanged since the first version: { userLibraries, favoritesItems }.
 export const fromSaved = (saved) => ({
   libraries: [
     { id: FAVORITES, type: "system", name: "Favorites", items: saved?.favoritesItems ?? [] },
@@ -29,7 +29,7 @@ const slice = createSlice({
       const lib = find(state, libraryId);
       if (!lib) return;
       const i = lib.items.findIndex((t) => t.id === track.id);
-      if (i === -1) lib.items.push(track);
+      if (i === -1) lib.items.push({ ...track, savedAt: new Date().toISOString() });
       else lib.items.splice(i, 1);
     },
     libraryCreated: {

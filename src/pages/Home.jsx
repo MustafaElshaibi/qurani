@@ -1,17 +1,18 @@
 import { useDispatch, useSelector } from "react-redux";
-import { PiBookOpen, PiPlayFill } from "react-icons/pi";
+import { PiBookOpen, PiBroadcast, PiFlag, PiPlayFill } from "react-icons/pi";
 import HomeHero from "../components/quran/HomeHero";
 import SurahRow from "../components/quran/SurahRow";
 import ReciterCard from "../components/reciters/ReciterCard";
 import AdSlot from "../components/ui/AdSlot";
 import { LoadError, SkeletonRows } from "../components/ui/Message";
-import { useReciters, useSuwar } from "../hooks/useQuran";
+import { useReciterProfiles, useReciters, useSuwar } from "../hooks/useQuran";
+import { useKhatma } from "../hooks/useStudy";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { playTrack } from "../store/playerSlice";
 import { Link } from "../components/ui/Link";
 
-const WELL_KNOWN = [102, 54, 51, 5, 92, 81, 253, 20, 201, 40, 307];
+const WELL_KNOWN = [102, 54, 51, 123, 112, 92, 118, 5, 31, 30, 81, 253];
 const OFTEN_READ = [18, 36, 55, 56, 67, 1];
 
 const SectionHead = ({ title, to, more }) => (
@@ -27,14 +28,14 @@ const Resume = ({ suwar }) => {
   const { t } = useT();
   const dispatch = useDispatch();
   const lastRead = useSelector((s) => s.settings.lastRead);
-  const last = useSelector((s) => s.player.last);
+  const last = useSelector((s) => s.player.history[0]?.track);
+  const plan = useKhatma();
   const playing = useSelector((s) => Boolean(s.player.current));
   const read = lastRead && suwar.find((s) => s.id === lastRead.surah);
   const heard = !playing && last;
-  if (!read && !heard) return null;
   const card = "flex w-full min-h-18 items-center gap-4 rounded-2xl bg-surface p-4 text-start hover:bg-sunken";
   return (
-    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+    <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {read && (
         <Link to={`/surah/${read.id}`} className={card}>
           <PiBookOpen className="shrink-0 text-2xl text-teal" />
@@ -57,6 +58,22 @@ const Resume = ({ suwar }) => {
           </span>
         </button>
       )}
+      <Link to="/plan" className={card}>
+        <PiFlag className="shrink-0 text-2xl text-teal" />
+        <span>
+          <span className="block text-sm text-muted">{t("plan")}</span>
+          <span className="font-medium">
+            {!plan ? t("planInvite") : plan.finished ? t("khatmaDone") : plan.done ? t("todayDone") : t("todayPages", { a: plan.from, b: plan.until })}
+          </span>
+        </span>
+      </Link>
+      <Link to="/live" className={card}>
+        <PiBroadcast className="shrink-0 text-2xl text-teal" />
+        <span>
+          <span className="block text-sm text-muted">{t("live")}</span>
+          <span className="font-medium">{t("liveTitle")}</span>
+        </span>
+      </Link>
     </div>
   );
 };
@@ -72,6 +89,12 @@ const Home = () => {
       ? "اقرأ القرآن الكريم واستمع إليه بأصوات أشهر القرّاء، مع تتبّع الآيات أثناء التلاوة."
       : "Read the Qur’an and listen to well-known reciters, with each verse marked as it is recited.",
   });
+
+  const profiles = useReciterProfiles();
+  const chosen = Object.values(profiles)
+    .filter((p) => p.featured !== null)
+    .sort((a, b) => a.featured - b.featured)
+    .map((p) => p.reciter_id);
 
   const pick = (ids, list) => ids.map((id) => list.find((x) => x.id === id)).filter(Boolean);
 
@@ -101,7 +124,7 @@ const Home = () => {
               <LoadError onRetry={refetchReciters} />
             ) : (
               <ul className="-mx-2 grid gap-1 sm:grid-cols-2">
-                {pick(WELL_KNOWN, reciters).map((r) => (
+                {pick([...new Set([...chosen, ...WELL_KNOWN])].slice(0, 12), reciters).map((r) => (
                   <ReciterCard key={r.id} reciter={r} />
                 ))}
               </ul>

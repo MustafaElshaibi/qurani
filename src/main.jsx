@@ -6,7 +6,7 @@ import "./index.css";
 import App from "./App";
 import { store } from "./store";
 
-// Earlier versions kept the sign-in token in a readable cookie. Firebase keeps it now.
+// Earlier versions kept the sign-in token in a readable cookie.
 document.cookie = "auth-token=; Max-Age=0; path=/";
 
 // App holds the routes itself; this kind of router is what animates the change between them.

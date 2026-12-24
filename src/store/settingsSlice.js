@@ -13,6 +13,7 @@ const slice = createSlice({
     reading: saved.reading ?? null, // what stands under each verse; null follows the language
     layout: saved.layout ?? null, // verses | pages; null follows the language
     autoplay: saved.autoplay ?? true,
+    rate: saved.rate ?? 1, // speed of recitation
     reciter: saved.reciter ?? null, // { reciterId, moshafId } last chosen
     lastRead: saved.lastRead ?? null, // { surah, verse }
   },

@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery, retry } from "@reduxjs/toolkit/query/react";
 import { READING, plainTranslation } from "../lib/quran";
+import { publicHeaders, reciterPhoto, restUrl } from "./supabase";
 
 // Phones lose the network for a moment all the time, so a request that never arrived, or that the
 // server failed on, is sent once more. An answer such as "not found" is final.
@@ -58,6 +59,33 @@ export const timingApi = createApi({
       query: ({ code, surah }) => `/recitations/${encodeURIComponent(code)}/surahs/${surah}/word-timings`,
       transformResponse: (r) =>
         r.data.words.map(([ayah, word, start, end]) => ({ ayah, word, start, end })).sort((x, y) => x.start - y.start),
+    }),
+  }),
+});
+
+// Every recitation is kept on a second server too. Asked for only when the first one fails.
+export const spareAddress = async (code, surah) => {
+  if (!code) return null;
+  const res = await fetch(`https://api.mp3quran.net/v4/recitations/${encodeURIComponent(code)}`);
+  if (!res.ok) return null;
+  const base = (await res.json()).data?.audio?.base;
+  return base ? `${base}${String(surah).padStart(3, "0")}.mp3` : null;
+};
+
+// This site's own database: photos of reciters with their credits, and which ones to show first.
+export const siteApi = createApi({
+  reducerPath: "siteApi",
+  keepUnusedDataFor: 3600,
+  baseQuery: from(restUrl ?? "/"),
+  tagTypes: ["Reciters"],
+  endpoints: (b) => ({
+    getReciterProfiles: b.query({
+      query: () => ({
+        url: "/reciter_profiles?select=reciter_id,photo_path,photo_focus,photo_author,photo_license,photo_license_url,photo_source,featured,hidden",
+        headers: publicHeaders,
+      }),
+      transformResponse: (rows) => Object.fromEntries(rows.map((r) => [r.reciter_id, { ...r, photo: reciterPhoto(r.photo_path) }])),
+      providesTags: ["Reciters"],
     }),
   }),
 });
@@ -139,5 +167,6 @@ export const {
   useGetTimingQuery,
   useGetLiveTvQuery,
 } = quranApi;
+export const { useGetReciterProfilesQuery } = siteApi;
 export const { useGetVerseTimesQuery, useGetWordTimesQuery } = timingApi;
 export const { useGetVersesQuery, useGetMeaningsQuery, useGetTranslationsQuery, useSearchVersesQuery } = textApi;

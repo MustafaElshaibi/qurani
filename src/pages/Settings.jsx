@@ -9,7 +9,8 @@ import { useReading } from "../hooks/useReading";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { toast } from "../lib/toast";
-import { historyCleared } from "../store/playerSlice";
+import { historyReplaced } from "../store/playerSlice";
+import { RATES } from "../lib/quran";
 import { settingsChanged } from "../store/settingsSlice";
 
 const Section = ({ title, children }) => (
@@ -49,7 +50,7 @@ const Switch = ({ label, checked, onChange }) => (
 );
 
 const Settings = () => {
-  const { t } = useT();
+  const { t, num } = useT();
   const dispatch = useDispatch();
   const s = useSelector((state) => state.settings);
   const [confirming, setConfirming] = useState(false);
@@ -115,6 +116,7 @@ const Settings = () => {
           </div>
         </Section>
         <Section title={t("listening")}>
+          <Choice legend={t("speed")} name="rate" value={s.rate} onChange={(rate) => set({ rate })} options={RATES.map((r) => [r, `${num(r)}×`])} />
           <Switch label={t("autoplay")} checked={s.autoplay} onChange={(autoplay) => set({ autoplay })} />
         </Section>
         {install && (
@@ -141,7 +143,7 @@ const Settings = () => {
         action={t("clear")}
         onClose={() => setConfirming(false)}
         onConfirm={() => {
-          dispatch(historyCleared());
+          dispatch(historyReplaced([]));
           set({ lastRead: null });
           toast(t("cleared"));
         }}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useParams } from "react-router-dom";
 import { PiPlayFill } from "react-icons/pi";
@@ -7,55 +7,42 @@ import Avatar from "../components/ui/Avatar";
 import { Button } from "../components/ui/Button";
 import Medallion from "../components/ui/Medallion";
 import { LoadError, Message, SkeletonRows } from "../components/ui/Message";
-import { useReciters, useSuwar } from "../hooks/useQuran";
+import { useReciterProfiles, useReciters, useSuwar } from "../hooks/useQuran";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { buildTrack, defaultMoshaf, surahIds } from "../lib/quran";
-import { countVisit, countryName, getFullInfo } from "../services/reciterInfo";
 import { playTrack } from "../store/playerSlice";
 
-const VISIT_AFTER = 5000;
-
-// Photo, description and visit count, all optional.
-const useProfile = (reciter, lang) => {
-  const [info, setInfo] = useState(null);
-  const [visits, setVisits] = useState(null);
-  const id = reciter?.id;
-  useEffect(() => {
-    if (!id) return;
-    let live = true;
-    setInfo(null);
-    setVisits(null);
-    getFullInfo(reciter, lang).then((x) => live && setInfo(x ?? {}));
-    const timer = setTimeout(() => countVisit(reciter).then((n) => live && setVisits(n)), VISIT_AFTER);
-    return () => {
-      live = false;
-      clearTimeout(timer);
-    };
-    // The profile belongs to the reciter, not to the language or a new copy of the object.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
-  return { info, visits };
-};
-
-// The address comes from a web search, so only plain https links are shown.
-const sourceHost = (url) => {
-  try {
-    const u = new URL(url);
-    return u.protocol === "https:" ? u.hostname.replace(/^www\./, "") : null;
-  } catch {
-    return null;
-  }
+// Who took the photo and on what terms, with a link to where it came from.
+const PhotoCredit = ({ profile }) => {
+  const { t } = useT();
+  if (!profile?.photo) return null;
+  const link = "underline decoration-sky/40 underline-offset-2 hover:decoration-current";
+  return (
+    <p className="mt-3 text-xs text-sky/80">
+      <a href={profile.photo_source} target="_blank" rel="noreferrer" className={link}>
+        {t("photoBy", { name: profile.photo_author || t("unknownAuthor") })}
+      </a>
+      {t("comma")}
+      {profile.photo_license_url ? (
+        <a href={profile.photo_license_url} target="_blank" rel="noreferrer license" className={link}>
+          {profile.photo_license}
+        </a>
+      ) : (
+        profile.photo_license
+      )}
+    </p>
+  );
 };
 
 const Reciter = () => {
   const { reciterId } = useParams();
-  const { t, lang, isArabic } = useT();
+  const { t, isArabic } = useT();
   const dispatch = useDispatch();
   const { reciters, isLoading, isError, refetch } = useReciters();
   const { suwar } = useSuwar();
   const reciter = reciters.find((r) => r.id === Number(reciterId));
-  const { info, visits } = useProfile(reciter, lang);
+  const profile = useReciterProfiles()[reciterId];
   const [moshafId, setMoshafId] = useState(null);
   const moshaf = reciter?.moshaf.find((m) => m.id === moshafId) ?? defaultMoshaf(reciter);
 
@@ -72,9 +59,7 @@ const Reciter = () => {
     title: reciter?.name,
     path: `/reciter/${reciterId}`,
     description:
-      reciter &&
-      (info?.description?.slice(0, 150) ||
-        (isArabic ? `استمع إلى القرآن الكريم بصوت ${reciter.name}.` : `Listen to the Qur'an recited by ${reciter.name}.`)),
+      reciter && (isArabic ? `استمع إلى القرآن الكريم بصوت ${reciter.name}.` : `Listen to the Qur'an recited by ${reciter.name}.`),
   });
 
   if (isError) return <LoadError onRetry={refetch} />;
@@ -86,29 +71,20 @@ const Reciter = () => {
     );
   if (!reciter) return <Message title={t("noSuchReciter")} action={<Button to="/reciters">{t("allReciters")}</Button>} />;
 
-  const host = sourceHost(info?.url);
-  const facts = [info?.country && countryName(info.country, lang), visits && t("visits", { n: visits })].filter(Boolean);
+  const recordings = reciter.moshaf.reduce((n, m) => n + surahIds(m).length, 0);
+  const facts = [t("recitationCount", { n: reciter.moshaf.length }), t("recordingCount", { n: recordings })];
 
   return (
     <article>
       <header className="bg-lapis text-white">
         <div className="shell flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:gap-8">
           <span className="inline-grid shrink-0 rounded-full" style={{ viewTransitionName: "reciter-photo" }}>
-            <Avatar reciter={reciter} src={info ? (info.img ?? null) : null} className="size-32 text-5xl sm:size-40" />
+            <Avatar reciter={reciter} className="size-32 sm:size-40" />
           </span>
           <div className="min-w-0">
             <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">{reciter.name}</h1>
-            <p className="mt-1 text-sky">{facts.join(t("comma")) || "\u00a0"}</p>
-            {info?.description && (
-              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-sky">
-                {info.description}{" "}
-                {host && (
-                  <a href={info.url} target="_blank" rel="noreferrer nofollow" className="underline">
-                    {t("aboutSource")}: {host}
-                  </a>
-                )}
-              </p>
-            )}
+            <p className="mt-1 text-sky">{facts.join(t("comma"))}</p>
+            <PhotoCredit profile={profile} />
           </div>
         </div>
       </header>

@@ -1,5 +1,5 @@
 // Makes the app open without a connection, and keeps surahs that were already read available.
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = `shell-${VERSION}`;
 const DATA = `data-${VERSION}`;
 
@@ -43,6 +43,18 @@ const data = async (event) => {
   return saved;
 };
 
+// Reciter photos and credits: the newest version when online, so an editor sees a change at once.
+const newest = async (request) => {
+  try {
+    return await put(DATA, request, await fetch(request));
+  } catch {
+    return (await caches.match(request)) ?? Response.error();
+  }
+};
+// Only what anyone may see. Nothing from a person's account is ever kept here.
+const isSite = ({ hostname, pathname }) => hostname.endsWith(".supabase.co") && pathname === "/rest/v1/reciter_profiles";
+const isPhoto = ({ hostname, pathname }) => hostname.endsWith(".supabase.co") && pathname.startsWith("/storage/v1/object/public/reciters/");
+
 // Searches are left out: each one is different, and they would only pile up.
 const isData = ({ hostname, pathname }) =>
   hostname === "api.mp3quran.net" ||
@@ -56,6 +68,10 @@ self.addEventListener("fetch", (event) => {
   if (url.origin === location.origin) {
     if (request.mode === "navigate") event.respondWith(page(request));
     else if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/quranLogo")) event.respondWith(asset(request));
+  } else if (isSite(url)) {
+    event.respondWith(newest(request));
+  } else if (isPhoto(url)) {
+    event.respondWith(asset(request));
   } else if (isData(url)) {
     event.respondWith(data(event));
   }

@@ -3,6 +3,7 @@ import { PiCopy } from "react-icons/pi";
 import { useT } from "../../i18n/useT";
 import { toast } from "../../lib/toast";
 import { IconButton } from "../ui/Button";
+import SaveVerse from "./SaveVerse";
 import VerseNumber from "./VerseNumber";
 import VerseText from "./VerseText";
 
@@ -49,9 +50,16 @@ const Verse = memo(({ verse, surah, active, marked, word, meaning, about, onPlay
           )}
           {verse.sajdah && <p className="mt-2 text-sm font-medium text-teal">{t("sajdah")}</p>}
         </div>
-        <IconButton label={t("copyVerse", { n: verse.number })} onClick={copy} className="-my-2 text-muted sm:opacity-0 sm:group-hover/verse:opacity-100 sm:focus-visible:opacity-100">
+        <span className="-my-2 -me-2 flex">
+        <SaveVerse
+          verse={verse.key}
+          name={t("atVerse", { name: surah.name, n: verse.number })}
+          className="text-muted sm:opacity-0 sm:group-hover/verse:opacity-100 sm:focus-visible:opacity-100"
+        />
+        <IconButton label={t("copyVerse", { n: verse.number })} onClick={copy} className="text-muted sm:opacity-0 sm:group-hover/verse:opacity-100 sm:focus-visible:opacity-100">
           <PiCopy className="text-lg" />
         </IconButton>
+        </span>
       </div>
     </li>
   );

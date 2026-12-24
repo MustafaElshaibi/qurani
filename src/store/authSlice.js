@@ -1,53 +1,59 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { accountsEnabled, loadAuth } from "../services/firebase";
+import { accountsEnabled, loadClient } from "../services/supabase";
 
-const toUser = (u) =>
-  u && {
-    uid: u.uid,
-    email: u.email,
-    displayName: u.displayName,
-    emailVerified: u.emailVerified,
-    photoURL: u.photoURL,
-    createdAt: u.metadata?.creationTime ?? null,
-  };
-
-// Error codes the sign-in pages have words for; anything else reads as "generic".
+// Error codes the account pages have words for; anything else reads as "generic".
 const KNOWN = {
-  "auth/invalid-credential": "badLogin",
-  "auth/user-not-found": "badLogin",
-  "auth/wrong-password": "badLogin",
-  "auth/invalid-email": "badEmail",
-  "auth/email-already-in-use": "emailTaken",
-  "auth/weak-password": "weakPassword",
-  "auth/too-many-requests": "tooMany",
-  "auth/network-request-failed": "offline",
-  "auth/popup-blocked": "popupBlocked",
-  "auth/account-exists-with-different-credential": "otherProvider",
+  invalid_credentials: "badLogin",
+  email_not_confirmed: "notConfirmed",
+  email_exists: "emailTaken",
+  user_already_exists: "emailTaken",
+  email_address_invalid: "badEmail",
+  email_address_not_authorized: "mailOff",
+  weak_password: "weakPassword",
+  same_password: "samePassword",
+  over_request_rate_limit: "tooMany",
+  over_email_send_rate_limit: "tooMany",
+  otp_expired: "linkExpired",
+  signup_disabled: "signUpOff",
+  provider_disabled: "generic",
 };
-const CANCELLED = ["auth/popup-closed-by-user", "auth/cancelled-popup-request"];
+const reason = (e) => {
+  if (e.name === "AuthRetryableFetchError" || e instanceof TypeError) return "offline";
+  if (/not authorized/i.test(e.message ?? "")) return "mailOff";
+  return KNOWN[e.code] ?? "generic";
+};
 
 const thunk = (name, run) =>
   createAsyncThunk(`auth/${name}`, async (arg, { rejectWithValue }) => {
     try {
-      const { auth, sdk } = await loadAuth();
-      return toUser((await run(auth, sdk, arg))?.user) ?? null;
+      const { data, error } = await run((await loadClient()).auth, arg);
+      if (error) throw error;
+      return data;
     } catch (e) {
-      return rejectWithValue(CANCELLED.includes(e.code) ? null : (KNOWN[e.code] ?? "generic"));
+      return rejectWithValue(reason(e));
     }
   });
 
-export const loginWithEmail = thunk("login", (auth, sdk, { email, password }) =>
-  sdk.signInWithEmailAndPassword(auth, email, password),
-);
-export const registerWithEmail = thunk("register", (auth, sdk, { email, password }) =>
-  sdk.createUserWithEmailAndPassword(auth, email, password),
-);
-export const loginWithProvider = thunk("provider", (auth, sdk, provider) =>
-  sdk.signInWithPopup(auth, provider === "facebook" ? new sdk.FacebookAuthProvider() : new sdk.GoogleAuthProvider()),
-);
-export const resetPassword = thunk("reset", (auth, sdk, email) => sdk.sendPasswordResetEmail(auth, email));
+const here = (path) => location.origin + path;
 
-const attempts = [loginWithEmail, registerWithEmail, loginWithProvider, resetPassword];
+export const loginWithEmail = thunk("login", (auth, { email, password }) => auth.signInWithPassword({ email, password }));
+export const registerWithEmail = thunk("register", async (auth, { name, email, password }) => {
+  const { data, error } = await auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: here("/") } });
+  return { data: { signedIn: Boolean(data?.session) }, error };
+});
+export const loginWithGoogle = thunk("google", (auth) => auth.signInWithOAuth({ provider: "google", options: { redirectTo: here("/") } }));
+// The answer is the same whether or not the address has an account.
+export const resetPassword = thunk("reset", (auth, email) => auth.resetPasswordForEmail(email, { redirectTo: here("/reset-password") }));
+export const choosePassword = thunk("password", async (auth, password) => {
+  const { error } = await auth.updateUser({ password });
+  return { data: null, error };
+});
+export const confirmLink = thunk("confirm", async (auth, { token_hash, type }) => {
+  const { error } = await auth.verifyOtp({ token_hash, type });
+  return { data: null, error };
+});
+
+const attempts = [loginWithEmail, registerWithEmail, loginWithGoogle, resetPassword, choosePassword, confirmLink];
 const ended = (kind) => (action) => attempts.some((t) => t[kind].match(action));
 
 const slice = createSlice({
@@ -73,7 +79,7 @@ const slice = createSlice({
       })
       .addMatcher(ended("rejected"), (s, { payload }) => {
         s.busy = false;
-        s.error = payload ?? null;
+        s.error = payload ?? "generic";
       });
   },
 });
@@ -81,7 +87,6 @@ const slice = createSlice({
 export const { userChanged, errorCleared } = slice.actions;
 export default slice.reducer;
 
-export const watchAuth = async (onChange) => {
-  const { auth, sdk } = await loadAuth();
-  sdk.onAuthStateChanged(auth, (u) => onChange(toUser(u)));
-};
+// What the interface shows. The database checks roles again on every request.
+export const canEdit = (user) => Boolean(user?.roles.length);
+export const isAdmin = (user) => Boolean(user?.roles.includes("admin"));

@@ -23,12 +23,14 @@ const ReadingPane = ({ surah, track }) => {
   const { t, lang } = useT();
   const dispatch = useDispatch();
   const [params] = useSearchParams();
-  const asked = Number(params.get("v")) || null;
   const { verseSize, lastRead } = useSelector((s) => s.settings);
   const { reading, layout } = useReading();
   const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
 
   const { data: verses, isError, refetch } = useGetVersesQuery(surah.id);
+  // The address can name a verse (?v=255) or a page of the mushaf (?p=42).
+  const page = Number(params.get("p")) || null;
+  const asked = Number(params.get("v")) || (page && verses?.find((v) => v.page >= page)?.number) || null;
   const { data: opening } = useGetVersesQuery(FATIHAH);
   const showMeanings = layout === "verses" && reading !== READING.none;
   const meanings = useGetMeaningsQuery({ surah: surah.id, count: verses?.length, reading }, { skip: !showMeanings || !verses });

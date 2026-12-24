@@ -2,6 +2,7 @@
 
 export const TOTAL_PAGES = 604;
 export const HAFS = 1;
+export const RATES = [0.75, 1, 1.25, 1.5, 2]; // speeds of recitation offered
 
 // What stands under each verse: nothing, a translation ("tr:") or a tafsir ("taf:").
 export const READING = { none: "none", saheeh: "tr:1947", muyassar: "taf:2012" };
@@ -194,3 +195,37 @@ export const defaultMoshaf = (reciter, surahId) => {
   const usable = (reciter?.moshaf ?? []).filter((m) => !surahId || hasSurah(m, surahId));
   return usable.find((m) => /murattal|مرتل/i.test(m.name)) ?? usable[0] ?? null;
 };
+
+// Repeating verses: every verse `each` times, then the passage again until `rounds` are done.
+export const nextStep = ({ index, pass, round }, { count, each, rounds }) => {
+  if (pass < each) return { index, pass: pass + 1, round };
+  if (index + 1 < count) return { index: index + 1, pass: 1, round };
+  return round < rounds ? { index: 0, pass: 1, round: round + 1 } : null;
+};
+
+// The verses from `from` to `to` as stretches of the recording, in seconds.
+export const segmentsOf = (timings, from, to) =>
+  timings
+    .filter((t) => t.ayah >= from && t.ayah <= to && t.end_time > t.start_time)
+    .map((t) => ({ verse: t.ayah, start: t.start_time / 1000, end: t.end_time / 1000 }));
+
+// "Rewayat Hafs A'n Assem - Murattal": the riwayah, then the way it is recited.
+export const styleOf = (moshaf) => {
+  const style = moshaf.name.split(" - ").slice(1).join(" - ") || moshaf.name;
+  if (/mo'?ja?w+ad|مجو/i.test(style)) return "mujawwad";
+  if (/mo['’]?a?l+im|معلم/i.test(style)) return "teaching";
+  return "murattal";
+};
+export const riwayahName = (moshaf) => moshaf.name.split(" - ")[0].replace(/^(rewayat|رواية)\s+/i, "").trim();
+
+// Reciters with at least one recitation that fits every filter at once.
+export const filterReciters = (reciters, { query = "", riwayah = null, style = null, complete = false, photos = null }) =>
+  reciters.filter(
+    (r) =>
+      matches(query, r.name) &&
+      (!photos || photos.has(r.id)) &&
+      ((!riwayah && !style && !complete) ||
+        r.moshaf.some(
+          (m) => (!riwayah || m.rewaya_id === riwayah) && (!style || styleOf(m) === style) && (!complete || surahIds(m).length === 114),
+        )),
+  );

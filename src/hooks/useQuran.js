@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   useGetAllRecitersQuery,
+  useGetReciterProfilesQuery,
   useGetSuwarQuery,
   useGetTimingQuery,
   useGetTimingReadsQuery,
@@ -9,6 +10,7 @@ import {
   useGetWordTimesQuery,
 } from "../services/api";
 import { HAFS, buildTrack, defaultMoshaf, findTimingRead, hasSurah, recitationCode } from "../lib/quran";
+import { accountsEnabled } from "../services/supabase";
 import { settingsChanged } from "../store/settingsSlice";
 
 const FIRST_CHOICE = 102; // Maher Al Meaqli, until the listener picks someone
@@ -25,10 +27,19 @@ export const useSuwar = () => {
   return { suwar, isLoading: main.isLoading, isError: main.isError, refetch: main.refetch };
 };
 
-export const useReciters = () => {
+// Photos and credits from this site's own database, by reciter id. Without it, letters stand in.
+const NONE = {};
+export const useReciterProfiles = () => useGetReciterProfilesQuery(undefined, { skip: !accountsEnabled }).data ?? NONE;
+
+export const useReciters = ({ withHidden = false } = {}) => {
   const lang = useSelector((s) => s.settings.lang);
-  const { data = [], isLoading, isError, refetch } = useGetAllRecitersQuery(lang);
-  return { reciters: data, isLoading, isError, refetch };
+  const { data, isLoading, isError, refetch } = useGetAllRecitersQuery(lang);
+  const profiles = useReciterProfiles();
+  const reciters = useMemo(
+    () => (data ?? []).map((r) => ({ ...r, name: r.name.trim() })).filter((r) => withHidden || !profiles[r.id]?.hidden),
+    [data, profiles, withHidden],
+  );
+  return { reciters, isLoading, isError, refetch };
 };
 
 // Which recitation to use for a surah, and how to change it.

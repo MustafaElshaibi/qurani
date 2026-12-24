@@ -12,10 +12,10 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.0",
+    "@supabase/supabase-js": "2.121.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
-    "firebase": "^11.6.0",
     "hls.js": "^1.7.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

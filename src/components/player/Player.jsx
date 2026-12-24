@@ -33,6 +33,7 @@ import TrackMenu from "../library/TrackMenu";
 import Avatar from "../ui/Avatar";
 import { IconButton } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
+import SpeedAndSleep from "./SpeedAndSleep";
 import StarRing from "./StarRing";
 import { Link } from "../ui/Link";
 
@@ -144,13 +145,14 @@ const FullPlayer = ({ open, onClose }) => {
             <PiCaretDown />
           </IconButton>
           <span className="flex">
+            <SpeedAndSleep />
             <FavoriteButton track={current} />
             <TrackMenu track={current} />
           </span>
         </div>
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <StarRing turning={status === "playing"}>
-            <Avatar reciter={current.reciter} className="size-[min(48vw,28dvh)] text-7xl" />
+            <Avatar reciter={current.reciter} className="size-[min(48vw,28dvh)]" />
           </StarRing>
           <Link to={`/surah/${current.surahId}`} onClick={onClose} className="mt-14 font-display text-4xl font-semibold">
             {current.name}
@@ -236,6 +238,7 @@ const Player = () => {
         </div>
         <div className="flex items-center justify-end">
           <Volume />
+          <SpeedAndSleep />
           <TrackMenu track={current} className="text-muted" />
           <IconButton label={t("stop")} onClick={() => dispatch(closePlayer())} className="text-muted">
             <PiX />

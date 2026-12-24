@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { PiCaretLeft, PiCaretRight, PiPauseFill, PiPlayFill } from "react-icons/pi";
 import FavoriteButton from "../components/library/FavoriteButton";
 import TrackMenu from "../components/library/TrackMenu";
 import TrackRow from "../components/library/TrackRow";
+import MemorizePane from "../components/quran/MemorizePane";
 import MushafEdge from "../components/quran/MushafEdge";
 import ReadingPane from "../components/quran/ReadingPane";
 import Avatar from "../components/ui/Avatar";
@@ -88,7 +89,8 @@ const Surah = () => {
   const surah = suwar.find((s) => s.id === Number(surahId));
   const recitation = useRecitation(surah);
   const { track, available } = recitation;
-  const [tab, setTab] = useState("text");
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get("tab") === "memorize" ? "memorize" : "text");
   const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
   const playing = useSelector((s) => Boolean(track) && s.player.current?.id === track.id && isActive(s.player));
 
@@ -112,6 +114,7 @@ const Surah = () => {
   const after = suwar.find((s) => s.id === surah.id + 1);
   const tabs = [
     ["text", t("textTab")],
+    ["memorize", t("memorize")],
     ["reciters", t("recitersTab", { n: available.length })],
   ];
 
@@ -161,7 +164,7 @@ const Surah = () => {
             )}
           </div>
 
-          <div role="tablist" className="mt-6 flex gap-6 border-b border-line">
+          <div role="tablist" className="mt-6 flex gap-5 border-b border-line sm:gap-6">
             {tabs.map(([id, label]) => (
               <button
                 key={id}
@@ -180,6 +183,8 @@ const Surah = () => {
           <div role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
             {tab === "text" ? (
               <ReadingPane key={surah.id} surah={surah} track={track} />
+            ) : tab === "memorize" ? (
+              <MemorizePane key={surah.id} surah={surah} track={track} />
             ) : (
               <RecitersTab surah={surah} available={available} />
             )}

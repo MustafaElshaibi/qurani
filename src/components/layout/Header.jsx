@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { PiGearSix, PiMagnifyingGlass, PiUserCircle } from "react-icons/pi";
 import { useT } from "../../i18n/useT";
-import { accountsEnabled } from "../../services/firebase";
+import { accountsEnabled } from "../../services/supabase";
 import { IconButton } from "../ui/Button";
 import LanguageSwitch from "./LanguageSwitch";
 import SearchDialog from "./SearchDialog";

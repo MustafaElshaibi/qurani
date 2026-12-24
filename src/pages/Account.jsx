@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
-import { FaFacebook } from "react-icons/fa6";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { Button } from "../components/ui/Button";
 import { Message, SkeletonRows } from "../components/ui/Message";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
-import { accountsEnabled } from "../services/firebase";
-import { errorCleared, loginWithEmail, loginWithProvider, registerWithEmail, resetPassword } from "../store/authSlice";
+import { accountsEnabled, loadSignInOptions } from "../services/supabase";
+import { watchAccount } from "../store/accountSync";
+import { choosePassword, confirmLink, errorCleared, loginWithEmail, loginWithGoogle, registerWithEmail, resetPassword } from "../store/authSlice";
+import { toast } from "../lib/toast";
 import { Link } from "../components/ui/Link";
 
 const Field = ({ label, error, hint, id, ...props }) => (
@@ -34,17 +35,18 @@ const Field = ({ label, error, hint, id, ...props }) => (
 );
 
 // Shared frame for sign-in, sign-up and password reset.
-const Frame = ({ title, intro, children }) => {
+const Frame = ({ title, intro, signedIn = false, children }) => {
   const { t } = useT();
   const dispatch = useDispatch();
   const { user, ready } = useSelector((s) => s.auth);
   useSeo({ title, noindex: true });
   useEffect(() => {
     dispatch(errorCleared());
+    if (accountsEnabled) watchAccount().catch(() => {});
   }, [dispatch]);
 
   if (!accountsEnabled) return <Message title={title} action={<Button to="/">{t("goHome")}</Button>}>{t("accountsOff")}</Message>;
-  if (ready && user) return <Navigate to="/" replace />;
+  if (ready && user && !signedIn) return <Navigate to="/" replace />;
   return (
     <div className="shell">
       <div className="mx-auto max-w-sm pt-12">
@@ -56,26 +58,33 @@ const Frame = ({ title, intro, children }) => {
   );
 };
 
-const Providers = () => {
+// Shown only where the project has Google sign-in switched on.
+const Google = () => {
   const { t } = useT();
   const dispatch = useDispatch();
   const busy = useSelector((s) => s.auth.busy);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (accountsEnabled) loadSignInOptions().then((o) => setOn(o.google)).catch(() => {});
+  }, []);
+  if (!on) return null;
   return (
     <>
-      <div className="space-y-3">
-        <Button look="quiet" disabled={busy} className="w-full" onClick={() => dispatch(loginWithProvider("google"))}>
-          <FcGoogle className="text-xl" /> {t("withGoogle")}
-        </Button>
-        <Button look="quiet" disabled={busy} className="w-full" onClick={() => dispatch(loginWithProvider("facebook"))}>
-          <FaFacebook className="text-xl text-[#1877f2]" /> {t("withFacebook")}
-        </Button>
-      </div>
+      <Button look="quiet" disabled={busy} className="w-full" onClick={() => dispatch(loginWithGoogle())}>
+        <FcGoogle className="text-xl" /> {t("withGoogle")}
+      </Button>
       <p className="my-6 flex items-center gap-4 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
         {t("or")}
       </p>
     </>
   );
 };
+
+const Done = ({ children }) => (
+  <p role="status" className="rounded-xl bg-sunken p-4 leading-relaxed">
+    {children}
+  </p>
+);
 
 const Failure = () => {
   const { t } = useT();
@@ -105,7 +114,7 @@ export const Login = () => {
   };
   return (
     <Frame title={t("signIn")} intro={t("signInIntro")}>
-      <Providers />
+      <Google />
       <form onSubmit={submit} noValidate className="space-y-5">
         <Field id="email" type="email" autoComplete="email" label={t("email")} error={emailError} />
         <Field id="password" type="password" autoComplete="current-password" label={t("password")} />
@@ -134,21 +143,32 @@ export const Register = () => {
   const dispatch = useDispatch();
   const busy = useSelector((s) => s.auth.busy);
   const [errors, setErrors] = useState({});
-  const submit = (e) => {
+  const [sentTo, setSentTo] = useState(null);
+  const submit = async (e) => {
     e.preventDefault();
-    const { email, password, confirm } = values(e);
+    const { name, email, password, confirm } = values(e);
     const found = {
+      name: name.trim() ? null : t("nameNeeded"),
       email: validEmail(email) ? null : t("err_badEmail"),
       password: strong(password) ? null : t("passwordRule"),
       confirm: password === confirm ? null : t("passwordMismatch"),
     };
     setErrors(found);
-    if (!Object.values(found).some(Boolean)) dispatch(registerWithEmail({ email, password }));
+    if (Object.values(found).some(Boolean)) return;
+    const result = await dispatch(registerWithEmail({ name: name.trim(), email, password }));
+    if (registerWithEmail.fulfilled.match(result) && !result.payload.signedIn) setSentTo(email);
   };
+  if (sentTo)
+    return (
+      <Frame title={t("checkInbox")}>
+        <Done>{t("confirmSent", { email: sentTo })}</Done>
+      </Frame>
+    );
   return (
     <Frame title={t("register")} intro={t("signInIntro")}>
-      <Providers />
+      <Google />
       <form onSubmit={submit} noValidate className="space-y-5">
+        <Field id="name" dir="auto" autoComplete="name" maxLength={60} label={t("yourName")} error={errors.name} />
         <Field id="email" type="email" autoComplete="email" label={t("email")} error={errors.email} />
         <Field id="password" type="password" autoComplete="new-password" label={t("password")} error={errors.password} hint={t("passwordRule")} />
         <Field id="confirm" type="password" autoComplete="new-password" label={t("confirmPassword")} error={errors.confirm} />
@@ -178,19 +198,12 @@ export const ForgotPassword = () => {
     const { email } = values(e);
     if (!validEmail(email)) return setEmailError(t("err_badEmail"));
     setEmailError(null);
-    // Never reveal whether an email has an account.
-    const result = await dispatch(resetPassword(email));
-    if (resetPassword.fulfilled.match(result) || result.payload === "badLogin") {
-      dispatch(errorCleared());
-      setSent(true);
-    }
+    if (resetPassword.fulfilled.match(await dispatch(resetPassword(email)))) setSent(true);
   };
   return (
     <Frame title={t("resetTitle")} intro={t("resetIntro")}>
       {sent ? (
-        <p role="status" className="rounded-xl bg-sunken p-4">
-          {t("resetSent")}
-        </p>
+        <Done>{t("resetSent")}</Done>
       ) : (
         <form onSubmit={submit} noValidate className="space-y-5">
           <Field id="email" type="email" autoComplete="email" label={t("email")} error={emailError} />
@@ -205,6 +218,81 @@ export const ForgotPassword = () => {
           {t("signIn")}
         </Link>
       </p>
+    </Frame>
+  );
+};
+
+// Where the link in the password email leads. The link itself signs the person in.
+export const ResetPassword = () => {
+  const { t } = useT();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { user, ready, busy } = useSelector((s) => s.auth);
+  const [errors, setErrors] = useState({});
+  const submit = async (e) => {
+    e.preventDefault();
+    const { password, confirm } = values(e);
+    const found = { password: strong(password) ? null : t("passwordRule"), confirm: password === confirm ? null : t("passwordMismatch") };
+    setErrors(found);
+    if (Object.values(found).some(Boolean)) return;
+    if (choosePassword.fulfilled.match(await dispatch(choosePassword(password)))) {
+      toast(t("passwordChanged"));
+      navigate("/profile", { replace: true });
+    }
+  };
+  if (accountsEnabled && !ready) return <AccountLoading />;
+  return (
+    <Frame title={t("newPassword")} signedIn>
+      {user ? (
+        <form onSubmit={submit} noValidate className="space-y-5">
+          <Field id="password" type="password" autoComplete="new-password" label={t("newPassword")} error={errors.password} hint={t("passwordRule")} />
+          <Field id="confirm" type="password" autoComplete="new-password" label={t("confirmPassword")} error={errors.confirm} />
+          <Failure />
+          <Button type="submit" disabled={busy} className="w-full">
+            {t("save")}
+          </Button>
+        </form>
+      ) : (
+        <>
+          <Done>{t("err_linkExpired")}</Done>
+          <Button to="/forget-password" className="mt-5">
+            {t("resetSend")}
+          </Button>
+        </>
+      )}
+    </Frame>
+  );
+};
+
+const LINK_TYPES = ["signup", "email", "magiclink", "recovery", "invite", "email_change"];
+
+// For email links that carry a one-time code. It is used on a press, not on opening, because
+// mail scanners open links too and would spend the code.
+export const Confirm = () => {
+  const { t } = useT();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const busy = useSelector((s) => s.auth.busy);
+  const type = LINK_TYPES.find((x) => x === params.get("type"));
+  const token = params.get("token_hash");
+  const go = async () => {
+    if (confirmLink.fulfilled.match(await dispatch(confirmLink({ token_hash: token, type }))))
+      navigate(type === "recovery" ? "/reset-password" : "/profile", { replace: true });
+  };
+  return (
+    <Frame title={t("confirmTitle")} signedIn>
+      {token && type ? (
+        <div className="space-y-5">
+          <p className="text-muted">{t("confirmBody")}</p>
+          <Failure />
+          <Button onClick={go} disabled={busy} className="w-full">
+            {t("confirmAction")}
+          </Button>
+        </div>
+      ) : (
+        <Done>{t("err_linkExpired")}</Done>
+      )}
     </Frame>
   );
 };

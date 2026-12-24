@@ -19,6 +19,7 @@ const load = {
   reciter: () => import("./pages/Reciter"),
   library: () => import("./pages/Library"),
   live: () => import("./pages/Live"),
+  plan: () => import("./pages/Plan"),
   settings: () => import("./pages/Settings"),
 };
 const Surahs = lazy(load.surahs);
@@ -27,6 +28,8 @@ const Reciters = lazy(load.reciters);
 const Reciter = lazy(load.reciter);
 const Library = lazy(load.library);
 const Live = lazy(load.live);
+const Plan = lazy(load.plan);
+const Admin = lazy(() => import("./pages/Admin"));
 const Settings = lazy(load.settings);
 const Profile = lazy(() => import("./pages/Profile"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -34,6 +37,8 @@ const account = (name) => lazy(() => import("./pages/Account").then((m) => ({ de
 const Login = account("Login");
 const Register = account("Register");
 const ForgotPassword = account("ForgotPassword");
+const ResetPassword = account("ResetPassword");
+const ConfirmAccount = account("Confirm");
 
 const OldSearchLink = () => <Navigate to={`/reciter/${useParams().reciterId}`} replace />;
 
@@ -91,12 +96,16 @@ const App = () => {
               <Route path="/reciter/:reciterId" element={<Reciter />} />
               <Route path="/search/:reciterId" element={<OldSearchLink />} />
               <Route path="/library/:libraryId?" element={<Library />} />
+              <Route path="/plan" element={<Plan />} />
+              <Route path="/admin" element={<Admin />} />
               <Route path="/live" element={<Live />} />
               <Route path="/settings" element={<Settings />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/forget-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/auth/confirm" element={<ConfirmAccount />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
