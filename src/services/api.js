@@ -1,5 +1,20 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi, fetchBaseQuery, retry } from "@reduxjs/toolkit/query/react";
 import { READING, plainTranslation } from "../lib/quran";
+
+// Phones lose the network for a moment all the time, so a request that never arrived, or that the
+// server failed on, is sent once more. An answer such as "not found" is final.
+const from = (baseUrl) => {
+  const send = fetchBaseQuery({ baseUrl });
+  return retry(
+    async (...args) => {
+      const result = await send(...args);
+      const { status } = result.error ?? {};
+      if (result.error && status !== "FETCH_ERROR" && !(status >= 500)) retry.fail(result.error, result.meta);
+      return result;
+    },
+    { maxRetries: 1, backoff: () => new Promise((done) => setTimeout(done, 500)) },
+  );
+};
 
 // mp3quran.net, first generation: every reciter and recording, under the ids that
 // saved libraries and shared links already use.
@@ -7,7 +22,7 @@ export const quranApi = createApi({
   reducerPath: "quranApi",
   keepUnusedDataFor: 3600,
   refetchOnReconnect: true,
-  baseQuery: fetchBaseQuery({ baseUrl: "https://mp3quran.net/api/v3" }),
+  baseQuery: from("https://mp3quran.net/api/v3"),
   endpoints: (b) => ({
     getAllReciters: b.query({
       query: (lang) => `/reciters?language=${lang}`,
@@ -33,7 +48,7 @@ export const quranApi = createApi({
 export const timingApi = createApi({
   reducerPath: "timingApi",
   keepUnusedDataFor: 3600,
-  baseQuery: fetchBaseQuery({ baseUrl: "https://api.mp3quran.net/v4" }),
+  baseQuery: from("https://api.mp3quran.net/v4"),
   endpoints: (b) => ({
     getVerseTimes: b.query({
       query: ({ code, surah }) => `/recitations/${encodeURIComponent(code)}/surahs/${surah}/ayah-timings`,
@@ -57,7 +72,7 @@ export const textApi = createApi({
   reducerPath: "textApi",
   keepUnusedDataFor: 3600,
   refetchOnReconnect: true,
-  baseQuery: fetchBaseQuery({ baseUrl: PEDIA }),
+  baseQuery: from(PEDIA),
   endpoints: (b) => ({
     // If Quranpedia is out of reach, mp3quran.net has the same text without page numbers.
     getVerses: b.query({
@@ -76,9 +91,9 @@ export const textApi = createApi({
       queryFn: async ({ surah, count, reading }, _api, _extra, request) => {
         const [kind, id] = reading.split(":");
         const field = kind === "taf" ? "tafsirs" : "translations";
-        const from = kind === "taf" ? Array.from({ length: Math.ceil(count / TAFSIR_BATCH) }, (_, i) => i * TAFSIR_BATCH + 1) : [null];
+        const starts = kind === "taf" ? Array.from({ length: Math.ceil(count / TAFSIR_BATCH) }, (_, i) => i * TAFSIR_BATCH + 1) : [null];
         const parts = await Promise.all(
-          from.map((n) => request(`/surahs/${surah}/ayahs?${field}=${id}${n ? `&from=${n}&to=${Math.min(n + TAFSIR_BATCH - 1, count)}` : ""}`)),
+          starts.map((n) => request(`/surahs/${surah}/ayahs?${field}=${id}${n ? `&from=${n}&to=${Math.min(n + TAFSIR_BATCH - 1, count)}` : ""}`)),
         );
         const failed = parts.find((p) => p.error);
         if (failed) return { error: failed.error };
