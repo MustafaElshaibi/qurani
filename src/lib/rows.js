@@ -1,6 +1,6 @@
 // How what a listener keeps on the device becomes rows in the account, and back again.
 // Pure: no browser code. The order matters: a playlist is saved before the tracks in it.
-import { joinRanges } from "./study";
+import { joinRanges } from "./study.js";
 
 const byKey = (rows, key) => Object.fromEntries(rows.map((r) => [key(r), r]));
 const iso = (at) => new Date(at).toISOString();

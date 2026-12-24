@@ -344,6 +344,7 @@ export const strings = {
   notForYouBody: ["Sign in with an account that has access.", "سجّل الدخول بحساب لديه صلاحية."],
   people: ["People", "الأشخاص"],
   editor: ["Editor", "محرر"],
+  administrator: ["Admin", "مشرف"],
   findPerson: ["Find by email", "ابحث بالبريد"],
   noPerson: ["Nobody matches.", "لا يوجد شخص مطابق."],
   photoTotal: ["{n} of {all} have a photo", "{n} من {all} لهم صورة"],

@@ -1,5 +1,5 @@
 // Rules for memorizing and for reading the whole Qur'an. Pure: no browser code.
-import { TOTAL_PAGES } from "./quran";
+import { TOTAL_PAGES } from "./quran.js";
 
 // Verses known by heart are kept as text: "1-7,12"
 export const parseRanges = (text = "") =>

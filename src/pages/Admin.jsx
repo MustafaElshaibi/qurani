@@ -252,7 +252,7 @@ const People = ({ me }) => {
               <span className="flex gap-2">
                 {["editor", "admin"].map((role) => (
                   <Button key={role} look={p.roles.includes(role) ? "primary" : "quiet"} aria-pressed={p.roles.includes(role)} disabled={p.id === me} onClick={() => toggle(p, role)}>
-                    {t(role)}
+                    {t(role === "admin" ? "administrator" : role)}
                   </Button>
                 ))}
               </span>
