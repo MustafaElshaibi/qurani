@@ -1,107 +1,99 @@
-import { lazy, Suspense, useEffect } from "react";
-import { useDispatch } from "react-redux";
-import { listenToAuthChanges } from "./rtk/Reducers/AuthReducer";
-import { Outlet, Route, Routes } from "react-router-dom";
-import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Suspense, lazy, useEffect, useRef } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import Footer from "./components/layout/Footer";
+import Header from "./components/layout/Header";
+import TabBar from "./components/layout/TabBar";
+import Player from "./components/player/Player";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
+import { SkeletonRows } from "./components/ui/Message";
+import Toaster from "./components/ui/Toaster";
+import { useT } from "./i18n/useT";
+import Home from "./pages/Home";
 
-// Lazy-loaded components
-import Header from "./components/commen/Header";
-const PageLoader = lazy(()=> import("./components/uncommen/PageLoader"));
-const Player = lazy(() => import("./components/commen/Player"));
-import Sidebar from "./components/commen/Sidebar";
-import IsAuth from "./auth/IsAuth";
-import ProtectAuthPages from "./auth/ProtectAuthPages";
-import AccessibilityEnhancements from "./components/commen/AccessibilityEnhancements";
-const Home = lazy(() => import("./pages/Home"));
-const ListSurahOfReciter = lazy(() => import("./pages/ListSurahOfReciter"));
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const ErrorPage = lazy(() => import("./pages/Error"));
-const AllReciters = lazy(() => import("./pages/AllReciters"));
-const LibraryContent = lazy(() =>
-  import("./components/libraries/LibraryContent")
+const Surahs = lazy(() => import("./pages/Surahs"));
+const Surah = lazy(() => import("./pages/Surah"));
+const Reciters = lazy(() => import("./pages/Reciters"));
+const Reciter = lazy(() => import("./pages/Reciter"));
+const Library = lazy(() => import("./pages/Library"));
+const Live = lazy(() => import("./pages/Live"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Profile = lazy(() => import("./pages/Profile"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const account = (name) => lazy(() => import("./pages/Account").then((m) => ({ default: m[name] })));
+const Login = account("Login");
+const Register = account("Register");
+const ForgotPassword = account("ForgotPassword");
+
+const OldSearchLink = () => <Navigate to={`/reciter/${useParams().reciterId}`} replace />;
+
+const Loading = () => (
+  <div className="shell pt-10">
+    <SkeletonRows />
+  </div>
 );
-const SurahInfoPage = lazy(() => import("./pages/SurahInfoPage"));
-const AllSurah = lazy(() => import("./pages/AllSurah"));
-const YouTubeLive = lazy(() => import("./pages/LiveList"));
-const Footer = lazy(() => import("./components/commen/Footer"));
-const ProfilePage = lazy(() => import("./pages/Profile"));
-const SettingsPage = lazy(() => import("./pages/Settings"));
-import AdComponent from "./components/uncommen/AdComponent";
 
-
-function App() {
-  const dispatch = useDispatch();
-
+// A new page starts at its top, with focus on the content so screen readers follow.
+const usePageStart = (mainRef) => {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  const first = useRef(true);
   useEffect(() => {
-    dispatch(listenToAuthChanges());
-    document.body.style.overflowX = "hidden"; // Prevent horizontal scroll
-    
-  }, [dispatch]);
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (type !== "POP") window.scrollTo(0, 0);
+    mainRef.current?.focus({ preventScroll: true });
+  }, [pathname, type, mainRef]);
+  return pathname;
+};
 
+const App = () => {
+  const { t } = useT();
+  const mainRef = useRef(null);
+  const pathname = usePageStart(mainRef);
   return (
-    <>
-    <SpeedInsights />
-     <Analytics />
-     <AccessibilityEnhancements />
-      {/* <Home /> */}
-      <div className="h-screen ">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Header />
-                <div className="hero flex gap-1.5 mx-1 my-1 top-[100px]  h-screen"> 
-                  <Sidebar />
-                  <div className="main-display w-full min-h-screen overflow-y-auto overflow-x-hidden [&::-webkit-scrollbar]:appearance-none [&::-webkit-scrollbar]:w-0">
-                    
-                    <Suspense
-                      fallback={
-                        <div className="h-screen flex items-center justify-center ">
-                          <PageLoader />
-                        </div>
-                      }
-                    >
-                      <Outlet />
-                    </Suspense>
-                    <Footer />
-                  </div>
-                </div>
-              </>
-            }
-          >
-            <Route path="/" element={<Home />} />
-            {/* Protected Routes */}
-            <Route element={<IsAuth />}>
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            </Route>
-
-            {/* Public Routes */}
-            <Route path="/reciters" element={<AllReciters />} />
-            <Route path="/reciter/:reciterId" element={<ListSurahOfReciter />} />
-            <Route path="/library/:libraryId" element={<LibraryContent />} />
-            <Route path="/search/:reciterId" element={<ListSurahOfReciter />} />
-            <Route path="/surah/:surahId" element={<SurahInfoPage />} />
-            <Route path="/chapters" element={<AllSurah />} />
-            <Route path="/live" element={<YouTubeLive />} />
-          </Route>
-
-            {/* Auth Routes  */}
-          <Route element={<ProtectAuthPages />}>
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          </Route>
-
-          {/* Error Route */}
-          <Route path="*" element={<ErrorPage />} />
-        </Routes>
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-on-accent"
+      >
+        {t("skip")}
+      </a>
+      <Header />
+      <main id="content" ref={mainRef} tabIndex={-1} className="flex-1 outline-none">
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/chapters" element={<Surahs />} />
+              <Route path="/surah/:surahId" element={<Surah />} />
+              <Route path="/reciters" element={<Reciters />} />
+              <Route path="/reciter/:reciterId" element={<Reciter />} />
+              <Route path="/search/:reciterId" element={<OldSearchLink />} />
+              <Route path="/library/:libraryId?" element={<Library />} />
+              <Route path="/live" element={<Live />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/forget-password" element={<ForgotPassword />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
+      </main>
+      <Footer />
+      <div className="sticky bottom-0 z-20">
         <Player />
+        <TabBar />
       </div>
-    </>
+      <Toaster />
+      <Analytics />
+      <SpeedInsights />
+    </div>
   );
-}
-
+};
 export default App;

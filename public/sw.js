@@ -1,0 +1,56 @@
+// Makes the app open without a connection, and keeps surahs that were already read available.
+const VERSION = "v1";
+const SHELL = `shell-${VERSION}`;
+const DATA = `data-${VERSION}`;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/quranLogo.svg", "/quranLogo.png"])));
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== DATA).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+const put = async (name, request, response) => {
+  if (response.ok) await (await caches.open(name)).put(request, response.clone());
+  return response;
+};
+
+// Pages: the newest version when online, the saved one when not.
+const page = async (request) => {
+  try {
+    return await put(SHELL, "/", await fetch(request));
+  } catch {
+    return (await caches.match("/")) ?? Response.error();
+  }
+};
+
+// Built files have a new name for every change, so a saved copy is always right.
+const asset = async (request) => (await caches.match(request)) ?? put(SHELL, request, await fetch(request));
+
+// Qur'an text, names and reciters: the saved copy at once, refreshed in the background.
+const data = async (event) => {
+  const saved = await caches.match(event.request);
+  const fresh = fetch(event.request).then((r) => put(DATA, event.request, r));
+  if (!saved) return fresh;
+  event.waitUntil(fresh.catch(() => {}));
+  return saved;
+};
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin === location.origin) {
+    if (request.mode === "navigate") event.respondWith(page(request));
+    else if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/quranLogo")) event.respondWith(asset(request));
+  } else if (url.hostname === "api.quran.com" || (url.hostname === "mp3quran.net" && url.pathname.startsWith("/api/"))) {
+    event.respondWith(data(event));
+  }
+});
