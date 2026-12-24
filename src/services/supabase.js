@@ -32,14 +32,3 @@ export const loadClient = () => {
     });
   return client;
 };
-
-// Which ways of signing in the project has switched on, so no button leads to an error page.
-let options;
-export const loadSignInOptions = () =>
-  (options ??= fetch(`${URL_}/auth/v1/settings`, { headers: publicHeaders })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-    .then((s) => ({ google: Boolean(s.external?.google), signUp: !s.disable_signup }))
-    .catch((e) => {
-      options = undefined;
-      throw e;
-    }));

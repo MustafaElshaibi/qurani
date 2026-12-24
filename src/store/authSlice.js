@@ -15,7 +15,6 @@ const KNOWN = {
   over_email_send_rate_limit: "tooMany",
   otp_expired: "linkExpired",
   signup_disabled: "signUpOff",
-  provider_disabled: "generic",
 };
 const reason = (e) => {
   if (e.name === "AuthRetryableFetchError" || e instanceof TypeError) return "offline";
@@ -41,7 +40,6 @@ export const registerWithEmail = thunk("register", async (auth, { name, email, p
   const { data, error } = await auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: here("/") } });
   return { data: { signedIn: Boolean(data?.session) }, error };
 });
-export const loginWithGoogle = thunk("google", (auth) => auth.signInWithOAuth({ provider: "google", options: { redirectTo: here("/") } }));
 // The answer is the same whether or not the address has an account.
 export const resetPassword = thunk("reset", (auth, email) => auth.resetPasswordForEmail(email, { redirectTo: here("/reset-password") }));
 export const choosePassword = thunk("password", async (auth, password) => {
@@ -53,7 +51,7 @@ export const confirmLink = thunk("confirm", async (auth, { token_hash, type }) =
   return { data: null, error };
 });
 
-const attempts = [loginWithEmail, registerWithEmail, loginWithGoogle, resetPassword, choosePassword, confirmLink];
+const attempts = [loginWithEmail, registerWithEmail, resetPassword, choosePassword, confirmLink];
 const ended = (kind) => (action) => attempts.some((t) => t[kind].match(action));
 
 const slice = createSlice({

@@ -49,14 +49,37 @@ These run on [Supabase](https://supabase.com). Without the two settings the site
 1. Create a project, then apply `supabase/migrations` and deploy both functions in `supabase/functions` (`supabase link`, `supabase db push`, `supabase functions deploy`).
 2. Put the project address and the publishable key in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
 3. In **Authentication → URL Configuration**, set the site’s address and allow it with `/**` after it.
-4. Add an SMTP provider in **Authentication → Emails**. Supabase’s own mail reaches only the project’s team, so visitors would get no confirmation or password mail.
-5. For Google sign-in, create a web client in Google Cloud with `https://<project>.supabase.co/auth/v1/callback` as its redirect address, then turn on Google in **Authentication → Sign In / Providers**.
-6. Sign up, then make yourself the first administrator in the SQL editor:
+4. Set up mail with [Brevo](https://www.brevo.com), as below. Supabase’s own mail reaches only the project’s team, so visitors would get no confirmation or password mail.
+5. Sign up, then make yourself the first administrator in the SQL editor:
 
 ```sql
 insert into public.user_roles (user_id, role)
 select id, 'admin' from auth.users where email = 'you@example.com';
 ```
+
+### Mail with Brevo
+
+1. In Brevo, open **Settings → Senders, Domains, IPs** and add your own domain with the DNS records it shows, then a sender on it such as `no-reply@your-domain`. A Gmail address also works as a sender, but Brevo replaces it with an address of its own, and mail is more likely to land in spam.
+2. In **Settings → SMTP & API → SMTP**, generate an SMTP key. An API key does not work here. Leave **Activate for SMTP keys** (the IP limit) off, or allow Supabase’s addresses first.
+3. In Supabase, open **Authentication → Emails → SMTP Settings**, turn on **Enable custom SMTP** and fill in:
+
+   | Field | Value |
+   | --- | --- |
+   | Sender email address | the sender you verified in Brevo |
+   | Sender name | Qurani |
+   | Host | `smtp-relay.brevo.com` |
+   | Port number | `587` |
+   | Username | the SMTP login on Brevo’s SMTP page, which may differ from your Brevo sign-in email |
+   | Password | the SMTP key |
+
+   The key belongs only in Supabase. Never put it in this repository, in `.env` or in Vercel.
+4. In **Authentication → Emails**, paste `supabase/templates/confirmation.html` into the **Confirm sign up** template and `supabase/templates/recovery.html` into **Reset password**. Brevo rewrites links to count clicks, and most plans cannot turn that off. Supabase’s default links may break when rewritten. These templates lead to a page with a button instead, and also show the address as plain text.
+5. Supabase then allows 30 mails an hour. Raise that in **Authentication → Rate Limits** if you need more, within your Brevo plan.
+6. Sign up with an address of your own and ask for a new password once. If no mail comes, look at **Transactional → Email logs** in Brevo.
+
+Guides: [Brevo with Supabase](https://developers.brevo.com/docs/supabase-smtp-integration), [Supabase custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp), [Supabase on mail tracking](https://supabase.com/docs/guides/auth/auth-email-templates).
+
+### Roles
 
 | Role | Can do |
 | --- | --- |

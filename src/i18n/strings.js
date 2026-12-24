@@ -177,8 +177,6 @@ export const strings = {
   register: ["Create account", "إنشاء حساب"],
   signInIntro: ["Keep your favorites and your place on every device.", "احتفظ بمفضلتك وموضعك على كل أجهزتك."],
   accountsOff: ["Accounts aren’t set up on this site. Everything else works without one.", "الحسابات غير مفعّلة على هذا الموقع، وكل شيء آخر يعمل بدونها."],
-  withGoogle: ["Continue with Google", "المتابعة عبر Google"],
-  or: ["or", "أو"],
   email: ["Email", "البريد الإلكتروني"],
   password: ["Password", "كلمة المرور"],
   confirmPassword: ["Confirm password", "تأكيد كلمة المرور"],

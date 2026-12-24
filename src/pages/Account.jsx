@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import { FcGoogle } from "react-icons/fc";
 import { Button } from "../components/ui/Button";
 import { Message, SkeletonRows } from "../components/ui/Message";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
-import { accountsEnabled, loadSignInOptions } from "../services/supabase";
+import { accountsEnabled } from "../services/supabase";
 import { watchAccount } from "../store/accountSync";
-import { choosePassword, confirmLink, errorCleared, loginWithEmail, loginWithGoogle, registerWithEmail, resetPassword } from "../store/authSlice";
+import { choosePassword, confirmLink, errorCleared, loginWithEmail, registerWithEmail, resetPassword } from "../store/authSlice";
 import { toast } from "../lib/toast";
 import { Link } from "../components/ui/Link";
 
@@ -58,28 +57,6 @@ const Frame = ({ title, intro, signedIn = false, children }) => {
   );
 };
 
-// Shown only where the project has Google sign-in switched on.
-const Google = () => {
-  const { t } = useT();
-  const dispatch = useDispatch();
-  const busy = useSelector((s) => s.auth.busy);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    if (accountsEnabled) loadSignInOptions().then((o) => setOn(o.google)).catch(() => {});
-  }, []);
-  if (!on) return null;
-  return (
-    <>
-      <Button look="quiet" disabled={busy} className="w-full" onClick={() => dispatch(loginWithGoogle())}>
-        <FcGoogle className="text-xl" /> {t("withGoogle")}
-      </Button>
-      <p className="my-6 flex items-center gap-4 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
-        {t("or")}
-      </p>
-    </>
-  );
-};
-
 const Done = ({ children }) => (
   <p role="status" className="rounded-xl bg-sunken p-4 leading-relaxed">
     {children}
@@ -114,7 +91,6 @@ export const Login = () => {
   };
   return (
     <Frame title={t("signIn")} intro={t("signInIntro")}>
-      <Google />
       <form onSubmit={submit} noValidate className="space-y-5">
         <Field id="email" type="email" autoComplete="email" label={t("email")} error={emailError} />
         <Field id="password" type="password" autoComplete="current-password" label={t("password")} />
@@ -166,7 +142,6 @@ export const Register = () => {
     );
   return (
     <Frame title={t("register")} intro={t("signInIntro")}>
-      <Google />
       <form onSubmit={submit} noValidate className="space-y-5">
         <Field id="name" dir="auto" autoComplete="name" maxLength={60} label={t("yourName")} error={errors.name} />
         <Field id="email" type="email" autoComplete="email" label={t("email")} error={errors.email} />

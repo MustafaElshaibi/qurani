@@ -1,0 +1,12 @@
+<div style="max-width:32rem;margin:0 auto;font-family:sans-serif;line-height:1.6">
+  <h2>Confirm your email</h2>
+  <p>Open the link to finish creating your Qurani account.</p>
+  <p><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email">Confirm my email</a></p>
+  <div dir="rtl" lang="ar">
+    <h2>تأكيد البريد الإلكتروني</h2>
+    <p>افتح الرابط لإكمال إنشاء حسابك في قرآني.</p>
+    <p><a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email">تأكيد بريدي</a></p>
+  </div>
+  <p>If the link does not open, copy this address into your browser:</p>
+  <p dir="ltr" style="word-break:break-all">{{ .RedirectTo }}?token_hash={{ .TokenHash }}&amp;type=email</p>
+</div>

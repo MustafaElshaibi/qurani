@@ -42,6 +42,13 @@ const ConfirmAccount = account("Confirm");
 
 const OldSearchLink = () => <Navigate to={`/reciter/${useParams().reciterId}`} replace />;
 
+// Links in our own mails carry a one-time key. It is used only when the person presses the button.
+const MailedLink = () => {
+  const { pathname, search } = useLocation();
+  const mailed = pathname !== "/auth/confirm" && new URLSearchParams(search).has("token_hash");
+  return mailed ? <Navigate to={`/auth/confirm${search}`} replace /> : null;
+};
+
 const Loading = () => (
   <div className="shell pt-10">
     <SkeletonRows />
@@ -88,6 +95,7 @@ const App = () => {
       <main id="content" ref={mainRef} tabIndex={-1} className="flex-1 outline-none">
         <ErrorBoundary resetKey={pathname}>
           <Suspense fallback={<Loading />}>
+            <MailedLink />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/chapters" element={<Surahs />} />
