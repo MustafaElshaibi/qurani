@@ -30,7 +30,7 @@ const HomeHero = ({ suwar }) => {
     dispatch(player.current?.surahId === String(surah.id) ? togglePlay() : playTrack({ track, queue: [track] }));
 
   return (
-    <section className="bg-lapis text-white">
+    <section data-morph-group className="bg-lapis text-white">
       <div className="shell pt-10 pb-8 sm:pt-14">
         <h1 className="max-w-xl font-display text-3xl leading-tight font-semibold text-balance sm:text-4xl">{t("homeTitle")}</h1>
         <div className="mt-8 grid items-end gap-x-10 gap-y-6 md:grid-cols-[1fr_auto]">
@@ -39,7 +39,9 @@ const HomeHero = ({ suwar }) => {
             dir="rtl"
             className={`font-display text-[clamp(4rem,15vw,10rem)] leading-[1.25] font-semibold text-leaf ${isArabic ? "" : "md:order-2"} text-start`}
           >
-            {surah.arabic || surah.name}
+            <span key={surah.id} data-morph="surah-name" className="ink-in inline-block">
+              {surah.arabic || surah.name}
+            </span>
           </p>
           <div className={isArabic ? "" : "md:order-1"}>
             {!isArabic && <p className="font-display text-3xl font-semibold">{surah.name}</p>}

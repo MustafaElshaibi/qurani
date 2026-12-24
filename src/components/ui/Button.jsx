@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "./Link";
 
 const looks = {
   primary: "bg-accent text-on-accent hover:opacity-90",
@@ -8,7 +8,7 @@ const looks = {
   danger: "bg-danger text-ground hover:opacity-90",
 };
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-50";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition active:scale-[0.97] disabled:opacity-50";
 
 export const Button = ({ look = "primary", className = "", to, ...props }) =>
   to ? (
@@ -23,7 +23,7 @@ export const IconButton = ({ label, className = "", children, ...props }) => (
     type="button"
     aria-label={label}
     title={label}
-    className={`inline-grid size-11 shrink-0 place-items-center rounded-full text-xl transition-colors hover:bg-sunken disabled:opacity-40 ${className}`}
+    className={`inline-grid size-11 shrink-0 place-items-center rounded-full text-xl transition hover:bg-sunken active:scale-90 disabled:opacity-40 ${className}`}
     {...props}
   >
     {children}

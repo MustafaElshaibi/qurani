@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
-import { BrowserRouter } from "react-router-dom";
+import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App";
 import { store } from "./store";
@@ -9,12 +9,13 @@ import { store } from "./store";
 // Earlier versions kept the sign-in token in a readable cookie. Firebase keeps it now.
 document.cookie = "auth-token=; Max-Age=0; path=/";
 
+// App holds the routes itself; this kind of router is what animates the change between them.
+const router = createBrowserRouter([{ path: "*", element: <App /> }]);
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <RouterProvider router={router} />
     </Provider>
   </StrictMode>,
 );

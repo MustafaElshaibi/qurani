@@ -93,7 +93,9 @@ const Reciter = () => {
     <article>
       <header className="bg-lapis text-white">
         <div className="shell flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:gap-8">
-          <Avatar reciter={reciter} src={info ? (info.img ?? null) : null} className="size-32 text-5xl sm:size-40" />
+          <span className="inline-grid shrink-0 rounded-full" style={{ viewTransitionName: "reciter-photo" }}>
+            <Avatar reciter={reciter} src={info ? (info.img ?? null) : null} className="size-32 text-5xl sm:size-40" />
+          </span>
           <div className="min-w-0">
             <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">{reciter.name}</h1>
             <p className="mt-1 text-sky">{facts.join(t("comma")) || "\u00a0"}</p>

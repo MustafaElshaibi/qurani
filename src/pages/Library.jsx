@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Navigate, NavLink, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { PiPlayFill, PiPlus } from "react-icons/pi";
 import TrackRow from "../components/library/TrackRow";
 import Avatar from "../components/ui/Avatar";
@@ -14,6 +14,7 @@ import { useT } from "../i18n/useT";
 import { accountsEnabled } from "../services/firebase";
 import { libraryCreated, libraryDeleted, libraryRenamed, selectLibraries } from "../store/librarySlice";
 import { playTrack } from "../store/playerSlice";
+import { NavLink } from "../components/ui/Link";
 
 const NameDialog = ({ open, initial = "", title, action, onSave, onClose }) => {
   const { t } = useT();

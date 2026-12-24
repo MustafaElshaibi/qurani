@@ -26,10 +26,10 @@ const MushafEdge = ({ suwar, page, range, onChange, className = "h-24" }) => {
 
   return (
     <div dir="ltr" className={`relative ${className}`}>
-      <svg viewBox={`0 0 ${TOTAL_PAGES} 64`} preserveAspectRatio="none" className="size-full" aria-hidden="true">
+      <svg viewBox={`0 0 ${TOTAL_PAGES} 64`} preserveAspectRatio="none" className="edge-open size-full" aria-hidden="true">
         <path d={paths.makki} stroke="#3fb4c2" strokeWidth="0.55" />
         <path d={paths.madani} stroke="#c5dbef" strokeWidth="0.55" />
-        <rect x={TOTAL_PAGES - from + 1 - width} y="0" width={width} height="64" fill="#ffb000" />
+        <rect y="0" width={width} height="64" fill="#ffb000" className="transition-transform duration-200 ease-out" style={{ transform: `translateX(${TOTAL_PAGES - from + 1 - width}px)` }} />
       </svg>
       {onChange && (
         <input

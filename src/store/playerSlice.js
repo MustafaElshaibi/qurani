@@ -117,6 +117,10 @@ export const togglePlay = () => (dispatch, getState) => {
   }
 };
 
+export const pausePlayback = () => (dispatch, getState) => {
+  if (isActive(getState().player)) engine.pause();
+};
+
 export const seekTo = (seconds) => (dispatch) => {
   engine.seek(seconds);
   dispatch(a.timeChanged(Math.max(0, seconds)));

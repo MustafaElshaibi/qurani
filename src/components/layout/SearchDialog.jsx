@@ -1,16 +1,27 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PiX } from "react-icons/pi";
 import { useReciters, useSuwar } from "../../hooks/useQuran";
-import { useGetAllRecitersQuery, useGetSuwarQuery } from "../../services/api";
-import { matches } from "../../lib/quran";
+import { useGetAllRecitersQuery, useGetSuwarQuery, useSearchVersesQuery } from "../../services/api";
+import { latinDigits, matches, verseReference } from "../../lib/quran";
 import { useT } from "../../i18n/useT";
 import Avatar from "../ui/Avatar";
 import { IconButton } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import Medallion from "../ui/Medallion";
 
-const LIMIT = 8;
+const LIMIT = 5;
+const LONG_ENOUGH = 3; // letters before the verses are searched too
+
+// What was typed, once typing has paused.
+const useSettled = (value, ms = 350) => {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), ms);
+    return () => clearTimeout(timer);
+  }, [value, ms]);
+  return settled;
+};
 
 const Search = ({ onClose }) => {
   const { t, lang } = useT();
@@ -24,19 +35,39 @@ const Search = ({ onClose }) => {
   const { data: otherSuwar } = useGetSuwarQuery(other);
   const { data: otherReciters } = useGetAllRecitersQuery(other);
 
+  const typed = query.trim();
+  const settled = useSettled(typed);
+  const canSearch = (q) => q.length >= LONG_ENOUGH && /\p{L}/u.test(q);
+  const verses = useSearchVersesQuery(settled, { skip: !canSearch(settled) });
+  const verseData = canSearch(typed) && settled === typed ? verses.currentData : null;
+  const searching = canSearch(typed) && (settled !== typed || verses.isFetching);
+
   const results = useMemo(() => {
     const names = (list) => new Map((list ?? []).map((x) => [x.id, x.name]));
     const s2 = names(otherSuwar);
     const r2 = names(otherReciters);
-    const latin = query.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+    const nameOf = (id) => suwar.find((x) => x.id === id)?.name ?? "";
+    const at = verseReference(query);
+    if (at)
+      return [
+        {
+          key: "at",
+          to: `/surah/${at.surah}?v=${at.verse}`,
+          title: t("atVerse", { name: nameOf(at.surah), n: at.verse }),
+          kind: t("goToVerse"),
+          lead: <Medallion n={at.verse} className="size-10 text-xs" />,
+        },
+      ];
+    const latin = latinDigits(query).trim();
     const byNumber = /^\d+$/.test(latin);
     const s = suwar.filter((x) => (byNumber ? String(x.id).startsWith(latin) : matches(query, x.name, x.arabic, s2.get(x.id))));
     const r = byNumber || !query.trim() ? [] : reciters.filter((x) => matches(query, x.name, r2.get(x.id)));
     return [
       ...s.slice(0, LIMIT).map((x) => ({ key: `s${x.id}`, to: `/surah/${x.id}`, title: x.name, kind: t("surah"), lead: <Medallion n={x.id} className="size-10 text-xs" /> })),
       ...r.slice(0, LIMIT).map((x) => ({ key: `r${x.id}`, to: `/reciter/${x.id}`, title: x.name, kind: t("reciters"), lead: <Avatar reciter={x} className="size-10" /> })),
+      ...(verseData?.verses ?? []).map((v) => ({ key: `v${v.key}`, to: `/surah/${v.surah}?v=${v.number}`, title: t("atVerse", { name: nameOf(v.surah), n: v.number }), verse: v })),
     ];
-  }, [query, suwar, reciters, otherSuwar, otherReciters, t]);
+  }, [query, suwar, reciters, otherSuwar, otherReciters, verseData, t]);
 
   const go = (item) => {
     if (!item) return;
@@ -92,12 +123,34 @@ const Search = ({ onClose }) => {
             onPointerMove={() => setActive(i)}
             className={`flex cursor-pointer items-center gap-3 rounded-lg p-2.5 ${i === active ? "bg-sunken" : ""}`}
           >
-            {item.lead}
-            <span className="min-w-0 flex-1 truncate font-medium">{item.title}</span>
-            <span className="text-sm text-muted">{item.kind}</span>
+            {item.verse ? (
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium text-teal">{item.title}</span>
+                <span lang="ar" dir="rtl" className="quran block truncate text-xl leading-loose [--verse-size:1.25rem]">
+                  {item.verse.text}
+                </span>
+                {lang !== "ar" && (
+                  <span lang="en" className="line-clamp-2 text-sm text-muted">
+                    {item.verse.meaning}
+                  </span>
+                )}
+              </span>
+            ) : (
+              <>
+                {item.lead}
+                <span className="min-w-0 flex-1 truncate font-medium">{item.title}</span>
+                <span className="text-sm text-muted">{item.kind}</span>
+              </>
+            )}
           </li>
         ))}
-        {!results.length && query.trim() && <li className="p-6 text-center text-muted">{t("noResults", { q: query.trim() })}</li>}
+        {searching && (
+          <li role="status" className="p-4 text-center text-sm text-muted">
+            {t("searchingVerses")}
+          </li>
+        )}
+        {!searching && verses.isError && canSearch(typed) && <li className="p-4 text-center text-sm text-muted">{t("verseSearchFailed")}</li>}
+        {!results.length && !searching && query.trim() && <li className="p-6 text-center text-muted">{t("noResults", { q: query.trim() })}</li>}
       </ul>
     </div>
   );

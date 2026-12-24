@@ -1,5 +1,5 @@
 // Makes the app open without a connection, and keeps surahs that were already read available.
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `shell-${VERSION}`;
 const DATA = `data-${VERSION}`;
 
@@ -43,6 +43,12 @@ const data = async (event) => {
   return saved;
 };
 
+// Searches are left out: each one is different, and they would only pile up.
+const isData = ({ hostname, pathname }) =>
+  hostname === "api.mp3quran.net" ||
+  (hostname === "mp3quran.net" && pathname.startsWith("/api/")) ||
+  (hostname === "api.quranpedia.net" && !pathname.endsWith("/search"));
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -50,7 +56,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin === location.origin) {
     if (request.mode === "navigate") event.respondWith(page(request));
     else if (url.pathname.startsWith("/assets/") || url.pathname.startsWith("/quranLogo")) event.respondWith(asset(request));
-  } else if (url.hostname === "api.quran.com" || (url.hostname === "mp3quran.net" && url.pathname.startsWith("/api/"))) {
+  } else if (isData(url)) {
     event.respondWith(data(event));
   }
 });

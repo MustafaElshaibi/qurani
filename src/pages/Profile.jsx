@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { Link, Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import Avatar from "../components/ui/Avatar";
 import { Button } from "../components/ui/Button";
 import PageHead from "../components/ui/PageHead";
@@ -10,6 +10,7 @@ import { toast } from "../lib/toast";
 import { signOut } from "../store/accountSync";
 import { selectLibraries } from "../store/librarySlice";
 import { AccountLoading } from "./Account";
+import { Link } from "../components/ui/Link";
 
 const Profile = () => {
   const { t, lang, num } = useT();

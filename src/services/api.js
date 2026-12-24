@@ -1,7 +1,8 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { plainTranslation } from "../lib/quran";
+import { READING, plainTranslation } from "../lib/quran";
 
-// Recitations, reciters, surah names and verse timing: mp3quran.net
+// mp3quran.net, first generation: every reciter and recording, under the ids that
+// saved libraries and shared links already use.
 export const quranApi = createApi({
   reducerPath: "quranApi",
   keepUnusedDataFor: 3600,
@@ -21,29 +22,107 @@ export const quranApi = createApi({
       query: ({ surah, read }) => `/ayat_timing?surah=${surah}&read=${read}`,
       transformResponse: (r) => (Array.isArray(r) ? r : []),
     }),
+    getLiveTv: b.query({
+      query: (lang) => `/live-tv?language=${lang}`,
+      transformResponse: (r) => r.livetv ?? [],
+    }),
   }),
 });
 
-export const SAHEEH_INTERNATIONAL = 20;
+// mp3quran.net, current generation: when each verse and each word is recited.
+export const timingApi = createApi({
+  reducerPath: "timingApi",
+  keepUnusedDataFor: 3600,
+  baseQuery: fetchBaseQuery({ baseUrl: "https://api.mp3quran.net/v4" }),
+  endpoints: (b) => ({
+    getVerseTimes: b.query({
+      query: ({ code, surah }) => `/recitations/${encodeURIComponent(code)}/surahs/${surah}/ayah-timings`,
+      transformResponse: (r) => r.data.ayahs.map(([ayah, start_time, end_time]) => ({ ayah, start_time, end_time })),
+    }),
+    getWordTimes: b.query({
+      query: ({ code, surah }) => `/recitations/${encodeURIComponent(code)}/surahs/${surah}/word-timings`,
+      transformResponse: (r) =>
+        r.data.words.map(([ayah, word, start, end]) => ({ ayah, word, start, end })).sort((x, y) => x.start - y.start),
+    }),
+  }),
+});
 
-// Qur'an text and translation: Quran.com. The Arabic is shown exactly as received.
+const PEDIA = "https://api.quranpedia.net/v2";
+const TAFSIR_BATCH = 50; // the most verses one tafsir request may ask for
+
+const verse = (v) => ({ key: v.key, surah: v.surah, number: v.ayah, page: v.page, juz: v.juz, sajdah: v.sajdah, text: v.text });
+
+// Qur'an text, translations, tafsir and search: Quranpedia. The Arabic is shown exactly as received.
 export const textApi = createApi({
   reducerPath: "textApi",
   keepUnusedDataFor: 3600,
   refetchOnReconnect: true,
-  baseQuery: fetchBaseQuery({ baseUrl: "https://api.quran.com/api/v4" }),
+  baseQuery: fetchBaseQuery({ baseUrl: PEDIA }),
   endpoints: (b) => ({
+    // If Quranpedia is out of reach, mp3quran.net has the same text without page numbers.
     getVerses: b.query({
-      query: (chapter) => `/quran/verses/uthmani?chapter_number=${chapter}`,
-      transformResponse: (r) =>
-        r.verses.map((v) => ({ key: v.verse_key, number: Number(v.verse_key.split(":")[1]), text: v.text_uthmani })),
+      queryFn: async (surah, _api, _extra, request) => {
+        const main = await request(`/surahs/${surah}/ayahs`);
+        if (main.data?.data?.length) return { data: main.data.data.map(verse) };
+        const spare = await request(`https://api.mp3quran.net/v4/surahs/${surah}/text`);
+        if (!spare.data?.data?.ayahs?.length) return { error: main.error ?? { status: "EMPTY" } };
+        return {
+          data: spare.data.data.ayahs.map(([number, words]) => ({ key: `${surah}:${number}`, surah, number, text: words.map((w) => w[1]).join(" ") })),
+        };
+      },
     }),
-    getTranslation: b.query({
-      query: (chapter) => `/quran/translations/${SAHEEH_INTERNATIONAL}?chapter_number=${chapter}`,
-      transformResponse: (r) => r.translations.map((t) => plainTranslation(t.text)),
+    // What each verse means: a translation, or a short tafsir. `reading` is like "tr:1947".
+    getMeanings: b.query({
+      queryFn: async ({ surah, count, reading }, _api, _extra, request) => {
+        const [kind, id] = reading.split(":");
+        const field = kind === "taf" ? "tafsirs" : "translations";
+        const from = kind === "taf" ? Array.from({ length: Math.ceil(count / TAFSIR_BATCH) }, (_, i) => i * TAFSIR_BATCH + 1) : [null];
+        const parts = await Promise.all(
+          from.map((n) => request(`/surahs/${surah}/ayahs?${field}=${id}${n ? `&from=${n}&to=${Math.min(n + TAFSIR_BATCH - 1, count)}` : ""}`)),
+        );
+        const failed = parts.find((p) => p.error);
+        if (failed) return { error: failed.error };
+        const verses = parts.flatMap((p) => p.data.data);
+        const about = parts[0].data.meta?.[field]?.[0] ?? {};
+        return {
+          data: {
+            texts: Object.fromEntries(verses.map((v) => [v.ayah, plainTranslation(v[field]?.[0]?.text)])),
+            language: about.language ?? "en",
+            direction: about.direction ?? "ltr",
+            name: { ar: about.name_ar, eng: about.name_en },
+            source: about.source?.name,
+          },
+        };
+      },
+    }),
+    getTranslations: b.query({
+      query: () => "/translations",
+      transformResponse: (r) =>
+        (r.data ?? []).map((x) => ({
+          reading: `tr:${x.id}`,
+          name: { ar: x.name_ar || x.name_en, eng: x.name_en || x.name_ar },
+          language: x.language,
+          languageName: { ar: x.language_name_native || x.language_name, eng: x.language_name },
+          native: x.language_name_native,
+        })),
+    }),
+    searchVerses: b.query({
+      query: (q) => `/search?q=${encodeURIComponent(q)}&translation=${READING.saheeh.split(":")[1]}&per_page=8`,
+      transformResponse: (r) => ({
+        total: r.meta?.total ?? 0,
+        inArabic: r.meta?.matched_in !== "translation",
+        verses: (r.data ?? []).map((v) => ({ ...verse(v), meaning: plainTranslation(v.translations?.[0]?.text) })),
+      }),
     }),
   }),
 });
 
-export const { useGetAllRecitersQuery, useGetSuwarQuery, useGetTimingReadsQuery, useGetTimingQuery } = quranApi;
-export const { useGetVersesQuery, useGetTranslationQuery } = textApi;
+export const {
+  useGetAllRecitersQuery,
+  useGetSuwarQuery,
+  useGetTimingReadsQuery,
+  useGetTimingQuery,
+  useGetLiveTvQuery,
+} = quranApi;
+export const { useGetVerseTimesQuery, useGetWordTimesQuery } = timingApi;
+export const { useGetVersesQuery, useGetMeaningsQuery, useGetTranslationsQuery, useSearchVersesQuery } = textApi;

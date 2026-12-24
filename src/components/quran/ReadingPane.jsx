@@ -1,81 +1,77 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { PiMinus, PiPlus } from "react-icons/pi";
-import { useActiveVerse } from "../../hooks/useActiveVerse";
+import { useSearchParams } from "react-router-dom";
 import { useTiming } from "../../hooks/useQuran";
-import { useGetTranslationQuery, useGetVersesQuery } from "../../services/api";
+import { useReading } from "../../hooks/useReading";
+import { useRecited } from "../../hooks/useRecited";
+import { useT } from "../../i18n/useT";
+import { READING, countWords } from "../../lib/quran";
+import { useGetMeaningsQuery, useGetVersesQuery } from "../../services/api";
 import { playTrack, seekTo } from "../../store/playerSlice";
 import { settingsChanged } from "../../store/settingsSlice";
-import { useT } from "../../i18n/useT";
-import { IconButton } from "../ui/Button";
-import Medallion from "../ui/Medallion";
 import { LoadError, SkeletonRows } from "../ui/Message";
+import MushafPages from "./MushafPages";
+import ReadingToolbar from "./ReadingToolbar";
+import VerseList from "./VerseList";
 
-const SIZE = { min: 24, max: 56, step: 4 };
 const FATIHAH = 1;
 const TAWBAH = 9;
-
-const Toolbar = () => {
-  const { t, lang } = useT();
-  const dispatch = useDispatch();
-  const { verseSize, translation } = useSelector((s) => s.settings);
-  const set = (change) => dispatch(settingsChanged(change));
-  return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-line py-2">
-      <div role="group" aria-label={t("textSize")} className="flex items-center">
-        <IconButton label={t("smaller")} disabled={verseSize <= SIZE.min} onClick={() => set({ verseSize: verseSize - SIZE.step })}>
-          <PiMinus className="text-base" />
-        </IconButton>
-        <span className="px-1 text-sm text-muted">{t("textSize")}</span>
-        <IconButton label={t("larger")} disabled={verseSize >= SIZE.max} onClick={() => set({ verseSize: verseSize + SIZE.step })}>
-          <PiPlus className="text-base" />
-        </IconButton>
-      </div>
-      <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm">
-        <input type="checkbox" checked={translation} onChange={(e) => set({ translation: e.target.checked })} className="size-5 accent-(--accent)" />
-        {t(lang === "ar" ? "showTranslation" : "translation")}
-      </label>
-    </div>
-  );
-};
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // The surah as text. While it is being recited, the current verse is marked and kept in view.
 const ReadingPane = ({ surah, track }) => {
-  const { t } = useT();
+  const { t, lang } = useT();
   const dispatch = useDispatch();
-  const { verseSize, translation, lastRead } = useSelector((s) => s.settings);
+  const [params] = useSearchParams();
+  const asked = Number(params.get("v")) || null;
+  const { verseSize, lastRead } = useSelector((s) => s.settings);
+  const { reading, layout } = useReading();
   const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
 
   const { data: verses, isError, refetch } = useGetVersesQuery(surah.id);
   const { data: opening } = useGetVersesQuery(FATIHAH);
-  const { data: meanings } = useGetTranslationQuery(surah.id, { skip: !translation });
-  const { timings, isLoading: timingLoading } = useTiming(track);
-  const active = useActiveVerse(track, timings, isCurrent);
+  const showMeanings = layout === "verses" && reading !== READING.none;
+  const meanings = useGetMeaningsQuery({ surah: surah.id, count: verses?.length, reading }, { skip: !showMeanings || !verses });
+  const { timings, words, isLoading: timingLoading, isHafs } = useTiming(track);
+  const recited = useRecited(track, timings, words, isCurrent);
+
+  // Words light up only in verses that both sources cut into the same number of words.
+  const followable = useMemo(() => {
+    if (!verses || !words) return null;
+    const last = new Map();
+    for (const w of words) last.set(w.ayah, Math.max(last.get(w.ayah) ?? 0, w.word));
+    return new Set(verses.filter((v) => last.get(v.number) === countWords(v.text)).map((v) => v.number));
+  }, [verses, words]);
+  const word = recited.word && followable?.has(recited.verse) ? recited.word : null;
 
   const listRef = useRef(null);
-  const openedAt = useRef(lastRead?.surah === surah.id ? lastRead.verse : null);
+  const openedAt = useRef(asked ?? (lastRead?.surah === surah.id ? lastRead.verse : null));
   const verseEl = (n) => listRef.current?.querySelector(`[data-verse="${n}"]`);
 
-  // Return to the last verse read, once.
+  // Go to the verse in the address, or return to the last verse read, once.
+  useEffect(() => {
+    if (asked) openedAt.current = asked;
+  }, [asked]);
   useEffect(() => {
     if (!verses || !openedAt.current) return;
-    if (openedAt.current > 1) verseEl(openedAt.current)?.scrollIntoView({ block: "start" });
+    if (openedAt.current > 1) verseEl(openedAt.current)?.scrollIntoView({ block: asked ? "center" : "start" });
     openedAt.current = null;
-  }, [verses]);
+  }, [verses, asked]);
 
-  // Remember the verse at the top of the screen while reading.
+  // Remember the verse at the top of the screen while reading, and stay there when the layout changes.
+  const place = useRef(null);
   useEffect(() => {
     if (!verses) return;
+    if (place.current?.layout !== layout && place.current?.verse > 1) verseEl(place.current.verse)?.scrollIntoView({ block: "start" });
     let timer;
     const io = new IntersectionObserver(
       (entries) => {
-        const top = entries.filter((e) => e.isIntersecting).at(0);
+        const top = entries.find((e) => e.isIntersecting);
         if (!top) return;
+        const verse = Number(top.target.dataset.verse);
+        place.current = { layout, verse };
         clearTimeout(timer);
-        timer = setTimeout(
-          () => dispatch(settingsChanged({ lastRead: { surah: surah.id, verse: Number(top.target.dataset.verse) } })),
-          800,
-        );
+        timer = setTimeout(() => dispatch(settingsChanged({ lastRead: { surah: surah.id, verse } })), 800);
       },
       { rootMargin: "-25% 0px -70% 0px" },
     );
@@ -84,75 +80,58 @@ const ReadingPane = ({ surah, track }) => {
       clearTimeout(timer);
       io.disconnect();
     };
-  }, [verses, surah.id, dispatch]);
+  }, [verses, surah.id, layout, dispatch]);
 
   useEffect(() => {
-    if (!active) return;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    verseEl(active)?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
-  }, [active]);
+    if (recited.verse > 0) verseEl(recited.verse)?.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+  }, [recited.verse]);
+
+  const playFrom = useCallback(
+    (n) => {
+      const seconds = (timings.find((v) => v.ayah === n)?.start_time ?? 0) / 1000;
+      dispatch(isCurrent ? seekTo(seconds) : playTrack({ track, queue: [track], startAt: seconds }));
+    },
+    [timings, isCurrent, track, dispatch],
+  );
 
   if (isError) return <LoadError message={t("textError")} onRetry={refetch} />;
   if (!verses) return <SkeletonRows count={6} className="my-6 h-20" />;
 
   // The basmalah opens every surah but At-Tawbah, and in Al-Fatihah it is verse 1 itself.
   const basmalah = surah.id !== FATIHAH && surah.id !== TAWBAH && opening?.[0]?.text;
-  const showMeanings = translation && meanings?.length === verses.length;
-
-  const playFrom = (n) => {
-    const seconds = (timings.find((v) => v.ayah === n)?.start_time ?? 0) / 1000;
-    if (isCurrent) {
-      dispatch(seekTo(seconds));
-    } else dispatch(playTrack({ track, queue: [track], startAt: seconds }));
+  const shown = {
+    verses,
+    recited: recited.verse,
+    word,
+    marked: asked,
+    onPlay: timings ? playFrom : null,
   };
+  const about = showMeanings && meanings.currentData;
 
   return (
     <div>
-      <Toolbar />
-      <p className="mt-4 text-sm text-muted">{timings ? t("followHint") : track && !timingLoading ? t("noTiming") : "\u00a0"}</p>
-      {basmalah && (
-        <p lang="ar" dir="rtl" className="quran pt-8 pb-2 text-center" style={{ fontSize: verseSize }}>
-          {basmalah}
+      <ReadingToolbar />
+      <p className="mt-4 text-sm text-muted">
+        {!isHafs ? t("notHafs") : timings ? t("followHint") : track && !timingLoading ? t("noTiming") : "\u00a0"}
+      </p>
+      {showMeanings && meanings.isError && (
+        <p className="mt-2 text-sm text-danger">
+          {t("meaningError")}{" "}
+          <button type="button" onClick={meanings.refetch} className="min-h-11 font-medium underline">
+            {t("retry")}
+          </button>
         </p>
       )}
-      <ol ref={listRef} className="mt-4">
-        {verses.map((v, i) => (
-          <li
-            key={v.key}
-            data-verse={v.number}
-            aria-current={active === v.number ? "true" : undefined}
-            className={`scroll-mt-36 border-b border-line px-1 py-5 transition-colors sm:px-4 ${active === v.number ? "bg-mark" : ""}`}
-          >
-            <div dir="rtl" className="flex items-start gap-3 sm:gap-5">
-              <p lang="ar" className="quran min-w-0 flex-1" style={{ fontSize: verseSize }}>
-                {v.text}
-              </p>
-              {timings ? (
-                <button
-                  type="button"
-                  onClick={() => playFrom(v.number)}
-                  aria-label={t("playFromVerse", { n: v.number })}
-                  title={t("playFromVerse", { n: v.number })}
-                  className="mt-3 rounded-full transition-transform hover:scale-110"
-                >
-                  <Medallion n={v.number} />
-                </button>
-              ) : (
-                <span className="mt-3">
-                  <Medallion n={v.number} />
-                </span>
-              )}
-            </div>
-            {showMeanings && (
-              <p lang="en" dir="ltr" className="mt-2 max-w-[70ch] leading-relaxed text-muted">
-                {meanings[i]}
-              </p>
-            )}
-          </li>
-        ))}
-      </ol>
+      <div ref={listRef} key={layout} className="fade-in" style={{ "--verse-size": `${verseSize}px` }}>
+        {basmalah && (
+          <p lang="ar" dir="rtl" data-basmalah className={`quran pt-8 pb-2 text-center ${recited.verse === 0 ? "text-accent" : ""}`}>
+            {basmalah}
+          </p>
+        )}
+        {layout === "pages" ? <MushafPages {...shown} /> : <VerseList {...shown} surah={surah} meanings={about || null} />}
+      </div>
       <p className="mt-6 text-sm text-muted">
-        {t("textSource")} {showMeanings && t("translationSource")}
+        {t("textSource")} {about && t("meaningSource", { name: about.name[lang] ?? about.name.eng, source: about.source ?? "Quranpedia" })}
       </p>
     </div>
   );

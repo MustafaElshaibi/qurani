@@ -102,3 +102,44 @@ test("the plain recitation is preferred, but only if it has the surah", () => {
   assert.equal(q.defaultMoshaf(r, 2).id, 1);
   assert.equal(q.defaultMoshaf(r, 9), null);
 });
+
+test("the recitation code is the folder on the audio server", () => {
+  assert.equal(q.recitationCode("https://cdn.mp3quran.net/audio/maher-muaiqly/r3/"), "maher-muaiqly/r3");
+  assert.equal(q.recitationCode("https://server12.mp3quran.net/maher/"), null);
+  assert.equal(q.recitationCode(undefined), null);
+});
+
+test("wordAt keeps a word lit until the next one begins", () => {
+  const words = [
+    { ayah: 1, word: 1, start: 100, end: 300 },
+    { ayah: 1, word: 2, start: 400, end: 500 },
+    { ayah: 2, word: 1, start: 900, end: 1000 },
+  ];
+  assert.equal(q.wordAt(words, 50), null);
+  assert.equal(q.wordAt(words, 350), words[0]);
+  assert.equal(q.wordAt(words, 400), words[1]);
+  assert.equal(q.wordAt(words, 5000), words[2]);
+  assert.equal(q.wordAt([], 5), null);
+  assert.equal(q.wordAt(null, 5), null);
+});
+
+test("cutting a verse into words never changes it, and marks alone are not words", () => {
+  const text = "۞ إِنَّ ٱلَّذِينَ عِندَ رَبِّكَ ۩";
+  const words = q.splitWords(text);
+  assert.equal(words.map((w) => w.text).join(" "), text);
+  assert.deepEqual(words.map((w) => w.word), [null, 1, 2, 3, 4, null]);
+  assert.equal(q.countWords("قُلۡ هُوَ ٱللَّهُ أَحَدٌ"), 4);
+});
+
+test("verses are grouped by the page they begin on", () => {
+  const groups = q.groupByPage([{ page: 5, number: 1 }, { page: 5, number: 2 }, { page: 6, number: 3 }]);
+  assert.deepEqual(groups.map((g) => [g.page, g.verses.length]), [[5, 2], [6, 1]]);
+});
+
+test("a verse can be named by its numbers", () => {
+  assert.deepEqual(q.verseReference("2:255"), { surah: 2, verse: 255 });
+  assert.deepEqual(q.verseReference(" ٢:٢٥٥ "), { surah: 2, verse: 255 });
+  assert.deepEqual(q.verseReference("18 10"), { surah: 18, verse: 10 });
+  assert.equal(q.verseReference("115:1"), null);
+  assert.equal(q.verseReference("18"), null);
+});

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { PiGearSix, PiMagnifyingGlass, PiUserCircle } from "react-icons/pi";
 import { useT } from "../../i18n/useT";
 import { accountsEnabled } from "../../services/firebase";
@@ -8,6 +8,7 @@ import { IconButton } from "../ui/Button";
 import LanguageSwitch from "./LanguageSwitch";
 import SearchDialog from "./SearchDialog";
 import { nav } from "./nav";
+import { Link, NavLink } from "../ui/Link";
 
 const iconLink = "inline-grid size-11 place-items-center rounded-full text-xl hover:bg-sunken";
 
@@ -29,7 +30,7 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-ground">
+    <header className="site-header sticky top-0 z-30 border-b border-line bg-ground">
       <div className="shell flex h-16 items-center gap-2">
         <Link to="/" className="me-auto flex items-center gap-2.5 rounded-lg md:me-6">
           <img src="/quranLogo.svg" alt="" width="40" height="40" className="size-10" />

@@ -12,13 +12,22 @@ import Toaster from "./components/ui/Toaster";
 import { useT } from "./i18n/useT";
 import Home from "./pages/Home";
 
-const Surahs = lazy(() => import("./pages/Surahs"));
-const Surah = lazy(() => import("./pages/Surah"));
-const Reciters = lazy(() => import("./pages/Reciters"));
-const Reciter = lazy(() => import("./pages/Reciter"));
-const Library = lazy(() => import("./pages/Library"));
-const Live = lazy(() => import("./pages/Live"));
-const Settings = lazy(() => import("./pages/Settings"));
+const load = {
+  surahs: () => import("./pages/Surahs"),
+  surah: () => import("./pages/Surah"),
+  reciters: () => import("./pages/Reciters"),
+  reciter: () => import("./pages/Reciter"),
+  library: () => import("./pages/Library"),
+  live: () => import("./pages/Live"),
+  settings: () => import("./pages/Settings"),
+};
+const Surahs = lazy(load.surahs);
+const Surah = lazy(load.surah);
+const Reciters = lazy(load.reciters);
+const Reciter = lazy(load.reciter);
+const Library = lazy(load.library);
+const Live = lazy(load.live);
+const Settings = lazy(load.settings);
 const Profile = lazy(() => import("./pages/Profile"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const account = (name) => lazy(() => import("./pages/Account").then((m) => ({ default: m[name] })));
@@ -50,10 +59,18 @@ const usePageStart = (mainRef) => {
   return pathname;
 };
 
+// Once the first page has settled, fetch the main pages so that opening one is immediate.
+const usePagesReady = () =>
+  useEffect(() => {
+    const timer = setTimeout(() => Object.values(load).forEach((get) => get().catch(() => {})), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
 const App = () => {
   const { t } = useT();
   const mainRef = useRef(null);
   const pathname = usePageStart(mainRef);
+  usePagesReady();
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -86,7 +103,7 @@ const App = () => {
         </ErrorBoundary>
       </main>
       <Footer />
-      <div className="sticky bottom-0 z-20">
+      <div className="dock sticky bottom-0 z-20">
         <Player />
         <TabBar />
       </div>

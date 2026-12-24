@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Button } from "../components/ui/Button";
 import { Confirm } from "../components/ui/Dialog";
+import ReadingSelect from "../components/quran/ReadingSelect";
 import PageHead from "../components/ui/PageHead";
 import { useInstall } from "../hooks/useInstall";
+import { useReading } from "../hooks/useReading";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { toast } from "../lib/toast";
@@ -52,6 +54,7 @@ const Settings = () => {
   const s = useSelector((state) => state.settings);
   const [confirming, setConfirming] = useState(false);
   const install = useInstall();
+  const { layout } = useReading();
   const set = (change) => dispatch(settingsChanged(change));
   useSeo({ title: t("settings"), noindex: true });
 
@@ -96,7 +99,20 @@ const Settings = () => {
               className="slider block w-full"
             />
           </label>
-          <Switch label={t("showTranslation")} checked={s.translation} onChange={(translation) => set({ translation })} />
+          <Choice
+            legend={t("layout")}
+            name="layout"
+            value={layout}
+            onChange={(next) => set({ layout: next })}
+            options={[
+              ["verses", t("layoutVerses")],
+              ["pages", t("layoutPages")],
+            ]}
+          />
+          <div>
+            <p className="mb-2 text-sm text-muted">{t("underVerse")}</p>
+            <ReadingSelect className="h-12 max-w-sm" />
+          </div>
         </Section>
         <Section title={t("listening")}>
           <Switch label={t("autoplay")} checked={s.autoplay} onChange={(autoplay) => set({ autoplay })} />

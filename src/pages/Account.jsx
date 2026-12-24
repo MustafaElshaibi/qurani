@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { FaFacebook } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 import { Button } from "../components/ui/Button";
@@ -9,6 +9,7 @@ import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { accountsEnabled } from "../services/firebase";
 import { errorCleared, loginWithEmail, loginWithProvider, registerWithEmail, resetPassword } from "../store/authSlice";
+import { Link } from "../components/ui/Link";
 
 const Field = ({ label, error, hint, id, ...props }) => (
   <div>

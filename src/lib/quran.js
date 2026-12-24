@@ -1,6 +1,11 @@
 // Pure helpers: no browser APIs, so they can be unit tested with `npm test`.
 
 export const TOTAL_PAGES = 604;
+export const HAFS = 1;
+
+// What stands under each verse: nothing, a translation ("tr:") or a tafsir ("taf:").
+export const READING = { none: "none", saheeh: "tr:1947", muyassar: "taf:2012" };
+export const defaultReading = (lang) => (lang === "ar" ? READING.none : READING.saheeh);
 
 export const surahIds = (moshaf) =>
   (moshaf?.surah_list ?? "")
@@ -32,6 +37,7 @@ export const buildTrack = ({ reciter, moshaf = reciter.moshaf?.[0], surah }) => 
     moshaf: moshaf.name,
     moshafId: moshaf.id,
     server: withSlash(moshaf.server),
+    riwayah: moshaf.rewaya_id ?? HAFS,
   },
 });
 
@@ -50,7 +56,10 @@ const normalizeServer = (url = "") => withSlash(url.trim()).replace(/^https?:\/\
 export const findTimingRead = (reads, server) =>
   reads?.find((r) => normalizeServer(r.folder_url) === normalizeServer(server));
 
-// Verse being recited at `ms`. 0 is the opening before verse 1; null is unknown.
+// The recitation's name in the current mp3quran.net service, which is its folder on the audio server.
+export const recitationCode = (server = "") => server.match(/^https?:\/\/[^/]+\/audio\/([^?#]+?)\/?$/)?.[1] ?? null;
+
+// Verse being recited at `ms`. 0 or less is the opening before verse 1; null is unknown.
 export const verseAt = (timings, ms) => {
   if (!timings?.length) return null;
   let current = null;
@@ -61,11 +70,52 @@ export const verseAt = (timings, ms) => {
   return current;
 };
 
+// Word being recited at `ms`, from a list sorted by start. A word stays lit until the next one begins.
+export const wordAt = (words, ms) => {
+  let low = 0;
+  let high = (words?.length ?? 0) - 1;
+  let found = null;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    if (words[mid].start <= ms) {
+      found = words[mid];
+      low = mid + 1;
+    } else high = mid - 1;
+  }
+  return found;
+};
+
+// The verse cut at its spaces. Marks that stand alone, such as the one that opens a quarter,
+// belong to no word. Joining `text` with spaces gives back exactly what came in.
+export const splitWords = (text) => {
+  let n = 0;
+  return text.split(" ").map((part) => ({ text: part, word: /[\u0621-\u064a\u0671]/.test(part) ? ++n : null }));
+};
+export const countWords = (text) => splitWords(text).filter((w) => w.word).length;
+
+export const groupByPage = (verses) => {
+  const groups = [];
+  for (const v of verses) {
+    const last = groups.at(-1);
+    if (last && last.page === v.page) last.verses.push(v);
+    else groups.push({ page: v.page, juz: v.juz, verses: [v] });
+  }
+  return groups;
+};
+
+// "2:255", "٢:٢٥٥" and "2 255" all point at a verse.
+export const latinDigits = (text) => text.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+export const verseReference = (text) => {
+  const m = latinDigits(text).trim().match(/^(\d{1,3})\s*[:：\s]\s*(\d{1,3})$/);
+  return m && Number(m[1]) >= 1 && Number(m[1]) <= 114 && Number(m[2]) >= 1 ? { surah: Number(m[1]), verse: Number(m[2]) } : null;
+};
+
 // Translations arrive with footnote markers in HTML; keep only the sentence.
 export const plainTranslation = (html = "") =>
   html
     .replace(/<sup[^>]*>.*?<\/sup>/g, "")
     .replace(/<[^>]+>/g, "")
+    .replace(/\s*\[\d+\]/g, "")
     .trim();
 
 export const formatTime = (seconds) => {

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
 import { PiBookOpen, PiCheckBold, PiDotsThreeBold, PiDownloadSimple, PiPlus, PiUser } from "react-icons/pi";
 import { useT } from "../../i18n/useT";
 import { downloadTrack } from "../../lib/download";
@@ -8,6 +7,7 @@ import { toast } from "../../lib/toast";
 import { libraryCreated, selectLibraries, trackToggled } from "../../store/librarySlice";
 import { IconButton, Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
+import { Link } from "../ui/Link";
 
 const row = "flex min-h-12 w-full items-center gap-3 rounded-lg px-3 text-start hover:bg-sunken";
 

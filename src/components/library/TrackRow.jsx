@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { PiPauseFill, PiPlayFill } from "react-icons/pi";
 import { useT } from "../../i18n/useT";
 import { isActive, playTrack, togglePlay } from "../../store/playerSlice";
+import Bars from "../ui/Bars";
 import FavoriteButton from "./FavoriteButton";
 import TrackMenu from "./TrackMenu";
 
@@ -28,7 +29,16 @@ const TrackRow = ({ track, queue, title, subtitle, lead }) => {
               isCurrent ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
             }`}
           >
-            {playing ? <PiPauseFill /> : <PiPlayFill />}
+            {playing ? (
+              <>
+                <span className="group-hover:hidden group-focus-visible:hidden">
+                  <Bars />
+                </span>
+                <PiPauseFill className="hidden group-hover:block group-focus-visible:block" />
+              </>
+            ) : (
+              <PiPlayFill />
+            )}
           </span>
         </span>
         <span className="min-w-0">

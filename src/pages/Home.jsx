@@ -1,5 +1,4 @@
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
 import { PiBookOpen, PiPlayFill } from "react-icons/pi";
 import HomeHero from "../components/quran/HomeHero";
 import SurahRow from "../components/quran/SurahRow";
@@ -10,6 +9,7 @@ import { useReciters, useSuwar } from "../hooks/useQuran";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { playTrack } from "../store/playerSlice";
+import { Link } from "../components/ui/Link";
 
 const WELL_KNOWN = [102, 54, 51, 5, 92, 81, 253, 20, 201, 40, 307];
 const OFTEN_READ = [18, 36, 55, 56, 67, 1];

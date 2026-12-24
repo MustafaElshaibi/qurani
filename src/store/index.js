@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
-import { quranApi, textApi } from "../services/api";
+import { quranApi, textApi, timingApi } from "../services/api";
 import auth from "./authSlice";
 import libraries from "./librarySlice";
 import player, { connectPlayer } from "./playerSlice";
@@ -11,12 +11,13 @@ export const store = configureStore({
   reducer: {
     [quranApi.reducerPath]: quranApi.reducer,
     [textApi.reducerPath]: textApi.reducer,
+    [timingApi.reducerPath]: timingApi.reducer,
     auth,
     libraries,
     player,
     settings,
   },
-  middleware: (getDefault) => getDefault({ immutableCheck: false, serializableCheck: false }).concat(quranApi.middleware, textApi.middleware),
+  middleware: (getDefault) => getDefault({ immutableCheck: false, serializableCheck: false }).concat(quranApi.middleware, textApi.middleware, timingApi.middleware),
 });
 
 setupListeners(store.dispatch);

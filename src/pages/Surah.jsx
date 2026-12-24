@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { PiCaretLeft, PiCaretRight, PiPauseFill, PiPlayFill } from "react-icons/pi";
 import FavoriteButton from "../components/library/FavoriteButton";
 import TrackMenu from "../components/library/TrackMenu";
@@ -16,6 +16,7 @@ import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { buildTrack, defaultMoshaf, matches } from "../lib/quran";
 import { isActive, playTrack, togglePlay } from "../store/playerSlice";
+import { Link } from "../components/ui/Link";
 
 const select = "h-12 w-full min-w-0 rounded-full border border-line bg-surface px-4 text-base";
 
@@ -129,7 +130,9 @@ const Surah = () => {
               dir="rtl"
               className="font-display text-6xl leading-[1.35] font-semibold text-leaf sm:text-7xl"
             >
-              {surah.arabic || surah.name}
+              <span className="inline-block" style={{ viewTransitionName: "surah-name" }}>
+                {surah.arabic || surah.name}
+              </span>
             </p>
             <p className="w-full text-sky">
               {t(surah.makkia ? "makki" : "madani")}
@@ -168,7 +171,7 @@ const Surah = () => {
                 aria-selected={tab === id}
                 aria-controls="tab-panel"
                 onClick={() => setTab(id)}
-                className={`-mb-px min-h-12 border-b-2 font-medium ${tab === id ? "border-accent text-accent" : "border-transparent text-muted"}`}
+                className={`relative min-h-12 font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-accent after:transition-transform after:duration-300 ${tab === id ? "text-accent" : "text-muted after:scale-x-0"}`}
               >
                 {label}
               </button>

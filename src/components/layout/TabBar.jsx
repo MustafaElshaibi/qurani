@@ -1,6 +1,7 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useT } from "../../i18n/useT";
 import { nav } from "./nav";
+import { NavLink } from "../ui/Link";
 
 const TabBar = () => {
   const { t } = useT();

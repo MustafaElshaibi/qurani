@@ -1,7 +1,14 @@
 import { useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useGetAllRecitersQuery, useGetSuwarQuery, useGetTimingQuery, useGetTimingReadsQuery } from "../services/api";
-import { buildTrack, defaultMoshaf, findTimingRead, hasSurah } from "../lib/quran";
+import {
+  useGetAllRecitersQuery,
+  useGetSuwarQuery,
+  useGetTimingQuery,
+  useGetTimingReadsQuery,
+  useGetVerseTimesQuery,
+  useGetWordTimesQuery,
+} from "../services/api";
+import { HAFS, buildTrack, defaultMoshaf, findTimingRead, hasSurah, recitationCode } from "../lib/quran";
 import { settingsChanged } from "../store/settingsSlice";
 
 const FIRST_CHOICE = 102; // Maher Al Meaqli, until the listener picks someone
@@ -47,11 +54,26 @@ export const useRecitation = (surah) => {
   return { available, reciter, moshafs, moshaf, track, choose };
 };
 
-// Start and end of every verse in a recitation, or null when the source has none.
+// When each verse, and where known each word, is recited. The text shown is Hafs, so a
+// recitation in another riwayah is never matched to it.
 export const useTiming = (track) => {
-  const { data: reads, isLoading } = useGetTimingReadsQuery(undefined, { skip: !track });
-  const read = track && findTimingRead(reads, track.reciter.server);
-  const { data, isFetching } = useGetTimingQuery({ surah: track?.surahId, read: read?.id }, { skip: !read });
-  const timings = read && !isFetching && data?.length ? data : null;
-  return { timings, isLoading: isLoading || isFetching };
+  const isHafs = !track || track.reciter.riwayah === HAFS;
+  const code = track && isHafs ? recitationCode(track.reciter.server) : null;
+  const ask = { code, surah: track?.surahId };
+  const verses = useGetVerseTimesQuery(ask, { skip: !code });
+  const words = useGetWordTimesQuery(ask, { skip: !code });
+
+  // Recitations the current service has no times for may still have them in the older one.
+  const useOlder = Boolean(track) && isHafs && (!code || verses.isError);
+  const reads = useGetTimingReadsQuery(undefined, { skip: !useOlder });
+  const read = useOlder ? findTimingRead(reads.data, track.reciter.server) : null;
+  const older = useGetTimingQuery({ surah: track?.surahId, read: read?.id }, { skip: !read });
+
+  const list = useOlder ? read && older.currentData : verses.currentData;
+  return {
+    timings: list?.length ? list : null,
+    words: code && words.currentData?.length ? words.currentData : null,
+    isLoading: verses.isFetching || reads.isFetching || older.isFetching,
+    isHafs,
+  };
 };

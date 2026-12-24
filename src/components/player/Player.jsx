@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import {
   PiCaretDown,
   PiPauseFill,
@@ -33,6 +33,8 @@ import TrackMenu from "../library/TrackMenu";
 import Avatar from "../ui/Avatar";
 import { IconButton } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
+import StarRing from "./StarRing";
+import { Link } from "../ui/Link";
 
 const usePlayer = () => useSelector((s) => s.player);
 
@@ -135,7 +137,7 @@ const FullPlayer = ({ open, onClose }) => {
   const { t } = useT();
   const { current, status } = usePlayer();
   return (
-    <Dialog open={open} onClose={onClose} label={t("player")} className="h-dvh max-h-none w-screen max-w-none bg-ground">
+    <Dialog open={open} onClose={onClose} label={t("player")} className="sheet h-dvh max-h-none w-screen max-w-none bg-ground">
       <div className="mx-auto flex h-full max-w-md flex-col px-6 pt-3 pb-8">
         <div className="flex justify-between">
           <IconButton label={t("collapse")} onClick={onClose}>
@@ -147,8 +149,10 @@ const FullPlayer = ({ open, onClose }) => {
           </span>
         </div>
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <Avatar reciter={current.reciter} className="size-[min(60vw,34dvh)] text-7xl" />
-          <Link to={`/surah/${current.surahId}`} onClick={onClose} className="mt-8 font-display text-4xl font-semibold">
+          <StarRing turning={status === "playing"}>
+            <Avatar reciter={current.reciter} className="size-[min(48vw,28dvh)] text-7xl" />
+          </StarRing>
+          <Link to={`/surah/${current.surahId}`} onClick={onClose} className="mt-14 font-display text-4xl font-semibold">
             {current.name}
           </Link>
           <Link to={`/reciter/${current.reciter.id}`} onClick={onClose} className="mt-2 text-muted">
@@ -196,7 +200,7 @@ const Player = () => {
   const line = status === "error" ? <span className="text-danger">{t("playError")}</span> : current.reciter.name;
 
   return (
-    <section aria-label={t("player")} className="relative border-t border-line bg-surface">
+    <section aria-label={t("player")} className="rise relative border-t border-line bg-surface">
       {/* Phone */}
       <div className="flex items-center gap-1 p-2 md:hidden">
         <button type="button" onClick={() => setFull(true)} aria-label={t("expand")} className="flex min-w-0 flex-1 items-center gap-3 text-start">
