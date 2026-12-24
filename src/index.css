@@ -1,139 +1,216 @@
-/* @import "tailwindcss";
-@import "./assets/font/stylesheet.css";
-* {
-  font-family: 'Spotify Mix';
-}
-  @theme {
-  --color-btns: #F0F0F0;
-  --color-main-black: #000000;
-  --color-second-black: #121212;
-  --color-shadow-black: #202020;
-  --color-hover-black: #1F1F1F;
-  --color-heading: #FFFFFF;
-  --color-search-dark: #2A2A2A;
-  --color-gray: #b3b3b3;
-  --color-green: #1DB954;
-}
-
-body {
-  background-color: #000000;
-}
-[dir="rtl"] {
-  direction: rtl;
-  text-align: right;
-}
-.container {
-  padding: 0 15px;
-  margin: 0 auto;
-}
-
-.popular-rec .content .box  .play {
-  transition: 0.5s;
-}
-.popular-rec .content .box:hover  .play {
-  display: flex;
-  right: 8px;
-  bottom: 8px;
-  opacity: 1;
-  transform: rotate(0deg);
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1 }
-  50% { opacity: 0.5 }
-}
-
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-.header .logo-svg path {
-  fill: white;
-  transition: all 0.3s ease-in-out;
-} */
-
-
-
 @import "tailwindcss";
-@import "./assets/font/stylesheet.css";
 
-/* Set default font for all */
-* {
-  font-family: 'Spotify Mix', sans-serif;
+/* Interface: Alexandria. Headings and surah names: Reem Kufi. Qur'an text: Amiri Quran. */
+@font-face {
+  font-family: "Alexandria";
+  src: url("./assets/fonts/alexandria-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
-
-/* Use Circular Std Medium for Arabic only */
-html[lang="ar"] * {
-  font-family: 'Circular Std Medium', 'Spotify Mix', sans-serif !important;
+@font-face {
+  font-family: "Alexandria";
+  src: url("./assets/fonts/alexandria-arabic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
 }
-
-@theme {
-  --color-btns: #F0F0F0;
-  --color-main-black: #000000;
-  --color-second-black: #121212;
-  --color-shadow-black: #202020;
-  --color-hover-black: #1F1F1F;
-  --color-heading: #FFFFFF;
-  --color-search-dark: #2A2A2A;
-  --color-gray: #b3b3b3;
-  --color-green: #1DB954;
+@font-face {
+  font-family: "Reem Kufi";
+  src: url("./assets/fonts/reem-kufi-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
-
-html, body, #root {
-  overflow-x: hidden !important;
+@font-face {
+  font-family: "Reem Kufi";
+  src: url("./assets/fonts/reem-kufi-arabic-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
 }
-
-body {
-  background-color: #000000;
-}
-
-[dir="rtl"] {
-  direction: rtl;
-  text-align: right;
-}
-
-.container {
-  padding: 0 15px;
-  margin: 0 auto;
+@font-face {
+  font-family: "Amiri Quran";
+  src: url("./assets/fonts/amiri-quran-arabic-400-normal.woff2") format("woff2");
+  font-display: swap;
 }
 
-.popular-rec .content .box  .play {
-  transition: 0.5s;
+/* The three inks of the logo (gold, vermilion, teal) on lapis. */
+:root {
+  --ground: #f2f6f9;
+  --surface: #ffffff;
+  --sunken: #e4ecf2;
+  --ink: #0d2137;
+  --muted: #4d6178;
+  --line: #cfdbe5;
+  --accent: #14508c;
+  --on-accent: #ffffff;
+  --teal: #00707f;
+  --gold: #8a5c00;
+  --mark: #ffe3a1;
+  --danger: #b3370b;
+  color-scheme: light;
 }
-.popular-rec .content .box:hover  .play {
-  display: flex;
-  right: 8px;
-  bottom: 8px;
-  opacity: 1;
-  transform: rotate(0deg);
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1 }
-  50% { opacity: 0.5 }
+[data-theme="dark"] {
+  --ground: #0a1829;
+  --surface: #12253b;
+  --sunken: #1a324d;
+  --ink: #e8eff6;
+  --muted: #a3b6ca;
+  --line: #26415e;
+  --accent: #ffbf33;
+  --on-accent: #0a1829;
+  --teal: #4cc3d1;
+  --gold: #ffc64d;
+  --mark: #4a3a10;
+  --danger: #ff8a5c;
+  color-scheme: dark;
 }
 
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-mark: var(--mark);
+  --color-danger: var(--danger);
+  /* The lapis panel looks the same in both themes. */
+  --color-lapis: #0f3a68;
+  --color-lapis-deep: #0a2a4e;
+  --color-leaf: #ffb000;
+  --color-sky: #c5dbef;
+  --font-sans: "Alexandria", system-ui, sans-serif;
+  --font-display: "Reem Kufi", "Alexandria", sans-serif;
+  --font-quran: "Amiri Quran", "Amiri", serif;
 }
 
-.animate-shimmer {
-  background: linear-gradient(90deg, #1a1a1a 25%, #2d2d2d 50%, #1a1a1a 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-padding-top: 9rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  dialog {
+    color: inherit;
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(5 17 31 / 0.6);
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
 }
-.header .logo-svg path {
-  fill: white;
-  transition: all 0.3s ease-in-out;
+
+@utility shell {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+@utility quran {
+  font-family: var(--font-quran);
+  line-height: 2.25;
+  font-feature-settings: "calt", "liga", "mark", "mkmk";
+}
+
+/* Long lists: rows outside the screen cost nothing to lay out. */
+@utility lazy-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 4.5rem;
+}
+
+/* Sliders: filled from the reading start, so they mirror in Arabic. */
+.slider {
+  --fill: 0%;
+  appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--line) var(--fill));
+}
+[dir="rtl"] .slider::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--accent) var(--fill), var(--line) var(--fill));
+}
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.skeleton {
+  border-radius: 0.375rem;
+  background: var(--sunken);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The mushaf edge has an invisible slider on top; show its focus on the edge itself. */
+div:has(> .edge-input:focus-visible) {
+  outline: 3px solid var(--color-leaf);
+  outline-offset: 6px;
 }

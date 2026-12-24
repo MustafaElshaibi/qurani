@@ -1,0 +1,211 @@
+import { useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link, useParams } from "react-router-dom";
+import { PiCaretLeft, PiCaretRight, PiPauseFill, PiPlayFill } from "react-icons/pi";
+import FavoriteButton from "../components/library/FavoriteButton";
+import TrackMenu from "../components/library/TrackMenu";
+import TrackRow from "../components/library/TrackRow";
+import MushafEdge from "../components/quran/MushafEdge";
+import ReadingPane from "../components/quran/ReadingPane";
+import Avatar from "../components/ui/Avatar";
+import { Button } from "../components/ui/Button";
+import FilterInput from "../components/ui/FilterInput";
+import { LoadError, Message, SkeletonRows } from "../components/ui/Message";
+import { useRecitation, useSuwar } from "../hooks/useQuran";
+import { useSeo } from "../hooks/useSeo";
+import { useT } from "../i18n/useT";
+import { buildTrack, defaultMoshaf, matches } from "../lib/quran";
+import { isActive, playTrack, togglePlay } from "../store/playerSlice";
+
+const select = "h-12 w-full min-w-0 rounded-full border border-line bg-surface px-4 text-base";
+
+const Picker = ({ recitation }) => {
+  const { t } = useT();
+  const { available, reciter, moshafs, moshaf, choose } = recitation;
+  if (!reciter) return <div className="skeleton h-12 flex-1" />;
+  return (
+    <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+      <label className="min-w-0">
+        <span className="sr-only">{t("recitedBy")}</span>
+        <select value={reciter.id} onChange={(e) => choose(Number(e.target.value))} className={select}>
+          {available.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      {moshafs.length > 1 && (
+        <label className="min-w-0">
+          <span className="sr-only">{t("recitation")}</span>
+          <select value={moshaf.id} onChange={(e) => choose(reciter.id, Number(e.target.value))} className={select}>
+            {moshafs.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+    </div>
+  );
+};
+
+const RecitersTab = ({ surah, available }) => {
+  const { t } = useT();
+  const [query, setQuery] = useState("");
+  const tracks = useMemo(
+    () => available.map((r) => buildTrack({ reciter: r, moshaf: defaultMoshaf(r, surah.id), surah })),
+    [available, surah],
+  );
+  const shown = tracks.filter((x) => matches(query, x.reciter.name));
+  return (
+    <div className="pt-5">
+      <FilterInput label={t("filterReciters")} value={query} onChange={setQuery} />
+      <ul className="mt-4">
+        {shown.map((track) => (
+          <TrackRow
+            key={track.id}
+            track={track}
+            queue={tracks}
+            title={track.reciter.name}
+            subtitle={track.reciter.moshaf}
+            lead={<Avatar reciter={track.reciter} />}
+          />
+        ))}
+      </ul>
+      {!shown.length && <Message>{t("noReciter", { q: query.trim() })}</Message>}
+    </div>
+  );
+};
+
+const Surah = () => {
+  const { surahId } = useParams();
+  const { t, isArabic } = useT();
+  const dispatch = useDispatch();
+  const { suwar, isError, refetch } = useSuwar();
+  const surah = suwar.find((s) => s.id === Number(surahId));
+  const recitation = useRecitation(surah);
+  const { track, available } = recitation;
+  const [tab, setTab] = useState("text");
+  const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
+  const playing = useSelector((s) => Boolean(track) && s.player.current?.id === track.id && isActive(s.player));
+
+  useSeo({
+    title: surah && (isArabic ? `سورة ${surah.name}` : `Surah ${surah.name}`),
+    path: `/surah/${surahId}`,
+    description:
+      surah && (isArabic ? `اقرأ سورة ${surah.name} واستمع إليها.` : `Read Surah ${surah.name} in Arabic and English, and listen to it.`),
+  });
+
+  if (isError) return <LoadError onRetry={refetch} />;
+  if (!suwar.length)
+    return (
+      <div className="shell pt-10">
+        <SkeletonRows count={6} className="h-20" />
+      </div>
+    );
+  if (!surah) return <Message title={t("noSuchSurah")} action={<Button to="/chapters">{t("allSurahs")}</Button>} />;
+
+  const before = suwar.find((s) => s.id === surah.id - 1);
+  const after = suwar.find((s) => s.id === surah.id + 1);
+  const tabs = [
+    ["text", t("textTab")],
+    ["reciters", t("recitersTab", { n: available.length })],
+  ];
+
+  return (
+    <article>
+      <header className="bg-lapis text-white">
+        <div className="shell pt-8 pb-6">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+            <div className={isArabic ? "hidden" : ""}>
+              <h1 className="font-display text-4xl font-semibold sm:text-5xl">{surah.name}</h1>
+            </div>
+            <p
+              role={isArabic ? "heading" : undefined}
+              aria-level={isArabic ? 1 : undefined}
+              lang="ar"
+              dir="rtl"
+              className="font-display text-6xl leading-[1.35] font-semibold text-leaf sm:text-7xl"
+            >
+              {surah.arabic || surah.name}
+            </p>
+            <p className="w-full text-sky">
+              {t(surah.makkia ? "makki" : "madani")},{" "}
+              {surah.start_page === surah.end_page
+                ? t("page", { n: surah.start_page }).toLowerCase()
+                : t("pages", { a: surah.start_page, b: surah.end_page }).toLowerCase()}
+            </p>
+          </div>
+          <MushafEdge suwar={suwar} page={surah.start_page} range={[surah.start_page, surah.end_page]} className="mt-5 h-9" />
+        </div>
+      </header>
+
+      <div className="shell">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex items-start gap-2 pt-6">
+            <Button onClick={() => dispatch(isCurrent ? togglePlay() : playTrack({ track, queue: [track] }))} disabled={!track} className="h-12">
+              {playing ? <PiPauseFill /> : <PiPlayFill />} {t(playing ? "pause" : "listen")}
+            </Button>
+            <Picker recitation={recitation} />
+            {track && (
+              <span className="hidden sm:flex">
+                <FavoriteButton track={track} />
+                <TrackMenu track={track} />
+              </span>
+            )}
+          </div>
+
+          <div role="tablist" className="mt-6 flex gap-6 border-b border-line">
+            {tabs.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`tab-${id}`}
+                aria-selected={tab === id}
+                aria-controls="tab-panel"
+                onClick={() => setTab(id)}
+                className={`-mb-px min-h-12 border-b-2 font-medium ${tab === id ? "border-accent text-accent" : "border-transparent text-muted"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+            {tab === "text" ? (
+              <ReadingPane key={surah.id} surah={surah} track={track} />
+            ) : (
+              <RecitersTab surah={surah} available={available} />
+            )}
+          </div>
+
+          <nav className="mt-10 flex justify-between gap-4">
+            {before ? (
+              <Link to={`/surah/${before.id}`} className="flex min-h-12 items-center gap-2 rounded-lg font-medium hover:text-accent">
+                <PiCaretLeft className="rtl:-scale-x-100" />
+                <span>
+                  <span className="block text-sm font-normal text-muted">{t("previousSurah")}</span>
+                  {before.name}
+                </span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {after && (
+              <Link to={`/surah/${after.id}`} className="flex min-h-12 items-center gap-2 rounded-lg text-end font-medium hover:text-accent">
+                <span>
+                  <span className="block text-sm font-normal text-muted">{t("nextSurah")}</span>
+                  {after.name}
+                </span>
+                <PiCaretRight className="rtl:-scale-x-100" />
+              </Link>
+            )}
+          </nav>
+        </div>
+      </div>
+    </article>
+  );
+};
+export default Surah;
