@@ -3,7 +3,7 @@ import { Button } from "./Button";
 
 export const Message = ({ title, children, action }) => (
   <div className="py-14 text-center">
-    {title && <p className="font-display text-2xl font-semibold">{title}</p>}
+    {title && <h1 className="font-display text-2xl font-semibold">{title}</h1>}
     {children && <p className="mx-auto mt-2 max-w-md text-muted">{children}</p>}
     {action && <div className="mt-5 flex justify-center">{action}</div>}
   </div>

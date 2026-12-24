@@ -33,18 +33,18 @@ const ReadingToolbar = () => {
             type="button"
             aria-pressed={layout === id}
             onClick={() => set({ layout: id })}
-            className={`relative flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${layout === id ? "text-accent" : "text-muted"}`}
+            className={`relative flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-sm font-medium transition-colors max-sm:px-3 ${layout === id ? "text-accent" : "text-muted"}`}
           >
             <Icon className="text-lg" /> {label}
           </button>
         ))}
       </div>
-      {layout === "verses" && <ReadingSelect className="h-11 min-w-0 flex-1 basis-52 sm:max-w-80" />}
+      {layout === "verses" && <ReadingSelect className="order-last h-11 min-w-0 flex-1 basis-full sm:order-none sm:max-w-80 sm:basis-52" />}
       <div role="group" aria-label={t("textSize")} className="ms-auto flex items-center">
         <IconButton label={t("smaller")} disabled={verseSize <= SIZE.min} onClick={() => set({ verseSize: verseSize - SIZE.step })}>
           <PiMinus className="text-base" />
         </IconButton>
-        <span className="px-1 text-sm text-muted">{t("textSize")}</span>
+        <span className="hidden px-1 text-sm text-muted sm:inline">{t("textSize")}</span>
         <IconButton label={t("larger")} disabled={verseSize >= SIZE.max} onClick={() => set({ verseSize: verseSize + SIZE.step })}>
           <PiPlus className="text-base" />
         </IconButton>

@@ -88,7 +88,8 @@ const ReadingPane = ({ surah, track }) => {
 
   const playFrom = useCallback(
     (n) => {
-      const seconds = (timings.find((v) => v.ayah === n)?.start_time ?? 0) / 1000;
+      // A hair past the start, so that rounding never lands on the end of the verse before.
+      const seconds = (timings.find((v) => v.ayah === n)?.start_time ?? 0) / 1000 + 0.03;
       dispatch(isCurrent ? seekTo(seconds) : playTrack({ track, queue: [track], startAt: seconds }));
     },
     [timings, isCurrent, track, dispatch],

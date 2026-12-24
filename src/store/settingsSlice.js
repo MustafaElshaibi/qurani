@@ -9,7 +9,7 @@ const slice = createSlice({
   initialState: {
     lang: ["ar", "eng"].includes(readText("lang")) ? readText("lang") : deviceLang(),
     theme: saved.theme ?? "system", // system | light | dark
-    verseSize: saved.verseSize ?? 34, // px
+    verseSize: saved.verseSize ?? 36, // px
     reading: saved.reading ?? null, // what stands under each verse; null follows the language
     layout: saved.layout ?? null, // verses | pages; null follows the language
     autoplay: saved.autoplay ?? true,

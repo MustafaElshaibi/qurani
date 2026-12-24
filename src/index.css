@@ -48,6 +48,7 @@
   --teal: #00707f;
   --gold: #8a5c00;
   --mark: #ffe3a1;
+  --word: #ad3108;
   --danger: #b3370b;
   color-scheme: light;
 }
@@ -63,6 +64,7 @@
   --teal: #4cc3d1;
   --gold: #ffc64d;
   --mark: #4a3a10;
+  --word: #ffc64d;
   --danger: #ff8a5c;
   color-scheme: dark;
 }
@@ -139,7 +141,7 @@
 
 @utility quran {
   font-family: var(--font-quran);
-  font-size: var(--verse-size, 2.125rem);
+  font-size: var(--verse-size, 2.25rem);
   line-height: 2.25;
   font-feature-settings: "calt", "liga", "mark", "mkmk";
 }
@@ -196,16 +198,18 @@
 .verse-run {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding-block: 0.1em;
-  border-radius: 0.25em;
-  transition: background-color 0.5s;
+  padding-bottom: 0.3em;
 }
-.verse-on,
+.verse-on {
+  /* Qur'an fonts leave tall room above the letters, so the mark begins lower than the line box. */
+  background-image: linear-gradient(transparent 28%, var(--mark) 28%);
+}
 .verse-found {
   background-color: var(--mark);
 }
+/* Red ink for the word at hand, as scribes used it. */
 .word-now {
-  color: var(--accent);
+  color: var(--word);
 }
 
 /* Parts that stay in place, or travel, while the page changes. */

@@ -9,7 +9,7 @@ const Verse = memo(({ verse, active, marked, word, onPlay }) => (
     <span data-verse={verse.number} aria-current={active ? "true" : undefined} className={`verse-run ${active ? "verse-on" : marked ? "verse-found" : ""}`}>
       <VerseText text={verse.text} word={word} />
     </span>
-    <VerseNumber n={verse.number} active={active} onPlay={onPlay} size="size-[1.35em] text-[0.42em]/none" className="mx-[0.15em] inline-block align-middle text-[0.95em] leading-none" />{" "}
+    <VerseNumber n={verse.number} active={active} onPlay={onPlay} size="size-[2.7em] text-[0.42em]/none" className="mx-[0.12em] inline-block align-[-0.28em] leading-none" />{" "}
   </>
 ));
 Verse.displayName = "Verse";

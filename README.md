@@ -1,126 +1,50 @@
 # Qurani
 
-Qurani is a beautifully designed, modern web application for reading, listening, and learning the Holy Quran. Built by **Elshaibi**, it offers a seamless experience with a focus on accessibility, speed, and elegant UI.
+Read the Qur’an and listen to more than 200 reciters, in Arabic and English. Each verse, and where the recording allows each word, is marked as it is recited.
 
----
+## What it does
 
-## 🌟 Features
+- **Read** verse by verse with a translation or tafsir, or in pages cut like the Madinah mushaf.
+- **Listen** with a player that keeps going between pages, remembers your place, and works from the lock screen.
+- **Follow along**: tap a verse number to hear it from there. Recitations in another riwayah are never matched to the Hafs text.
+- **Search** surahs, reciters and the words of any verse, or type `2:255`.
+- **Keep** favorites and libraries on the device, and in an account if accounts are set up.
+- **Watch** the live streams from Makkah and Madinah.
+- Light and dark themes, full right-to-left layout, keyboard and screen reader support, reduced motion, and offline reading of surahs opened before.
 
-- **Browse All Surahs:** Explore all Quranic chapters with details and audio.
-- **Reciters Gallery:** Listen to recitations from a wide selection of famous reciters.
-- **Audio Player:** Advanced player with queue, play-all, and progress tracking.
-- **SVG Quran Pages:** View high-quality Quran pages as SVG images.
-- **User Authentication:** Secure login/register with Google support.
-- **Favorites & Libraries:** Bookmark surahs and manage your personal library.
-- **Live Streams:** Watch live Makkah & Madinah streams.
-- **Multi-language:** English & Arabic support with instant switching.
-- **Responsive Design:** Optimized for mobile and desktop.
-- **Modern UI:** Smooth transitions, skeleton loaders, and dark mode.
-- **Reciter Info:** AI-powered reciter descriptions and images.
-- **Settings:** Customize playback quality and language.
+## Where the content comes from
 
----
+| Content | Source |
+| --- | --- |
+| Recordings, reciters, surah names, live streams | [mp3quran.net API v3](https://mp3quran.net/api) |
+| Verse and word timing | mp3quran.net API v4, then v3 |
+| Qur’an text, page numbers, translations, tafsir, verse search | [Quranpedia API v2](https://api.quranpedia.net), with mp3quran.net v4 as the spare for the text |
 
-## 🛠️ Tech Stack
+Neither needs a key. The Qur’an text is shown exactly as it arrives.
 
-- **Frontend:** [React](https://react.dev/), [Vite](https://vitejs.dev/)
-- **State Management:** [Redux Toolkit](https://redux-toolkit.js.org/)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
-- **Routing:** [React Router](https://reactrouter.com/)
-- **Authentication:** [Firebase](https://firebase.google.com/)
-- **APIs:** [mp3quran.net](https://mp3quran.net/api/), [Google Custom Search](https://developers.google.com/custom-search/v1/overview), [Google Gemini AI](https://ai.google.dev/)
-- **Icons:** [React Icons](https://react-icons.github.io/react-icons/)
-- **Deployment:** [Vercel](https://vercel.com/)
-- **Linting:** [ESLint](https://eslint.org/)
+## Run it
 
----
+Needs Node 20 or later.
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js (v16+)
-- npm
-
-### Installation
-
-```sh
-git clone https://github.com/MustafaElshaibi/qurani.git
-cd qurani
+```bash
 npm install
-```
-
-### Development
-
-```sh
-npm run dev
-```
-Visit [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Build for Production
-
-```sh
-npm run build
-```
-
-### Lint
-
-```sh
+npm run dev      # http://localhost:5173
+npm test         # unit tests
 npm run lint
+npm run build    # output in dist/
 ```
 
----
+It works with no settings. For accounts, reciter photos and the YouTube list, copy `.env.example` to `.env` and fill it in.
 
-## 📁 Project Structure
+Keys that start with `VITE_` end up in the browser, so limit each one to your site’s address and to the one API it is for, in the Google Cloud console.
 
-```
-src/
-  App.jsx
-  main.jsx
-  index.css
-  assets/
-    font/
-    images/
-  auth/
-  components/
-    commen/
-    libraries/
-    uncommen/
-  pages/
-    AllReciters.jsx
-    AllSurah.jsx
-    Error.jsx
-    Home.jsx
-    ListSurahOfReciter.jsx
-    LiveList.jsx
-    Login.jsx
-    Profile.jsx
-    Register.jsx
-    Settings.jsx
-    SurahInfoPage.jsx
-  rtk/
-    store.js
-    Reducers/
-    Services/
-  services/
-  utility/
-```
+## How it is laid out
 
----
+- `src/services`: the APIs, the audio element, Firebase (loaded only when needed)
+- `src/store`: player, settings, libraries, account sync
+- `src/lib/quran.js`: the rules, without browser code, covered by `tests/`
+- `src/i18n/strings.js`: every word of the interface in both languages
+- `src/components`, `src/pages`: the interface
+- `public/sw.js`: offline reading
 
-## 📚 Credits
-
-- Quranic text and audio from [mp3quran.net](https://mp3quran.net/)
-- Fonts by [elharrakfonts.com](https://elharrakfonts.com) (see `src/assets/font/Quran Surah 2/COPYRIGHT.txt`)
-- Icons from [React Icons](https://react-icons.github.io/react-icons/)
-- Developed with ❤️ by **Elshaibi**
-
----
-
-## 📝 License
-
-This project is for educational and personal use it doesn't have any license if you want to inhance then god bless you. Please review font and API licenses before deploying commercially.
-
----
-
-**Qurani** — Your gateway to the Holy Quran, beautifully crafted by Elshaibi.
+Made by [Elshaibi](https://github.com/MustafaElshaibi).
