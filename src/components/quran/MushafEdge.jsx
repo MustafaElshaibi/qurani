@@ -40,7 +40,7 @@ const MushafEdge = ({ suwar, page, range, onChange, className = "h-24" }) => {
           value={page}
           onChange={(e) => onChange(Number(e.target.value))}
           aria-label={t("spineLabel")}
-          aria-valuetext={`${t("page", { n: page })}, ${surah?.name ?? ""}`}
+          aria-valuetext={`${t("page", { n: page })}${t("comma")}${surah?.name ?? ""}`}
           title={num(page)}
           className="edge-input absolute inset-0 size-full cursor-ew-resize opacity-0"
         />

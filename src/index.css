@@ -105,6 +105,10 @@
   body {
     min-height: 100dvh;
   }
+  /* Reem Kufi sets Latin words a little close together. */
+  .font-display:lang(en) {
+    word-spacing: 0.08em;
+  }
   :focus-visible {
     outline: 3px solid var(--color-leaf);
     outline-offset: 2px;

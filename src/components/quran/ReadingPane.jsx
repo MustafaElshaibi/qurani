@@ -121,7 +121,7 @@ const ReadingPane = ({ surah, track }) => {
             key={v.key}
             data-verse={v.number}
             aria-current={active === v.number ? "true" : undefined}
-            className={`scroll-mt-36 rounded-xl border-b border-line px-1 py-5 transition-colors sm:px-4 ${active === v.number ? "bg-mark" : ""}`}
+            className={`scroll-mt-36 border-b border-line px-1 py-5 transition-colors sm:px-4 ${active === v.number ? "bg-mark" : ""}`}
           >
             <div dir="rtl" className="flex items-start gap-3 sm:gap-5">
               <p lang="ar" className="quran min-w-0 flex-1" style={{ fontSize: verseSize }}>

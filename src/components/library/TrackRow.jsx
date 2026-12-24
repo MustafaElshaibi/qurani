@@ -18,7 +18,7 @@ const TrackRow = ({ track, queue, title, subtitle, lead }) => {
       <button
         type="button"
         onClick={() => dispatch(isCurrent ? togglePlay() : playTrack({ track, queue }))}
-        aria-label={t(playing ? "pauseName" : "play", { name: `${title}, ${subtitle}` })}
+        aria-label={t(playing ? "pauseName" : "play", { name: `${title}${t("comma")}${subtitle}` })}
         className="group flex min-w-0 flex-1 items-center gap-4 rounded-lg py-3 text-start"
       >
         <span className="relative">

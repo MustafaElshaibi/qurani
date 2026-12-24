@@ -132,7 +132,8 @@ const Surah = () => {
               {surah.arabic || surah.name}
             </p>
             <p className="w-full text-sky">
-              {t(surah.makkia ? "makki" : "madani")},{" "}
+              {t(surah.makkia ? "makki" : "madani")}
+              {t("comma")}
               {surah.start_page === surah.end_page
                 ? t("page", { n: surah.start_page }).toLowerCase()
                 : t("pages", { a: surah.start_page, b: surah.end_page }).toLowerCase()}

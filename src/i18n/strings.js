@@ -1,5 +1,8 @@
 // Every word in the interface, in both languages. {name} marks a value filled in later.
 export const strings = {
+  // Joins short facts in one line
+  comma: [", ", "، "],
+
   // Navigation
   home: ["Home", "الرئيسية"],
   surahs: ["Surahs", "السور"],
@@ -17,7 +20,7 @@ export const strings = {
   loading: ["Loading", "جارٍ التحميل"],
 
   // Home
-  homeTitle: ["Read and listen to the Qur'an", "اقرأ القرآن الكريم واستمع إليه"],
+  homeTitle: ["Read and listen to the Qur’an", "اقرأ القرآن الكريم واستمع إليه"],
   spineLabel: ["Page of the mushaf", "صفحة المصحف"],
   spineHint: ["Slide along the mushaf to choose a surah.", "مرّر على المصحف لاختيار سورة."],
   page: ["Page {n}", "صفحة {n}"],
@@ -42,32 +45,32 @@ export const strings = {
   filterSurahs: ["Find a surah by name or number", "ابحث عن سورة بالاسم أو الرقم"],
   noSurah: ["No surah matches “{q}”.", "لا توجد سورة تطابق «{q}»."],
   textTab: ["Text", "النص"],
-  recitersTab: ["{n} reciters", "{n} قارئًا"],
+  recitersTab: ["{n} reciters", "القرّاء ({n})"],
   recitedBy: ["Recited by", "بصوت"],
   recitation: ["Recitation", "الرواية"],
   verse: ["Verse {n}", "الآية {n}"],
   playFromVerse: ["Play from verse {n}", "استمع من الآية {n}"],
   followHint: ["Tap a verse number to listen from there.", "اضغط رقم الآية للاستماع منها."],
-  noTiming: ["This recitation has no verse timing, so the text can't follow it.", "لا يتوفر توقيت الآيات لهذه التلاوة، فلن يتتبعها النص."],
+  noTiming: ["This recitation has no verse timing, so the text can’t follow it.", "لا يتوفر توقيت الآيات لهذه التلاوة، فلن يتتبعها النص."],
   textSize: ["Text size", "حجم النص"],
   smaller: ["Smaller text", "تصغير النص"],
   larger: ["Larger text", "تكبير النص"],
   translation: ["English translation", "الترجمة الإنجليزية"],
   textSource: ["Arabic text (Uthmani script) from Quran.com.", "النص العربي بالرسم العثماني من Quran.com."],
   translationSource: ["Translation: Saheeh International.", "الترجمة: صحيح إنترناشيونال."],
-  textError: ["The text didn't load. Check your connection, then try again.", "لم يُحمَّل النص. تحقق من اتصالك ثم أعد المحاولة."],
+  textError: ["The text didn’t load. Check your connection, then try again.", "لم يُحمَّل النص. تحقق من اتصالك ثم أعد المحاولة."],
   previousSurah: ["Previous surah", "السورة السابقة"],
   nextSurah: ["Next surah", "السورة التالية"],
   noSuchSurah: ["There is no surah with that number.", "لا توجد سورة بهذا الرقم."],
 
   // Reciters
-  recitersIntro: ["{n} reciters", "{n} قارئًا"],
+  recitersIntro: ["{n} reciters", "عدد القرّاء: {n}"],
   filterReciters: ["Find a reciter", "ابحث عن قارئ"],
   noReciter: ["No reciter matches “{q}”.", "لا يوجد قارئ يطابق «{q}»."],
-  noSuchReciter: ["This reciter isn't available.", "هذا القارئ غير متاح."],
-  surahCount: ["{n} surahs", "{n} سورة"],
+  noSuchReciter: ["This reciter isn’t available.", "هذا القارئ غير متاح."],
+  surahCount: ["Surahs: {n}", "عدد السور: {n}"],
   playAll: ["Play all", "تشغيل الكل"],
-  visits: ["{n} page visits", "{n} زيارة للصفحة"],
+  visits: ["Page visits: {n}", "زيارات الصفحة: {n}"],
   aboutSource: ["Found with a web search", "من نتائج البحث على الإنترنت"],
   showMore: ["Show more", "عرض المزيد"],
 
@@ -80,7 +83,7 @@ export const strings = {
   download: ["Download", "تنزيل"],
   downloading: ["Downloading…", "جارٍ التنزيل…"],
   downloaded: ["Downloaded", "تم التنزيل"],
-  downloadFailed: ["The download didn't finish. Try again.", "لم يكتمل التنزيل. أعد المحاولة."],
+  downloadFailed: ["The download didn’t finish. Try again.", "لم يكتمل التنزيل. أعد المحاولة."],
   openReciter: ["Open reciter", "صفحة القارئ"],
   openSurah: ["Open surah", "صفحة السورة"],
   addToLibrary: ["Save to", "احفظ في"],
@@ -88,7 +91,7 @@ export const strings = {
 
   // Library
   favorites: ["Favorites", "المفضلة"],
-  libraryIntro: ["Recitations you've saved.", "التلاوات التي حفظتها."],
+  libraryIntro: ["Recitations you’ve saved.", "التلاوات التي حفظتها."],
   emptyFavorites: ["Nothing here yet. Tap the heart beside a recitation to keep it here.", "لا شيء هنا بعد. اضغط على القلب بجانب التلاوة لحفظها هنا."],
   emptyLibrary: ["This library is empty. Add a recitation from its options menu.", "هذه المكتبة فارغة. أضف تلاوة من قائمة خياراتها."],
   browseReciters: ["Browse reciters", "تصفح القرّاء"],
@@ -117,7 +120,7 @@ export const strings = {
   expand: ["Open player", "فتح المشغّل"],
   collapse: ["Close player view", "تصغير المشغّل"],
   stop: ["Stop and close", "إيقاف وإغلاق"],
-  playError: ["This recitation didn't load.", "لم تُحمَّل هذه التلاوة."],
+  playError: ["This recitation didn’t load.", "لم تُحمَّل هذه التلاوة."],
 
   // Search
   searchHint: ["Surah name, number or reciter", "اسم السورة أو رقمها أو اسم القارئ"],
@@ -125,8 +128,8 @@ export const strings = {
 
   // Live
   liveTitle: ["Live from Makkah and Madinah", "مباشر من مكة والمدينة"],
-  liveOff: ["Live streams aren't set up on this site.", "البث المباشر غير مفعّل على هذا الموقع."],
-  liveError: ["The list of streams didn't load.", "لم تُحمَّل قائمة البث."],
+  liveOff: ["Live streams aren’t set up on this site.", "البث المباشر غير مفعّل على هذا الموقع."],
+  liveError: ["The list of streams didn’t load.", "لم تُحمَّل قائمة البث."],
   liveNone: ["No stream is live right now.", "لا يوجد بث مباشر الآن."],
   watchOnYouTube: ["Watch on YouTube", "شاهد على يوتيوب"],
 
@@ -155,7 +158,7 @@ export const strings = {
   signOutFailed: ["Sign-out needs a connection, so your libraries can be saved first.", "يحتاج تسجيل الخروج إلى اتصال لحفظ مكتباتك أولًا."],
   register: ["Create account", "إنشاء حساب"],
   signInIntro: ["Keep your favorites and your place on every device.", "احتفظ بمفضلتك وموضعك على كل أجهزتك."],
-  accountsOff: ["Accounts aren't set up on this site. Everything else works without one.", "الحسابات غير مفعّلة على هذا الموقع، وكل شيء آخر يعمل بدونها."],
+  accountsOff: ["Accounts aren’t set up on this site. Everything else works without one.", "الحسابات غير مفعّلة على هذا الموقع، وكل شيء آخر يعمل بدونها."],
   withGoogle: ["Continue with Google", "المتابعة عبر Google"],
   withFacebook: ["Continue with Facebook", "المتابعة عبر Facebook"],
   or: ["or", "أو"],
@@ -166,10 +169,10 @@ export const strings = {
     "At least 8 characters, with upper and lower case letters, a number and a symbol.",
     "٨ أحرف على الأقل، منها حرف كبير وحرف صغير ورقم ورمز.",
   ],
-  passwordMismatch: ["The passwords don't match.", "كلمتا المرور غير متطابقتين."],
+  passwordMismatch: ["The passwords don’t match.", "كلمتا المرور غير متطابقتين."],
   forgot: ["Forgot your password?", "نسيت كلمة المرور؟"],
   resetTitle: ["Reset your password", "إعادة تعيين كلمة المرور"],
-  resetIntro: ["Enter your email and we'll send you a link to choose a new one.", "أدخل بريدك وسنرسل إليك رابطًا لاختيار كلمة مرور جديدة."],
+  resetIntro: ["Enter your email and we’ll send you a link to choose a new one.", "أدخل بريدك وسنرسل إليك رابطًا لاختيار كلمة مرور جديدة."],
   resetSend: ["Send link", "أرسل الرابط"],
   resetSent: ["If that email has an account, a link is on its way.", "إن كان لهذا البريد حساب، فسيصلك الرابط قريبًا."],
   noAccount: ["New here?", "ليس لديك حساب؟"],
@@ -179,7 +182,7 @@ export const strings = {
   libraryCount: ["Libraries", "المكتبات"],
   emailUnverified: ["Email not verified", "البريد غير موثّق"],
   emailVerified: ["Email verified", "البريد موثّق"],
-  err_badLogin: ["That email and password don't match an account.", "البريد أو كلمة المرور غير صحيحة."],
+  err_badLogin: ["That email and password don’t match an account.", "البريد أو كلمة المرور غير صحيحة."],
   err_badEmail: ["Enter a valid email address.", "أدخل بريدًا إلكترونيًا صحيحًا."],
   err_emailTaken: ["That email already has an account. Sign in instead.", "لهذا البريد حساب بالفعل. سجّل الدخول."],
   err_weakPassword: ["Choose a stronger password.", "اختر كلمة مرور أقوى."],
@@ -187,15 +190,15 @@ export const strings = {
   err_offline: ["No connection. Check your internet, then try again.", "لا يوجد اتصال. تحقق من الإنترنت ثم أعد المحاولة."],
   err_popupBlocked: ["Your browser blocked the sign-in window. Allow pop-ups, then try again.", "حظر المتصفح نافذة الدخول. اسمح بالنوافذ المنبثقة ثم أعد المحاولة."],
   err_otherProvider: ["That email uses another way to sign in.", "هذا البريد مسجل بطريقة دخول أخرى."],
-  err_generic: ["Sign-in didn't work. Try again.", "تعذر تسجيل الدخول. أعد المحاولة."],
+  err_generic: ["Sign-in didn’t work. Try again.", "تعذر تسجيل الدخول. أعد المحاولة."],
 
   // Everything else
-  dataError: ["This didn't load. Check your connection, then try again.", "تعذر التحميل. تحقق من اتصالك ثم أعد المحاولة."],
-  notFound: ["This page doesn't exist", "هذه الصفحة غير موجودة"],
+  dataError: ["This didn’t load. Check your connection, then try again.", "تعذر التحميل. تحقق من اتصالك ثم أعد المحاولة."],
+  notFound: ["This page doesn’t exist", "هذه الصفحة غير موجودة"],
   notFoundBody: ["The link may be old or mistyped.", "قد يكون الرابط قديمًا أو مكتوبًا خطأ."],
   goHome: ["Go to home", "إلى الصفحة الرئيسية"],
   crashed: ["Something stopped working on this page", "حدث خطأ في هذه الصفحة"],
   reload: ["Reload", "إعادة التحميل"],
-  credits: ["Recitations from mp3quran.net. Qur'an text from Quran.com.", "التلاوات من mp3quran.net، ونص القرآن من Quran.com."],
+  credits: ["Recitations from mp3quran.net. Qur’an text from Quran.com.", "التلاوات من mp3quran.net، ونص القرآن من Quran.com."],
   madeBy: ["Made by Elshaibi", "من تطوير Elshaibi"],
 };

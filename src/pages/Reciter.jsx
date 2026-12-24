@@ -96,7 +96,7 @@ const Reciter = () => {
           <Avatar reciter={reciter} src={info ? (info.img ?? null) : null} className="size-32 text-5xl sm:size-40" />
           <div className="min-w-0">
             <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">{reciter.name}</h1>
-            <p className="mt-1 text-sky">{facts.join(isArabic ? "، " : ", ") || "\u00a0"}</p>
+            <p className="mt-1 text-sky">{facts.join(t("comma")) || "\u00a0"}</p>
             {info?.description && (
               <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-sky">
                 {info.description}{" "}

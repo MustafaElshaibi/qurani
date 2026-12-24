@@ -16,7 +16,9 @@ const SurahRow = ({ surah }) => {
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium group-hover:text-accent">{surah.name}</span>
           <span className="block truncate text-sm text-muted">
-            {t(surah.makkia ? "makki" : "madani")}, {pages.charAt(0).toLowerCase() + pages.slice(1)}
+            {t(surah.makkia ? "makki" : "madani")}
+            {t("comma")}
+            {pages.toLowerCase()}
           </span>
         </span>
         {!isArabic && (

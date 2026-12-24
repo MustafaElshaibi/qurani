@@ -50,7 +50,9 @@ const Resume = ({ suwar }) => {
           <span className="min-w-0">
             <span className="block text-sm text-muted">{t("continueListening")}</span>
             <span className="block truncate font-medium">
-              {suwar.find((s) => String(s.id) === last.surahId)?.name ?? last.name}, {last.reciter.name}
+              {suwar.find((s) => String(s.id) === last.surahId)?.name ?? last.name}
+              {t("comma")}
+              {last.reciter.name}
             </span>
           </span>
         </button>
@@ -68,7 +70,7 @@ const Home = () => {
     path: "/",
     description: isArabic
       ? "اقرأ القرآن الكريم واستمع إليه بأصوات أشهر القرّاء، مع تتبّع الآيات أثناء التلاوة."
-      : "Read the Qur'an and listen to well-known reciters, with each verse marked as it is recited.",
+      : "Read the Qur’an and listen to well-known reciters, with each verse marked as it is recited.",
   });
 
   const pick = (ids, list) => ids.map((id) => list.find((x) => x.id === id)).filter(Boolean);

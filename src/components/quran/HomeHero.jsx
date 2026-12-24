@@ -44,7 +44,7 @@ const HomeHero = ({ suwar }) => {
           <div className={isArabic ? "" : "md:order-1"}>
             {!isArabic && <p className="font-display text-3xl font-semibold">{surah.name}</p>}
             <p className="mt-1 text-sky">
-              {page === null && friday ? t("friday") : `${t("page", { n: shownPage })}, ${t(surah.makkia ? "makki" : "madani")}`}
+              {page === null && friday ? t("friday") : [t("page", { n: shownPage }), t(surah.makkia ? "makki" : "madani")].join(t("comma"))}
             </p>
             <div className="mt-5 flex gap-3">
               <Button look="leaf" to={`/surah/${surah.id}`}>
@@ -81,7 +81,17 @@ const HomeHero = ({ suwar }) => {
               </button>
             ))
           ) : (
-            <p>{t("spineHint")}</p>
+            <>
+              <p className="me-auto">{t("spineHint")}</p>
+              {[
+                ["makki", "bg-[#3fb4c2]"],
+                ["madani", "bg-sky"],
+              ].map(([key, colour]) => (
+                <span key={key} className="inline-flex items-center gap-2 pe-2">
+                  <span className={`h-4 w-1 ${colour}`} aria-hidden="true" /> {t(key)}
+                </span>
+              ))}
+            </>
           )}
         </div>
       </div>
