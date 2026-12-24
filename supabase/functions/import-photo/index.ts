@@ -67,7 +67,7 @@ Deno.serve(async (request: Request) => {
   const row = {
     reciter_id: reciter,
     photo_path: path,
-    photo_author: plain(info.extmetadata?.Artist?.value).replace(/^(Unknown author)+$/i, "Unknown author").slice(0, 200) || null,
+    photo_author: plain(info.extmetadata?.Artist?.value).replace(/^(Unknown author\s*)+$/i, "Unknown author").slice(0, 200) || null,
     photo_license: license.slice(0, 60),
     photo_license_url: licenseUrl?.startsWith("https://") ? licenseUrl : null,
     photo_source: info.descriptionurl,

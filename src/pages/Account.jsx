@@ -276,17 +276,20 @@ export const Confirm = () => {
   const busy = useSelector((s) => s.auth.busy);
   const type = LINK_TYPES.find((x) => x === params.get("type"));
   const token = params.get("token_hash");
-  const go = async () => {
-    if (confirmLink.fulfilled.match(await dispatch(confirmLink({ token_hash: token, type }))))
-      navigate(type === "recovery" ? "/reset-password" : "/profile", { replace: true });
-  };
+  const user = useSelector((s) => s.auth.user);
+  const [confirmed, setConfirmed] = useState(false);
+  const go = async () => setConfirmed(confirmLink.fulfilled.match(await dispatch(confirmLink({ token_hash: token, type }))));
+  // The next page sends signed-out people away, so wait until the account is here.
+  useEffect(() => {
+    if (confirmed && user) navigate(type === "recovery" ? "/reset-password" : "/profile", { replace: true });
+  }, [confirmed, user, type, navigate]);
   return (
     <Frame title={t("confirmTitle")} signedIn>
       {token && type ? (
         <div className="space-y-5">
           <p className="text-muted">{t("confirmBody")}</p>
           <Failure />
-          <Button onClick={go} disabled={busy} className="w-full">
+          <Button onClick={go} disabled={busy || confirmed} className="w-full">
             {t("confirmAction")}
           </Button>
         </div>
