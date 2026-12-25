@@ -48,7 +48,7 @@ const data = async (event) => {
   return saved;
 };
 
-// Reciter photos and credits: the newest version when online, so an editor sees a change at once.
+// Reciter photos and credits, and which translations are hidden: the newest version when online, so an editor sees a change at once.
 const newest = async (request) => {
   try {
     return await put(DATA, request, await fetch(request));
@@ -57,7 +57,8 @@ const newest = async (request) => {
   }
 };
 // Only what anyone may see. Nothing from a person's account is ever kept here.
-const isSite = ({ hostname, pathname }) => hostname.endsWith(".supabase.co") && pathname === "/rest/v1/reciter_profiles";
+const SITE_LISTS = ["/rest/v1/reciter_profiles", "/rest/v1/translation_settings"];
+const isSite = ({ hostname, pathname }) => hostname.endsWith(".supabase.co") && SITE_LISTS.includes(pathname);
 const isPhoto = ({ hostname, pathname }) => hostname.endsWith(".supabase.co") && pathname.startsWith("/storage/v1/object/public/reciters/");
 
 // Searches are left out: each one is different, and they would only pile up.

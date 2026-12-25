@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery, retry } from "@reduxjs/toolkit/query/react";
 import { READING, plainTranslation } from "../lib/quran";
+import { writeJSON } from "../lib/storage";
 import { publicHeaders, reciterPhoto, restUrl } from "./supabase";
 
 // Phones lose the network for a moment all the time, so a request that never arrived, or that the
@@ -72,12 +73,14 @@ export const spareAddress = async (code, surah) => {
   return base ? `${base}${String(surah).padStart(3, "0")}.mp3` : null;
 };
 
-// This site's own database: photos of reciters with their credits, and which ones to show first.
+// This site's own database: photos of reciters with their credits, which ones to show first, and
+// which translations are hidden.
+export const HIDDEN_KEY = "hiddenTranslations";
 export const siteApi = createApi({
   reducerPath: "siteApi",
   keepUnusedDataFor: 3600,
   baseQuery: from(restUrl ?? "/"),
-  tagTypes: ["Reciters"],
+  tagTypes: ["Reciters", "Translations"],
   endpoints: (b) => ({
     getReciterProfiles: b.query({
       query: () => ({
@@ -86,6 +89,13 @@ export const siteApi = createApi({
       }),
       transformResponse: (rows) => Object.fromEntries(rows.map((r) => [r.reciter_id, { ...r, photo: reciterPhoto(r.photo_path) }])),
       providesTags: ["Reciters"],
+    }),
+    // Kept on the device too, so that a hidden translation doesn't flash up before the answer.
+    getHiddenTranslations: b.query({
+      query: () => ({ url: "/translation_settings?select=translation_id&hidden=is.true", headers: publicHeaders }),
+      transformResponse: (rows) => rows.map((r) => `tr:${r.translation_id}`),
+      onQueryStarted: (_, { queryFulfilled }) => queryFulfilled.then(({ data }) => writeJSON(HIDDEN_KEY, data), () => {}),
+      providesTags: ["Translations"],
     }),
   }),
 });
@@ -147,6 +157,7 @@ export const textApi = createApi({
           language: x.language,
           languageName: { ar: x.language_name_native || x.language_name, eng: x.language_name },
           native: x.language_name_native,
+          source: x.source?.name ?? null,
         })),
     }),
     searchVerses: b.query({
@@ -167,6 +178,6 @@ export const {
   useGetTimingQuery,
   useGetLiveTvQuery,
 } = quranApi;
-export const { useGetReciterProfilesQuery } = siteApi;
+export const { useGetReciterProfilesQuery, useGetHiddenTranslationsQuery } = siteApi;
 export const { useGetVerseTimesQuery, useGetWordTimesQuery } = timingApi;
 export const { useGetVersesQuery, useGetMeaningsQuery, useGetTranslationsQuery, useSearchVersesQuery } = textApi;

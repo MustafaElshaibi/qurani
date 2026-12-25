@@ -8,6 +8,10 @@ export const RATES = [0.75, 1, 1.25, 1.5, 2]; // speeds of recitation offered
 export const READING = { none: "none", saheeh: "tr:1947", muyassar: "taf:2012" };
 export const defaultReading = (lang) => (lang === "ar" ? READING.none : READING.saheeh);
 
+// What to show when an administrator may have hidden the choice: the language's usual one, or the Arabic alone.
+export const offeredReading = (chosen, lang, hidden) =>
+  [chosen ?? defaultReading(lang), defaultReading(lang)].find((r) => !hidden.includes(r)) ?? READING.none;
+
 export const surahIds = (moshaf) =>
   (moshaf?.surah_list ?? "")
     .split(",")

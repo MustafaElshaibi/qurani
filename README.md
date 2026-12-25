@@ -86,11 +86,15 @@ Guides: [Brevo with Supabase](https://developers.brevo.com/docs/supabase-smtp-in
 | Visitor | Read, listen, and keep things on the device |
 | Member | The same, saved in an account that only they can read |
 | Editor | Change reciter photos, feature or hide a reciter |
-| Administrator | The same, and give or take away roles |
+| Administrator | The same, show or hide a translation, and give or take away roles |
 
 The database checks every one of these itself with row level security, so nothing depends on what the page hides.
 
 Reciter photos keep their author, source and licence, which the reciter’s page shows. Import only photos whose licence allows it. The import function accepts files from Wikimedia Commons with a free licence and reads the licence from there.
+
+### Translations
+
+An administrator shows or hides each translation under **Manage the site → Translations**. The list there also marks the ones that Quranpedia gives no source for. The site and the app follow the choice, which is kept in the table `translation_settings` (`supabase/migrations/20261225210000_translation_settings.sql`). A translation without a row there is shown.
 
 ## The site’s address
 

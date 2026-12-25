@@ -11,9 +11,9 @@ import { useReciterProfiles, useReciters } from "../hooks/useQuran";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { shrinkImage } from "../lib/image";
-import { matches } from "../lib/quran";
+import { READING, matches } from "../lib/quran";
 import { toast } from "../lib/toast";
-import { siteApi } from "../services/api";
+import { siteApi, useGetHiddenTranslationsQuery, useGetTranslationsQuery } from "../services/api";
 import { loadClient } from "../services/supabase";
 import { canEdit, isAdmin } from "../store/authSlice";
 import { AccountLoading } from "./Account";
@@ -25,9 +25,9 @@ const check = ({ data, error }) => {
   return data;
 };
 
-const useRefresh = () => {
+const useRefresh = (tag = "Reciters") => {
   const dispatch = useDispatch();
-  return () => dispatch(siteApi.util.invalidateTags(["Reciters"]));
+  return () => dispatch(siteApi.util.invalidateTags([tag]));
 };
 
 const FAILURES = { license: "licenseRefused", "no-file": "noSuchFile" };
@@ -190,6 +190,92 @@ const ReciterTools = () => {
   );
 };
 
+const pill = (on) => `min-h-11 rounded-full px-5 text-sm font-medium ${on ? "bg-accent text-on-accent" : "bg-sunken hover:bg-line"}`;
+
+const TranslationTools = () => {
+  const { t, lang } = useT();
+  const refresh = useRefresh("Translations");
+  const { data, isLoading, isError, refetch } = useGetTranslationsQuery();
+  const saved = useGetHiddenTranslationsQuery(undefined, { refetchOnMountOrArgChange: true });
+  const [query, setQuery] = useState("");
+  const [only, setOnly] = useState("all");
+  const [busy, setBusy] = useState(null);
+
+  if (saved.error?.status === 404)
+    return (
+      <Message title={t("translationsSetup")} action={<Button onClick={saved.refetch}>{t("retry")}</Button>}>
+        {t("translationsSetupBody")}
+      </Message>
+    );
+  if (isError || saved.isError) return <LoadError onRetry={() => (isError ? refetch() : saved.refetch())} />;
+  if (isLoading || !saved.data) return <SkeletonRows />;
+
+  const kinds = {
+    all: () => true,
+    noSource: (x) => !x.source,
+    hidden: (x) => saved.data.includes(x.reading),
+  };
+  const count = (kind) => data.filter(kinds[kind]).length;
+  const languageOf = (x) => x.languageName[lang] || x.language;
+  const shown = data
+    .filter((x) => kinds[only](x) && matches(query, x.name.ar, x.name.eng, x.languageName.ar, x.languageName.eng))
+    .sort((a, b) => languageOf(a).localeCompare(languageOf(b)) || a.name[lang].localeCompare(b.name[lang]));
+
+  const toggle = async (x) => {
+    setBusy(x.reading);
+    try {
+      const row = { translation_id: Number(x.reading.split(":")[1]), hidden: !kinds.hidden(x) };
+      check(await (await loadClient()).from("translation_settings").upsert(row));
+      refresh();
+    } catch {
+      toast(t("notSaved"));
+    }
+    setBusy(null);
+  };
+
+  return (
+    <>
+      <p className="pt-5 text-muted">{t("translationsIntro")}</p>
+      <div className="flex flex-wrap items-center gap-3 py-5">
+        <FilterInput label={t("filterTranslations")} value={query} onChange={setQuery} />
+        <div role="group" aria-label={t("translations")} className="flex flex-wrap gap-2">
+          {[
+            ["all", "showAll"],
+            ["noSource", "showNoSource"],
+            ["hidden", "showHidden"],
+          ].map(([kind, label]) => (
+            <button key={kind} type="button" aria-pressed={only === kind} onClick={() => setOnly(kind)} className={pill(only === kind)}>
+              {t(label, { n: count(kind) })}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul className="border-t border-line">
+        {shown.map((x) => {
+          const hidden = kinds.hidden(x);
+          return (
+            <li key={x.reading} className={`lazy-row flex items-center gap-3 border-b border-line py-3 ${hidden ? "opacity-60" : ""}`}>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{x.name[lang]}</span>
+                <span className="block text-sm text-muted">
+                  {languageOf(x)}
+                  {t("comma")}
+                  {x.source ?? <strong className="font-medium text-danger">{t("noSource")}</strong>}
+                  {x.reading === READING.saheeh && `${t("comma")}${t("englishDefault")}`}
+                </span>
+              </span>
+              <IconButton label={t(hidden ? "unhide" : "hide", { name: x.name[lang] })} aria-pressed={hidden} disabled={busy === x.reading} onClick={() => toggle(x)} className="text-muted">
+                {hidden ? <PiEyeSlash /> : <PiEye />}
+              </IconButton>
+            </li>
+          );
+        })}
+      </ul>
+      {!shown.length && <Message>{t("noTranslation")}</Message>}
+    </>
+  );
+};
+
 const PEOPLE = 50;
 
 const People = ({ me }) => {
@@ -274,19 +360,19 @@ const Admin = () => {
   useSeo({ title: t("admin"), noindex: true });
   if (!ready) return <AccountLoading />;
   if (!canEdit(user)) return <Message title={t("notForYou")} action={<Button to="/">{t("goHome")}</Button>}>{t("notForYouBody")}</Message>;
-  const tabs = ["reciters", ...(isAdmin(user) ? ["people"] : [])];
+  const tabs = ["reciters", ...(isAdmin(user) ? ["translations", "people"] : [])];
   return (
     <div className="shell">
       <div className="mx-auto max-w-4xl">
         <PageHead title={t("admin")} intro={t("adminIntro")} />
-        <div role="group" aria-label={t("admin")} className="flex gap-2 border-b border-line pb-4">
+        <div role="group" aria-label={t("admin")} className="flex flex-wrap gap-2 border-b border-line pb-4">
           {tabs.map((id) => (
-            <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className={`min-h-11 rounded-full px-5 text-sm font-medium ${tab === id ? "bg-accent text-on-accent" : "bg-sunken hover:bg-line"}`}>
+            <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)} className={pill(tab === id)}>
               {t(id)}
             </button>
           ))}
         </div>
-        {tab === "people" && isAdmin(user) ? <People me={user.id} /> : <ReciterTools />}
+        {!isAdmin(user) || tab === "reciters" ? <ReciterTools /> : tab === "people" ? <People me={user.id} /> : <TranslationTools />}
       </div>
     </div>
   );

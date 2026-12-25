@@ -143,3 +143,13 @@ test("a verse can be named by its numbers", () => {
   assert.equal(q.verseReference("115:1"), null);
   assert.equal(q.verseReference("18"), null);
 });
+
+test("a hidden translation gives way to the language's usual one, and that to the Arabic alone", () => {
+  const { none, saheeh } = q.READING;
+  assert.equal(q.offeredReading(null, "eng", []), saheeh);
+  assert.equal(q.offeredReading("tr:136", "eng", ["tr:9"]), "tr:136");
+  assert.equal(q.offeredReading("tr:136", "eng", ["tr:136"]), saheeh);
+  assert.equal(q.offeredReading("tr:136", "eng", ["tr:136", saheeh]), none);
+  assert.equal(q.offeredReading("tr:136", "ar", ["tr:136"]), none);
+  assert.equal(q.offeredReading(null, "eng", [saheeh]), none);
+});

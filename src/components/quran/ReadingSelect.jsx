@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useDispatch } from "react-redux";
-import { useReading } from "../../hooks/useReading";
+import { useHiddenTranslations, useReading } from "../../hooks/useReading";
 import { useT } from "../../i18n/useT";
 import { READING } from "../../lib/quran";
 import { useGetTranslationsQuery } from "../../services/api";
@@ -14,6 +14,7 @@ const ReadingSelect = ({ className = "" }) => {
   const dispatch = useDispatch();
   const { reading } = useReading();
   const { data: translations } = useGetTranslationsQuery();
+  const hidden = useHiddenTranslations();
 
   const groups = useMemo(() => {
     const known = [
@@ -23,13 +24,14 @@ const ReadingSelect = ({ className = "" }) => {
     const byLanguage = new Map();
     for (const x of [...known, ...(translations ?? []).filter((x) => x.reading !== READING.saheeh)]) {
       const name = x.languageName[lang] || x.language;
+      if (hidden.includes(x.reading)) continue;
       if (!byLanguage.has(x.language))
         byLanguage.set(x.language, { language: x.language, label: x.native && x.native !== name ? `${name} (${x.native})` : name, items: [] });
       byLanguage.get(x.language).items.push(x);
     }
     const rank = (g) => (FIRST[lang].indexOf(g.language) + 1 || 9);
     return [...byLanguage.values()].sort((a, b) => rank(a) - rank(b) || a.label.localeCompare(b.label));
-  }, [translations, lang]);
+  }, [translations, hidden, lang]);
 
   // A saved choice stays selected while the list is loading.
   const listed = reading === READING.none || groups.some((g) => g.items.some((x) => x.reading === reading));
