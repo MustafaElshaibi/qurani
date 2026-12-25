@@ -16,6 +16,7 @@ import { useRecitation, useSuwar } from "../hooks/useQuran";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { buildTrack, defaultMoshaf, matches } from "../lib/quran";
+import { useGetVersesQuery } from "../services/api";
 import { isActive, playTrack, togglePlay } from "../store/playerSlice";
 import { Link } from "../components/ui/Link";
 
@@ -88,18 +89,28 @@ const Surah = () => {
   const { suwar, isError, refetch } = useSuwar();
   const surah = suwar.find((s) => s.id === Number(surahId));
   const recitation = useRecitation(surah);
-  const { track, available } = recitation;
+  const { track, available, count } = recitation;
+  const verses = useGetVersesQuery(Number(surahId), { skip: !surah }).data;
   const [params] = useSearchParams();
   const [tab, setTab] = useState(params.get("tab") === "memorize" ? "memorize" : "text");
   const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
   const playing = useSelector((s) => Boolean(track) && s.player.current?.id === track.id && isActive(s.player));
 
-  useSeo({
-    title: surah && (isArabic ? `سورة ${surah.name}` : `Surah ${surah.name}`),
-    path: `/surah/${surahId}`,
-    description:
-      surah && (isArabic ? `اقرأ سورة ${surah.name} واستمع إليها.` : `Read Surah ${surah.name} in Arabic and English, and listen to it.`),
-  });
+  const length = verses && t(verses.length % 100 >= 3 && verses.length % 100 <= 10 ? "versesFew" : "versesMany", { n: verses.length });
+  useSeo(
+    surah
+      ? {
+          title: isArabic ? `سورة ${surah.name} مكتوبة كاملة، قراءة واستماع` : `Surah ${surah.name} (${surah.arabic}): read and listen, with translation`,
+          path: `/surah/${surah.id}`,
+          description: isArabic
+            ? `اقرأ سورة ${surah.name} كاملة بالرسم العثماني${length ? `، ${length}` : ""}، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات والتفسير الميسر.`
+            : `Read Surah ${surah.name}${length ? `, ${length},` : ""} in Arabic with the Saheeh International translation, and listen to it from well-known reciters.`,
+          crumbs: [["/chapters", t("surahs")], [`/surah/${surah.id}`, surah.name]],
+        }
+      : suwar.length
+        ? { title: t("noSuchSurah"), noindex: true }
+        : {},
+  );
 
   if (isError) return <LoadError onRetry={refetch} />;
   if (!suwar.length)
@@ -115,7 +126,7 @@ const Surah = () => {
   const tabs = [
     ["text", t("textTab")],
     ["memorize", t("memorize")],
-    ["reciters", t("recitersTab", { n: available.length })],
+    ["reciters", t("recitersTab", { n: count })],
   ];
 
   return (

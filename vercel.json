@@ -1,8 +1,31 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/).*)",
-      "destination": "/index.html"
+      "source": "/library/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/search/:id",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/reciter/:id(\\d+)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/ar/library/:id",
+      "destination": "/ar/app.html"
+    },
+    {
+      "source": "/ar/search/:id",
+      "destination": "/ar/app.html"
+    },
+    {
+      "source": "/ar/reciter/:id(\\d+)",
+      "destination": "/ar/app.html"
     }
   ],
   "headers": [
@@ -42,6 +65,24 @@
         {
           "key": "Cache-Control",
           "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(quranLogo|icon-|share)(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     }

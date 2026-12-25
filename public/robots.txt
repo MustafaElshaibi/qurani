@@ -1,18 +1,4 @@
 User-agent: *
-Allow: /$
-Allow: /sitemap.xml
-Allow: /chapters$
-Allow: /reciters$
-Allow: /surah/
-Allow: /reciter/
-Allow: /live$
-Disallow: /register
-Disallow: /login
-Disallow: /profile
-Disallow: /settings
-Disallow: /api/
-Disallow: /admin/
-Disallow: /private/
-Disallow: /test/
+Allow: /
 
 Sitemap: https://quran.elshaibi.com/sitemap.xml

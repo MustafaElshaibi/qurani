@@ -6,13 +6,13 @@ import ReciterCard from "../components/reciters/ReciterCard";
 import AdSlot from "../components/ui/AdSlot";
 import { LoadError, SkeletonRows } from "../components/ui/Message";
 import { useReciterProfiles, useReciters, useSuwar } from "../hooks/useQuran";
+import { WELL_KNOWN } from "../lib/quran";
 import { useKhatma } from "../hooks/useStudy";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
 import { playTrack } from "../store/playerSlice";
 import { Link } from "../components/ui/Link";
 
-const WELL_KNOWN = [102, 54, 51, 123, 112, 92, 118, 5, 31, 30, 81, 253];
 const OFTEN_READ = [18, 36, 55, 56, 67, 1];
 
 const SectionHead = ({ title, to, more }) => (
@@ -81,9 +81,9 @@ const Resume = ({ suwar }) => {
 const Home = () => {
   const { t, isArabic } = useT();
   const { suwar, isError, refetch } = useSuwar();
-  const { reciters, isLoading, isError: recitersFailed, refetch: refetchReciters } = useReciters();
+  const { reciters, isLoading, isError: recitersFailed, refetch: refetchReciters } = useReciters({ first: true });
   useSeo({
-    title: null,
+    title: isArabic ? "قراءة القرآن الكريم والاستماع إليه" : "Read and listen to the Qur’an online",
     path: "/",
     description: isArabic
       ? "اقرأ القرآن الكريم واستمع إليه بأصوات أشهر القرّاء، مع تتبّع الآيات أثناء التلاوة."

@@ -39,9 +39,10 @@ const Reciter = () => {
   const { reciterId } = useParams();
   const { t, isArabic } = useT();
   const dispatch = useDispatch();
-  const { reciters, isLoading, isError, refetch } = useReciters();
+  const { reciters, isLoading, isError, refetch, partial } = useReciters({ first: true });
   const { suwar } = useSuwar();
   const reciter = reciters.find((r) => r.id === Number(reciterId));
+  const waiting = isLoading || (partial && !reciter);
   const profile = useReciterProfiles()[reciterId];
   const [moshafId, setMoshafId] = useState(null);
   const moshaf = reciter?.moshaf.find((m) => m.id === moshafId) ?? defaultMoshaf(reciter);
@@ -55,24 +56,31 @@ const Reciter = () => {
       .map((surah) => buildTrack({ reciter, moshaf, surah }));
   }, [reciter, moshaf, suwar]);
 
-  useSeo({
-    title: reciter?.name,
-    path: `/reciter/${reciterId}`,
-    description:
-      reciter && (isArabic ? `استمع إلى القرآن الكريم بصوت ${reciter.name}.` : `Listen to the Qur'an recited by ${reciter.name}.`),
-  });
+  const recordings = reciter?.moshaf.reduce((n, m) => n + surahIds(m).length, 0);
+  const facts = reciter && [t("recitationCount", { n: reciter.moshaf.length }), t("recordingCount", { n: recordings })];
+  useSeo(
+    reciter
+      ? {
+          title: isArabic ? `القرآن الكريم بصوت ${reciter.name}` : `${reciter.name}: Qur’an recitation`,
+          path: `/reciter/${reciter.id}`,
+          description: isArabic
+            ? `استمع إلى القرآن الكريم بصوت ${reciter.name}: ${facts.join(t("comma"))}، أو نزّل التلاوات.`
+            : `Listen to the Qur’an recited by ${reciter.name}: ${facts.join(t("comma"))}, to play or download.`,
+          crumbs: [["/reciters", t("reciters")], [`/reciter/${reciter.id}`, reciter.name]],
+        }
+      : waiting || isError
+        ? {}
+        : { title: t("noSuchReciter"), noindex: true },
+  );
 
   if (isError) return <LoadError onRetry={refetch} />;
-  if (isLoading)
+  if (waiting)
     return (
       <div className="shell pt-10">
         <SkeletonRows count={8} />
       </div>
     );
   if (!reciter) return <Message title={t("noSuchReciter")} action={<Button to="/reciters">{t("allReciters")}</Button>} />;
-
-  const recordings = reciter.moshaf.reduce((n, m) => n + surahIds(m).length, 0);
-  const facts = [t("recitationCount", { n: reciter.moshaf.length }), t("recordingCount", { n: recordings })];
 
   return (
     <article>

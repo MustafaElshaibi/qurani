@@ -14,6 +14,7 @@ import { accountsEnabled } from "../services/supabase";
 import { settingsChanged } from "../store/settingsSlice";
 
 const FIRST_CHOICE = 102; // Maher Al Meaqli, until the listener picks someone
+export const firstChoice = (available) => available.find((r) => r.id === FIRST_CHOICE) ?? available[0];
 
 // Surah names in the interface language, with the Arabic name always alongside.
 export const useSuwar = () => {
@@ -29,23 +30,35 @@ export const useSuwar = () => {
 
 // Photos and credits from this site's own database, by reciter id. Without it, letters stand in.
 const NONE = {};
-export const useReciterProfiles = () => useGetReciterProfilesQuery(undefined, { skip: !accountsEnabled }).data ?? NONE;
+export const useReciterProfiles = () => {
+  const early = useSelector((s) => s.early.profiles);
+  return useGetReciterProfilesQuery(undefined, { skip: !accountsEnabled }).data ?? early ?? NONE;
+};
 
-export const useReciters = ({ withHidden = false } = {}) => {
+// With `first`, the few reciters that came with the page stand in until the whole list is here,
+// and `partial` says so.
+export const useReciters = ({ withHidden = false, first = false } = {}) => {
   const lang = useSelector((s) => s.settings.lang);
-  const { data, isLoading, isError, refetch } = useGetAllRecitersQuery(lang);
+  const early = useSelector((s) => (first && s.early.lang === s.settings.lang ? s.early.reciters : null));
+  const whole = useGetAllRecitersQuery(lang);
+  const partial = !whole.data && Boolean(early);
+  const data = whole.data ?? early;
+  const { refetch } = whole;
+  const isLoading = whole.isLoading && !partial;
+  const isError = whole.isError && !partial;
   const profiles = useReciterProfiles();
   const reciters = useMemo(
     () => (data ?? []).map((r) => ({ ...r, name: r.name.trim() })).filter((r) => withHidden || !profiles[r.id]?.hidden),
     [data, profiles, withHidden],
   );
-  return { reciters, isLoading, isError, refetch };
+  return { reciters, isLoading, isError, refetch, partial };
 };
 
 // Which recitation to use for a surah, and how to change it.
 export const useRecitation = (surah) => {
   const dispatch = useDispatch();
-  const { reciters } = useReciters();
+  const { reciters, partial } = useReciters({ first: true });
+  const early = useSelector((s) => s.early.count);
   const chosen = useSelector((s) => s.settings.reciter);
 
   const available = useMemo(
@@ -55,14 +68,15 @@ export const useRecitation = (surah) => {
         : [],
     [reciters, surah],
   );
-  const reciter =
-    available.find((r) => r.id === chosen?.reciterId) ?? available.find((r) => r.id === FIRST_CHOICE) ?? available[0] ?? null;
+  // Nobody stands in for a reciter the listener picked: until the list is here, it may well hold them.
+  const picked = available.find((r) => r.id === chosen?.reciterId);
+  const reciter = picked ?? (partial && chosen ? null : (firstChoice(available) ?? null));
   const moshafs = reciter?.moshaf.filter((m) => hasSurah(m, surah.id)) ?? [];
   const moshaf = moshafs.find((m) => m.id === chosen?.moshafId) ?? (reciter && defaultMoshaf(reciter, surah.id));
   const track = reciter && moshaf ? buildTrack({ reciter, moshaf, surah }) : null;
 
   const choose = (reciterId, moshafId = null) => dispatch(settingsChanged({ reciter: { reciterId, moshafId } }));
-  return { available, reciter, moshafs, moshaf, track, choose };
+  return { available, count: partial ? early : available.length, reciter, moshafs, moshaf, track, choose };
 };
 
 // When each verse, and where known each word, is recited. The text shown is Hafs, so a

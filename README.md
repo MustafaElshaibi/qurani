@@ -94,13 +94,25 @@ Reciter photos keep their author, source and licence, which the reciter’s page
 
 ## The site’s address
 
-The site lives at `https://quran.elshaibi.com`. To move it, change that address in `index.html`, `src/hooks/useSeo.js`, `public/robots.txt`, `public/sitemap.xml` and Supabase.
+The site lives at `https://quran.elshaibi.com`. To move it, change that address in `src/lib/address.js`, `public/robots.txt` and Supabase.
 
 Keep `public/bimi-logo.svg` where it is, and don’t redirect the `vercel.app` address: mail services fetch the logo from there.
 
 ## Privacy policy and account deletion
 
-`src/content/policy.js` holds the text of `/privacy` and `/delete-account`, for the site and the Android app, in both languages, with the public contact address. Google Play links to both pages. The build stops while the contact address is empty, and writes both pages as plain HTML too. When the site or the app starts to use data in another way, change the text and its date, and the Data safety form in Play Console.
+`src/content/policy.js` holds the text of `/privacy` and `/delete-account`, for the site and the Android app, in both languages, with the public contact address. Google Play links to both pages. The build stops while the contact address is empty. When the site or the app starts to use data in another way, change the text and its date, and the Data safety form in Play Console.
+
+## Search engines and speed
+
+`npm run build` also writes the main pages out in full, in both languages: home, every surah, every reciter, the lists, Live and the privacy pages. Visitors see a page before any script has run, and Google reads it without running one.
+
+- **Languages** have addresses of their own: `/surah/18` in English, `/ar/surah/18` in Arabic. Someone who chose Arabic, or whose browser is in Arabic, is taken from the first to the second.
+- **Content** is fetched while the site is being built, by `scripts/content.js`. If a service is out of reach, the copy from the last build is used. With no copy either, the build stops and the live site stays as it was.
+- **New reciters** open as soon as mp3quran.net has them, and get a page for search at the next deployment. The Qur’an text is compared with its source each time a surah is opened, so a correction shows at once.
+- **`sitemap.xml`** is written by the build and lists every page made for search.
+- **A new page** needs a route in `src/App.jsx` and a line in `scripts/prerender.js`: with the ready-made pages if it belongs in search, otherwise under `SHELLS`. An address with neither answers “not found”.
+
+Google’s ad script loads when the page is at rest or first touched.
 
 ## How it is laid out
 
@@ -109,6 +121,7 @@ Keep `public/bimi-logo.svg` where it is, and don’t redirect the `vercel.app` a
 - `src/lib`: the rules, without browser code, covered by `tests/`
 - `src/i18n/strings.js`: every word of the interface in both languages
 - `src/components`, `src/pages`: the interface
+- `scripts`: writes the ready-made pages after the build
 - `public/sw.js`: offline reading
 - `supabase`: tables, access rules and server functions
 

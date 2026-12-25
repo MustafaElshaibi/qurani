@@ -3,29 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Qurani | قرآني</title>
-    <meta name="description" content="Read the Qur'an and listen to well-known reciters, with each verse marked as it is recited." />
+    <!-- The build puts each page's own title and description here. -->
+    <!--head--><title>Qurani | قرآني</title><!--/head-->
+    <meta name="google-adsense-account" content="ca-pub-4287607521320464" />
     <meta name="theme-color" content="#0f3a68" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Qurani" />
-    <meta property="og:image" content="https://quran.elshaibi.com/icon-512.png" />
-    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/quranLogo.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/quranLogo.svg" />
     <link rel="apple-touch-icon" href="/icon-maskable-512.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script>
-      // Set language and theme before the first paint, so nothing flashes.
+      // Before the first paint: Arabic readers go to the Arabic page, and the theme is set, so nothing flashes.
       try {
-        var lang = localStorage.getItem("lang") || (/^ar/i.test(navigator.language) ? "ar" : "eng");
+        var path = location.pathname;
+        if (!/^\/ar(\/|$)/.test(path) && (localStorage.getItem("lang") || (/^ar/i.test(navigator.language) ? "ar" : "eng")) === "ar")
+          location.replace("/ar" + (path === "/" ? "" : path) + location.search + location.hash);
         var theme = (JSON.parse(localStorage.getItem("settings")) || {}).theme || "system";
         if (theme === "system") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        document.documentElement.lang = lang === "ar" ? "ar" : "en";
-        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         document.documentElement.dataset.theme = theme;
       } catch (e) {}
     </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4287607521320464" crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="root"></div>

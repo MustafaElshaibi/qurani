@@ -13,9 +13,10 @@ const Surahs = () => {
   const { suwar, isError, refetch } = useSuwar();
   const [query, setQuery] = useState("");
   useSeo({
-    title: t("allSurahs"),
+    title: isArabic ? "فهرس سور القرآن الكريم كاملة" : "All 114 surahs of the Qur’an",
     path: "/chapters",
-    description: isArabic ? "سور القرآن الكريم كاملة للقراءة والاستماع." : "Every surah of the Qur'an, to read and to listen to.",
+    crumbs: [["/chapters", t("surahs")]],
+    description: isArabic ? "سور القرآن الكريم كلها، ١١٤ سورة، للقراءة بالرسم العثماني والاستماع بأصوات أشهر القرّاء." : "Every surah of the Qur’an, to read in Arabic with a translation and to listen to from well-known reciters.",
   });
   const shown = useMemo(() => {
     const latin = query.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();

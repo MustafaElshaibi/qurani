@@ -75,6 +75,9 @@ export const strings = {
   textError: ["The text didn’t load. Check your connection, then try again.", "لم يُحمَّل النص. تحقق من اتصالك ثم أعد المحاولة."],
   previousSurah: ["Previous surah", "السورة السابقة"],
   nextSurah: ["Next surah", "السورة التالية"],
+  // Arabic counts 3 to 10 of a thing with the plural and more than that with the singular.
+  versesFew: ["{n} verses", "{n} آيات"],
+  versesMany: ["{n} verses", "{n} آية"],
   noSuchSurah: ["There is no surah with that number.", "لا توجد سورة بهذا الرقم."],
 
   // Reciters

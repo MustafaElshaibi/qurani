@@ -24,7 +24,7 @@ const TrackRow = ({ track, queue, title, subtitle, lead }) => {
       >
         <span className="relative">
           {lead}
-          <span
+          {!import.meta.env.SSR && <span
             className={`absolute inset-0 grid place-items-center rounded-full bg-accent text-on-accent transition-opacity ${
               isCurrent ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
             }`}
@@ -39,15 +39,21 @@ const TrackRow = ({ track, queue, title, subtitle, lead }) => {
             ) : (
               <PiPlayFill />
             )}
-          </span>
+          </span>}
         </span>
         <span className="min-w-0">
           <span className={`block truncate font-medium ${isCurrent ? "text-accent" : ""}`}>{title}</span>
           <span className="block truncate text-sm text-muted">{subtitle}</span>
         </span>
       </button>
-      <FavoriteButton track={track} />
-      <TrackMenu track={track} className="text-muted" />
+      {import.meta.env.SSR ? (
+        <span className="h-11 w-23 shrink-0" /> // the page as built keeps room for what needs a script
+      ) : (
+        <>
+          <FavoriteButton track={track} />
+          <TrackMenu track={track} className="text-muted" />
+        </>
+      )}
     </li>
   );
 };

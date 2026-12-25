@@ -20,6 +20,8 @@ const PageMark = ({ page, juz }) => {
   );
 };
 
+const onHover = "text-muted sm:opacity-0 sm:group-hover/verse:opacity-100 sm:focus-visible:opacity-100";
+
 const Verse = memo(({ verse, surah, active, marked, word, meaning, about, onPlay }) => {
   const { t } = useT();
   const copy = () => {
@@ -50,15 +52,16 @@ const Verse = memo(({ verse, surah, active, marked, word, meaning, about, onPlay
           )}
           {verse.sajdah && <p className="mt-2 text-sm font-medium text-teal">{t("sajdah")}</p>}
         </div>
-        <span className="-my-2 -me-2 flex">
-        <SaveVerse
-          verse={verse.key}
-          name={t("atVerse", { name: surah.name, n: verse.number })}
-          className="text-muted sm:opacity-0 sm:group-hover/verse:opacity-100 sm:focus-visible:opacity-100"
-        />
-        <IconButton label={t("copyVerse", { n: verse.number })} onClick={copy} className="text-muted sm:opacity-0 sm:group-hover/verse:opacity-100 sm:focus-visible:opacity-100">
-          <PiCopy className="text-lg" />
-        </IconButton>
+        {/* The page as built keeps room for the two buttons, which need a script. */}
+        <span className="-my-2 -me-2 flex h-11 w-22 shrink-0">
+          {!import.meta.env.SSR && (
+            <>
+              <SaveVerse verse={verse.key} name={t("atVerse", { name: surah.name, n: verse.number })} className={onHover} />
+              <IconButton label={t("copyVerse", { n: verse.number })} onClick={copy} className={onHover}>
+                <PiCopy className="text-lg" />
+              </IconButton>
+            </>
+          )}
         </span>
       </div>
     </li>

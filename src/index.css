@@ -258,6 +258,10 @@
   .fade-in {
     animation: fade-in 0.3s ease-out;
   }
+  /* A page that came ready from the server is already there, so it doesn't arrive a second time. */
+  [data-built] :is(.edge-open, .ink-in, .fade-in) {
+    animation: none;
+  }
   @keyframes fade-in {
     from {
       opacity: 0;

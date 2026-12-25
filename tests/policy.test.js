@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { asHtml, pages, parts } from "../src/content/policy.js";
+import { pages, parts } from "../src/content/policy.js";
 
 const texts = Object.values(pages).flatMap((p) => [
   p.title,
@@ -27,10 +27,7 @@ test("links inside the site lead to pages that exist", async () => {
   for (const { href } of inside) assert.ok(app.includes(`path="${href}"`), href);
 });
 
-test("the plain pages name the app and hold no unfinished marks", () => {
-  for (const page of Object.values(pages)) {
-    const html = asHtml(page);
-    assert.ok(html.includes("Qurani") && html.includes("قرآني"));
-    assert.doesNotMatch(html, /\{contact\}|\]\(/);
-  }
+test("the privacy pages name the app and hold no unfinished marks", () => {
+  for (const [i, name] of ["Qurani", "قرآني"].entries()) assert.ok(texts.some((x) => x[i].includes(name)));
+  for (const p of texts.flat().flatMap(parts)) assert.doesNotMatch(p.text ?? p, /\{contact\}|\]\(/);
 });

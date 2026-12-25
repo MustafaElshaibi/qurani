@@ -31,9 +31,10 @@ const Reciters = () => {
   const used = useDeferredValue(filters); // typing stays quick while the long list catches up
   const set = (change) => setFilters((f) => ({ ...f, ...change }));
   useSeo({
-    title: t("allReciters"),
+    title: isArabic ? "قرّاء القرآن الكريم: استمع بأصواتهم" : "Qur’an reciters to listen to",
     path: "/reciters",
-    description: isArabic ? "استمع إلى القرآن الكريم بأصوات قرّاء من أنحاء العالم." : "Listen to the Qur'an from reciters around the world.",
+    crumbs: [["/reciters", t("reciters")]],
+    description: isArabic ? "استمع إلى القرآن الكريم بأصوات أكثر من ٢٠٠ قارئ من أنحاء العالم، بروايات متعددة، مرتلًا ومجودًا." : "Listen to the Qur’an from more than 200 reciters around the world, in several riwayahs, murattal and mujawwad.",
   });
 
   const photos = useMemo(() => new Set(Object.values(profiles).filter((p) => p.photo).map((p) => p.reciter_id)), [profiles]);

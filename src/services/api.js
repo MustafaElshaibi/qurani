@@ -17,6 +17,30 @@ const from = (baseUrl) => {
   );
 };
 
+// The build keeps a copy of the surah names, the Qur'an text and the usual translation beside the
+// site itself, which is quicker to reach. Null when there is none, and then the services are asked.
+const ownFile = async (path) => {
+  if (!import.meta.env.PROD || import.meta.env.SSR) return null;
+  try {
+    const res = await fetch(`/data/${path}.json`);
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+};
+const asOwn = (data) => ({ data, meta: { own: true } });
+
+// The text is corrected at its source from time to time, so once the page is at rest the copy is
+// compared with the source, and anything that changed is shown as the source has it.
+const checkOwn = async ({ queryFulfilled }, live, show) => {
+  const { data, meta } = await queryFulfilled.catch(() => ({}));
+  if (!meta?.own) return;
+  setTimeout(async () => {
+    const now = await live().catch(() => null);
+    if (now && JSON.stringify(now) !== JSON.stringify(data)) show(now);
+  }, 5000);
+};
+
 // mp3quran.net, first generation: every reciter and recording, under the ids that
 // saved libraries and shared links already use.
 export const quranApi = createApi({
@@ -30,8 +54,12 @@ export const quranApi = createApi({
       transformResponse: (r) => r.reciters ?? [],
     }),
     getSuwar: b.query({
-      query: (lang) => `/suwar?language=${lang}`,
-      transformResponse: (r) => (r.suwar ?? []).map((s) => ({ ...s, name: s.name.trim() })),
+      queryFn: async (lang, _api, _extra, request) => {
+        const own = await ownFile(`suwar-${lang}`);
+        if (own) return asOwn(own);
+        const { data, error } = await request(`/suwar?language=${lang}`);
+        return error ? { error } : { data: (data.suwar ?? []).map((s) => ({ ...s, name: s.name.trim() })) };
+      },
     }),
     getTimingReads: b.query({ query: () => "/ayat_timing/reads" }),
     getTiming: b.query({
@@ -93,7 +121,24 @@ export const siteApi = createApi({
 const PEDIA = "https://api.quranpedia.net/v2";
 const TAFSIR_BATCH = 50; // the most verses one tafsir request may ask for
 
-const verse = (v) => ({ key: v.key, surah: v.surah, number: v.ayah, page: v.page, juz: v.juz, sajdah: v.sajdah, text: v.text });
+export const verse = (v) => ({ key: v.key, surah: v.surah, number: v.ayah, page: v.page, juz: v.juz, sajdah: v.sajdah, text: v.text });
+export const meaningsOf = (verses, field, about = {}) => ({
+  texts: Object.fromEntries(verses.map((v) => [v.ayah, plainTranslation(v[field]?.[0]?.text)])),
+  language: about.language ?? "en",
+  direction: about.direction ?? "ltr",
+  name: { ar: about.name_ar, eng: about.name_en },
+  source: about.source?.name,
+});
+const liveVerses = async (surah) => {
+  const res = await fetch(`${PEDIA}/surahs/${surah}/ayahs`);
+  return res.ok ? (await res.json()).data.map(verse) : null;
+};
+const liveMeanings = async (surah, id) => {
+  const res = await fetch(`${PEDIA}/surahs/${surah}/ayahs?translations=${id}`);
+  if (!res.ok) return null;
+  const { data, meta } = await res.json();
+  return meaningsOf(data, "translations", meta?.translations?.[0]);
+};
 
 // Qur'an text, translations, tafsir and search: Quranpedia. The Arabic is shown exactly as received.
 export const textApi = createApi({
@@ -105,6 +150,8 @@ export const textApi = createApi({
     // If Quranpedia is out of reach, mp3quran.net has the same text without page numbers.
     getVerses: b.query({
       queryFn: async (surah, _api, _extra, request) => {
+        const own = await ownFile(`text/${surah}`);
+        if (own) return asOwn(own);
         const main = await request(`/surahs/${surah}/ayahs`);
         if (main.data?.data?.length) return { data: main.data.data.map(verse) };
         const spare = await request(`https://api.mp3quran.net/v4/surahs/${surah}/text`);
@@ -113,10 +160,14 @@ export const textApi = createApi({
           data: spare.data.data.ayahs.map(([number, words]) => ({ key: `${surah}:${number}`, surah, number, text: words.map((w) => w[1]).join(" ") })),
         };
       },
+      onQueryStarted: (surah, api) =>
+        checkOwn(api, () => liveVerses(surah), (now) => api.dispatch(textApi.util.updateQueryData("getVerses", surah, () => now))),
     }),
     // What each verse means: a translation, or a short tafsir. `reading` is like "tr:1947".
     getMeanings: b.query({
       queryFn: async ({ surah, count, reading }, _api, _extra, request) => {
+        const own = reading === READING.saheeh && (await ownFile(`saheeh/${surah}`));
+        if (own) return asOwn(own);
         const [kind, id] = reading.split(":");
         const field = kind === "taf" ? "tafsirs" : "translations";
         const starts = kind === "taf" ? Array.from({ length: Math.ceil(count / TAFSIR_BATCH) }, (_, i) => i * TAFSIR_BATCH + 1) : [null];
@@ -126,17 +177,10 @@ export const textApi = createApi({
         const failed = parts.find((p) => p.error);
         if (failed) return { error: failed.error };
         const verses = parts.flatMap((p) => p.data.data);
-        const about = parts[0].data.meta?.[field]?.[0] ?? {};
-        return {
-          data: {
-            texts: Object.fromEntries(verses.map((v) => [v.ayah, plainTranslation(v[field]?.[0]?.text)])),
-            language: about.language ?? "en",
-            direction: about.direction ?? "ltr",
-            name: { ar: about.name_ar, eng: about.name_en },
-            source: about.source?.name,
-          },
-        };
+        return { data: meaningsOf(verses, field, parts[0].data.meta?.[field]?.[0]) };
       },
+      onQueryStarted: (ask, api) =>
+        checkOwn(api, () => liveMeanings(ask.surah, ask.reading.split(":")[1]), (now) => api.dispatch(textApi.util.updateQueryData("getMeanings", ask, () => now))),
     }),
     getTranslations: b.query({
       query: () => "/translations",

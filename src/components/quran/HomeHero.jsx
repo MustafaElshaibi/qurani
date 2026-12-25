@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { PiPauseFill, PiPlayFill } from "react-icons/pi";
 import { useRecitation } from "../../hooks/useQuran";
+import { built } from "../../lib/built";
 import { mainSurahOnPage, surahsOnPage } from "../../lib/quran";
 import { useT } from "../../i18n/useT";
 import { isActive, playTrack, togglePlay } from "../../store/playerSlice";
@@ -9,7 +10,7 @@ import { Button } from "../ui/Button";
 import MushafEdge from "./MushafEdge";
 
 const KAHF = 18;
-const isFriday = () => new Date().getDay() === 5;
+const isFriday = () => (import.meta.env.SSR ? built.friday : new Date().getDay() === 5);
 
 const HomeHero = ({ suwar }) => {
   const { t, isArabic } = useT();

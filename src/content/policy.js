@@ -1,6 +1,6 @@
 // The privacy policy and the page about deleting an account, for the site and the Android app.
 // Each text is [English, Arabic]. A link is written as [words](address).
-// vite.config.js also writes both pages as plain HTML, so they can be read without JavaScript.
+// The build writes both pages out in full, so they can be read without JavaScript.
 //
 // Google Play compares this with the Data safety form, so when the app or the site starts to use
 // data in another way, change this page, its date and the form together.
@@ -204,24 +204,3 @@ export const parts = (text) =>
 
 export const updatedOn = (lang) =>
   new Intl.DateTimeFormat(lang === "ar" ? "ar-u-ca-gregory-nu-arab" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(UPDATED));
-
-const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const inline = (text) => parts(text).map((p) => (typeof p === "string" ? escape(p) : `<a href="${escape(p.href)}">${escape(p.text)}</a>`)).join("");
-
-// The page as plain HTML in both languages, for whoever reads it without JavaScript.
-export const asHtml = (page) =>
-  [0, 1]
-    .map((i) => {
-      const block = (b) => {
-        if (Array.isArray(b)) return `<p>${inline(b[i])}</p>`;
-        const tag = b.steps ? "ol" : "ul";
-        return `<${tag}>${(b.steps ?? b.list).map((x) => `<li>${inline(x[i])}</li>`).join("")}</${tag}>`;
-      };
-      return [
-        `<article lang="${i ? "ar" : "en"}" dir="${i ? "rtl" : "ltr"}">`,
-        `<h1>${escape(page.title[i])}</h1><p>${updatedOn(i ? "ar" : "eng")}</p><p>${inline(page.intro[i])}</p>`,
-        ...page.sections.map((s) => `<h2>${escape(s.title[i])}</h2>${s.body.map(block).join("")}`),
-        "</article>",
-      ].join("");
-    })
-    .join("<hr>");

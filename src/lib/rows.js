@@ -63,7 +63,7 @@ export const rowsOf = ({ libraries, player, study, settings }) => {
     memorization: Object.entries(study.memorized).map(([surah, m]) => ({ surah: Number(surah), ...m })),
     khatmas: study.khatma ? [study.khatma] : [],
     reading_days: Object.entries(study.days).map(([day, pages]) => ({ day, pages })),
-    user_settings: [{ data: Object.fromEntries(SYNCED_SETTINGS.map((k) => [k, settings[k]])) }],
+    user_settings: [{ data: { ...Object.fromEntries(SYNCED_SETTINGS.map((k) => [k, settings[k]])), lang: settings.chosenLang ?? settings.lang } }],
   };
   return Object.fromEntries(TABLES.map(({ table, key }) => [table, byKey(rows[table], key)]));
 };

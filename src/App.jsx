@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
@@ -10,38 +10,28 @@ import ErrorBoundary from "./components/ui/ErrorBoundary";
 import { SkeletonRows } from "./components/ui/Message";
 import Toaster from "./components/ui/Toaster";
 import { useT } from "./i18n/useT";
-import Home from "./pages/Home";
-
-const load = {
-  surahs: () => import("./pages/Surahs"),
-  surah: () => import("./pages/Surah"),
-  reciters: () => import("./pages/Reciters"),
-  reciter: () => import("./pages/Reciter"),
-  library: () => import("./pages/Library"),
-  live: () => import("./pages/Live"),
-  plan: () => import("./pages/Plan"),
-  settings: () => import("./pages/Settings"),
-};
-const Surahs = lazy(load.surahs);
-const Surah = lazy(load.surah);
-const Reciters = lazy(load.reciters);
-const Reciter = lazy(load.reciter);
-const Library = lazy(load.library);
-const Live = lazy(load.live);
-const Plan = lazy(load.plan);
-const Admin = lazy(() => import("./pages/Admin"));
-const Settings = lazy(load.settings);
-const Profile = lazy(() => import("./pages/Profile"));
-const policy = (name) => lazy(() => import("./pages/Policy").then((m) => ({ default: m[name] })));
-const Privacy = policy("Privacy");
-const DeleteAccount = policy("DeleteAccount");
-const NotFound = lazy(() => import("./pages/NotFound"));
-const account = (name) => lazy(() => import("./pages/Account").then((m) => ({ default: m[name] })));
-const Login = account("Login");
-const Register = account("Register");
-const ForgotPassword = account("ForgotPassword");
-const ResetPassword = account("ResetPassword");
-const ConfirmAccount = account("Confirm");
+import {
+  Admin,
+  ConfirmAccount,
+  DeleteAccount,
+  ForgotPassword,
+  Home,
+  Library,
+  Live,
+  Login,
+  NotFound,
+  Plan,
+  Privacy,
+  Profile,
+  Reciter,
+  Reciters,
+  Register,
+  ResetPassword,
+  Settings,
+  Surah,
+  Surahs,
+  loadMainPages,
+} from "./pages";
 
 const OldSearchLink = () => <Navigate to={`/reciter/${useParams().reciterId}`} replace />;
 
@@ -68,6 +58,7 @@ const usePageStart = (mainRef) => {
       first.current = false;
       return;
     }
+    delete document.documentElement.dataset.built; // from here on, what arrives may move
     if (type !== "POP") window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });
   }, [pathname, type, mainRef]);
@@ -77,7 +68,7 @@ const usePageStart = (mainRef) => {
 // Once the first page has settled, fetch the main pages so that opening one is immediate.
 const usePagesReady = () =>
   useEffect(() => {
-    const timer = setTimeout(() => Object.values(load).forEach((get) => get().catch(() => {})), 2000);
+    const timer = setTimeout(loadMainPages, 2000);
     return () => clearTimeout(timer);
   }, []);
 

@@ -2,6 +2,7 @@
 
 export const TOTAL_PAGES = 604;
 export const HAFS = 1;
+export const WELL_KNOWN = [102, 54, 51, 123, 112, 92, 118, 5, 31, 30, 81, 253]; // reciters to show first
 export const RATES = [0.75, 1, 1.25, 1.5, 2]; // speeds of recitation offered
 
 // What stands under each verse: nothing, a translation ("tr:") or a tafsir ("taf:").

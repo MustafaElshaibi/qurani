@@ -63,7 +63,11 @@ const show = (rows) => {
   if (changed("favorites", "playlists", "playlist_tracks")) store.dispatch(librariesReplaced(next.libraries));
   if (changed("listening")) store.dispatch(historyReplaced(next.history));
   if (changed("verse_notes", "memorization", "khatmas", "reading_days")) store.dispatch(studyReplaced(next.study));
-  if (changed("user_settings")) store.dispatch(settingsChanged(next.settings));
+  if (changed("user_settings")) {
+    // The language moves only when the account holds another choice, not because of the page that is open.
+    const { lang, ...rest } = next.settings;
+    store.dispatch(settingsChanged(!lang || lang === store.getState().settings.chosenLang ? rest : { ...rest, lang }));
+  }
 };
 
 // Reads the account, settles it with this device, shows the result and saves what is new.
