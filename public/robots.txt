@@ -15,4 +15,4 @@ Disallow: /admin/
 Disallow: /private/
 Disallow: /test/
 
-Sitemap: https://qurani.elshaibi.com/sitemap.xml
+Sitemap: https://quran.elshaibi.com/sitemap.xml

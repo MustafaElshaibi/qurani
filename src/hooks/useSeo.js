@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE = "https://qurani.elshaibi.com";
+const SITE = "https://quran.elshaibi.com";
 
 const upsert = (selector, make, attr, value) => {
   let el = document.head.querySelector(selector);
