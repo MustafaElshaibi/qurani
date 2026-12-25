@@ -15,7 +15,8 @@ import { LoadError, Message, SkeletonRows } from "../components/ui/Message";
 import { useRecitation, useSuwar } from "../hooks/useQuran";
 import { useSeo } from "../hooks/useSeo";
 import { useT } from "../i18n/useT";
-import { buildTrack, defaultMoshaf, matches } from "../lib/quran";
+import { useHiddenTranslations } from "../hooks/useReading";
+import { READING, buildTrack, defaultMoshaf, matches } from "../lib/quran";
 import { useGetVersesQuery } from "../services/api";
 import { isActive, playTrack, togglePlay } from "../store/playerSlice";
 import { Link } from "../components/ui/Link";
@@ -96,15 +97,16 @@ const Surah = () => {
   const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
   const playing = useSelector((s) => Boolean(track) && s.player.current?.id === track.id && isActive(s.player));
 
+  const translated = !useHiddenTranslations().includes(READING.saheeh);
   const length = verses && t(verses.length % 100 >= 3 && verses.length % 100 <= 10 ? "versesFew" : "versesMany", { n: verses.length });
   useSeo(
     surah
       ? {
-          title: isArabic ? `سورة ${surah.name} مكتوبة كاملة، قراءة واستماع` : `Surah ${surah.name} (${surah.arabic}): read and listen, with translation`,
+          title: isArabic ? `سورة ${surah.name} مكتوبة كاملة، قراءة واستماع` : `Surah ${surah.name} (${surah.arabic}): read and listen${translated ? ", with translation" : ""}`,
           path: `/surah/${surah.id}`,
           description: isArabic
             ? `اقرأ سورة ${surah.name} كاملة بالرسم العثماني${length ? `، ${length}` : ""}، واستمع إليها بأصوات أشهر القرّاء مع تتبّع الآيات والتفسير الميسر.`
-            : `Read Surah ${surah.name}${length ? `, ${length},` : ""} in Arabic with the Saheeh International translation, and listen to it from well-known reciters.`,
+            : `Read Surah ${surah.name}${length ? `, ${length},` : ""} in Arabic${translated ? " with the Saheeh International translation" : ""}, and listen to it from well-known reciters.`,
           crumbs: [["/chapters", t("surahs")], [`/surah/${surah.id}`, surah.name]],
         }
       : suwar.length

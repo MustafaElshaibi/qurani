@@ -16,7 +16,7 @@ const Surahs = () => {
     title: isArabic ? "فهرس سور القرآن الكريم كاملة" : "All 114 surahs of the Qur’an",
     path: "/chapters",
     crumbs: [["/chapters", t("surahs")]],
-    description: isArabic ? "سور القرآن الكريم كلها، ١١٤ سورة، للقراءة بالرسم العثماني والاستماع بأصوات أشهر القرّاء." : "Every surah of the Qur’an, to read in Arabic with a translation and to listen to from well-known reciters.",
+    description: isArabic ? "سور القرآن الكريم كلها، ١١٤ سورة، للقراءة بالرسم العثماني والاستماع بأصوات أشهر القرّاء." : "Every surah of the Qur’an, to read in Arabic and in translation, and to listen to from well-known reciters.",
   });
   const shown = useMemo(() => {
     const latin = query.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();

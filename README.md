@@ -112,6 +112,7 @@ Keep `public/bimi-logo.svg` where it is, and don’t redirect the `vercel.app` a
 
 - **Languages** have addresses of their own: `/surah/18` in English, `/ar/surah/18` in Arabic. Someone who chose Arabic, or whose browser is in Arabic, is taken from the first to the second.
 - **Content** is fetched while the site is being built, by `scripts/content.js`. If a service is out of reach, the copy from the last build is used. With no copy either, the build stops and the live site stays as it was.
+- **Hidden translations**: if an administrator hides or shows Saheeh International, visitors see it at once, and the ready-made pages follow at the next deployment.
 - **New reciters** open as soon as mp3quran.net has them, and get a page for search at the next deployment. The Qur’an text is compared with its source each time a surah is opened, so a correction shows at once.
 - **`sitemap.xml`** is written by the build and lists every page made for search.
 - **A new page** needs a route in `src/App.jsx` and a line in `scripts/prerender.js`: with the ready-made pages if it belongs in search, otherwise under `SHELLS`. An address with neither answers “not found”.

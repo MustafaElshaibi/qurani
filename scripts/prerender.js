@@ -14,12 +14,13 @@ globalThis.Audio = class {
   addEventListener() {}
 };
 const app = await import(new URL(".server/entry-server.js", root));
-const { SITE, WELL_KNOWN, createStore, firstChoice, hasSurah, inLang, quranApi, render, textApi } = app;
+const { SITE, WELL_KNOWN, createStore, firstChoice, hasSurah, inLang, quranApi, render, siteApi, textApi } = app;
 
 if (!app.CONTACT.includes("@")) throw new Error("src/content/policy.js needs the public contact address in CONTACT.");
 
 const content = await loadContent(app);
-const { suwar, text, meanings, profiles } = content;
+const { suwar, text, meanings, profiles, hidden } = content;
+const translated = !hidden.includes(app.READING.saheeh); // an administrator can hide any translation
 const reciters = Object.fromEntries(
   LANGS.map((lang) => [lang, content.reciters[lang].filter((r) => !profiles[r.id]?.hidden).map((r) => ({ ...r, name: r.name.trim() }))]),
 );
@@ -68,7 +69,7 @@ await Promise.all([
   ...LANGS.map((lang) => write(`/data/suwar-${lang}.json`, JSON.stringify(suwar[lang]))),
   ...Object.entries(text).flatMap(([id, verses]) => [
     write(`/data/text/${id}.json`, JSON.stringify(verses)),
-    write(`/data/saheeh/${id}.json`, JSON.stringify(meanings[id])),
+    ...(translated ? [write(`/data/saheeh/${id}.json`, JSON.stringify(meanings[id]))] : []),
   ]),
 ]);
 
@@ -76,6 +77,7 @@ await Promise.all([
 const known = () => {
   const store = createStore();
   store.dispatch(quranApi.util.upsertQueryEntries(LANGS.map((arg) => ({ endpointName: "getSuwar", arg, value: suwar[arg] }))));
+  store.dispatch(siteApi.util.upsertQueryEntries([{ endpointName: "getHiddenTranslations", arg: undefined, value: hidden }]));
   return store;
 };
 const store = known();
@@ -115,7 +117,7 @@ for (const lang of LANGS) {
   for (const path of ["/live", "/privacy", "/delete-account"]) list.push({ lang, path });
   for (const { id } of suwar[lang]) {
     const who = all.filter((r) => r.moshaf.some((m) => hasSurah(m, id))).sort((a, b) => a.name.localeCompare(b.name));
-    const links = [QURAN_FONT, ...names, dataLink(`text/${id}`), ...(id === 1 ? [] : [dataLink("text/1")]), ...(lang === "ar" ? [] : [dataLink(`saheeh/${id}`)])];
+    const links = [QURAN_FONT, ...names, dataLink(`text/${id}`), ...(id === 1 ? [] : [dataLink("text/1")]), ...(lang === "ar" || !translated ? [] : [dataLink(`saheeh/${id}`)])];
     list.push({ lang, path: `/surah/${id}`, early: earlyOf(lang, who.length ? [firstChoice(who)] : [], who.length), links });
   }
   for (const r of all) list.push({ lang, path: `/reciter/${r.id}`, early: earlyOf(lang, [r]), links: names });
@@ -132,13 +134,13 @@ for (const { lang, path, early, links = [], from = store } of list) {
   await writePage(path, lang, html);
 }
 
-const hidden = (title) => `<title>${title}</title>\n    <meta name="robots" content="noindex, follow" />`;
+const outOfSearch = (title) => `<title>${title}</title>\n    <meta name="robots" content="noindex, follow" />`;
 for (const lang of LANGS) {
-  const shell = pageHtml({ lang, head: hidden(lang === "ar" ? "قرآني" : "Qurani"), built: false });
+  const shell = pageHtml({ lang, head: outOfSearch(lang === "ar" ? "قرآني" : "Qurani"), built: false });
   for (const path of SHELLS) await writePage(path, lang, shell);
   await write(lang === "ar" ? "/ar/app.html" : "/app.html", shell); // also what opens without a connection
 }
-await write("/404.html", pageHtml({ lang: "eng", head: hidden("Qurani"), built: false }));
+await write("/404.html", pageHtml({ lang: "eng", head: outOfSearch("Qurani"), built: false }));
 
 const paths = [...new Set(list.map((p) => p.path))];
 const address = (path, lang) => SITE + inLang(path, lang);

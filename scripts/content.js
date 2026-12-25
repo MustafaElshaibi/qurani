@@ -14,6 +14,7 @@ const ask = async (url, headers) => {
   for (let n = 1; ; n++) {
     try {
       const res = await fetch(url, { headers, signal: AbortSignal.timeout(60_000) });
+      if (res.status === 404) return null;
       if (!res.ok) throw Object.assign(new Error(`status ${res.status}`), { after: Number(res.headers.get("retry-after")) });
       return await res.text();
     } catch (e) {
@@ -24,10 +25,12 @@ const ask = async (url, headers) => {
 };
 
 // The newest version, or the one from an earlier build when a service is out of reach.
-const get = async (url, headers = {}) => {
+const get = async (url, headers = {}, mayMiss = false) => {
   const saved = new URL(`${createHash("sha256").update(url).digest("hex").slice(0, 24)}.json`, CACHE);
   try {
     const text = await ask(url, headers);
+    if (text === null && !mayMiss) throw new Error("status 404");
+    if (text === null) return null;
     const json = JSON.parse(text);
     await mkdir(CACHE, { recursive: true });
     await writeFile(saved, text);
@@ -50,7 +53,7 @@ const both = async (make) => Object.fromEntries(await Promise.all(LANGS.map(asyn
 export const loadContent = async ({ READING, meaningsOf, verse, restUrl, publicHeaders, reciterPhoto }) => {
   const mp3 = "https://mp3quran.net/api/v3";
   const translation = READING.saheeh.split(":")[1];
-  const [suwar, reciters, quran, sample, profiles] = await Promise.all([
+  const [suwar, reciters, quran, sample, profiles, hidden] = await Promise.all([
     both(async (lang) => (await get(`${mp3}/suwar?language=${lang}`)).suwar.map((s) => ({ ...s, name: s.name.trim() }))),
     both(async (lang) => (await get(`${mp3}/reciters?language=${lang}`)).reciters),
     // The whole text in one request, which is how Quranpedia asks for it to be fetched at build time.
@@ -59,6 +62,8 @@ export const loadContent = async ({ READING, meaningsOf, verse, restUrl, publicH
     restUrl
       ? get(`${restUrl}/reciter_profiles?select=reciter_id,photo_path,photo_focus,photo_author,photo_license,photo_license_url,photo_source,featured,hidden`, publicHeaders)
       : [],
+    // Null while the table for it has not been made yet.
+    restUrl ? get(`${restUrl}/translation_settings?select=translation_id&hidden=is.true`, publicHeaders, true) : null,
   ]);
 
   const about = sample.meta?.translations?.[0];
@@ -82,6 +87,7 @@ export const loadContent = async ({ READING, meaningsOf, verse, restUrl, publicH
     reciters,
     text,
     meanings,
+    hidden: (hidden ?? []).map((h) => `tr:${h.translation_id}`),
     profiles: Object.fromEntries(profiles.map((p) => [p.reciter_id, { ...p, photo: reciterPhoto(p.photo_path) }])),
   };
 };

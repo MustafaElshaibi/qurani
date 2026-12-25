@@ -10,7 +10,7 @@ import { WELL_KNOWN, hasSurah } from "./lib/quran";
 import { headHtml } from "./lib/seo";
 import { firstChoice } from "./hooks/useQuran";
 import { makeReady } from "./ready";
-import { meaningsOf, quranApi, textApi, verse } from "./services/api";
+import { meaningsOf, quranApi, siteApi, textApi, verse } from "./services/api";
 import { publicHeaders, reciterPhoto, restUrl } from "./services/supabase";
 import { createStore } from "./store";
 import { earlyLoaded } from "./store/earlySlice";
@@ -19,7 +19,7 @@ import { languageShown } from "./store/settingsSlice";
 export { READING } from "./lib/quran";
 export { CONTACT } from "./content/policy";
 export { SITE, inLang } from "./lib/address";
-export { WELL_KNOWN, createStore, firstChoice, hasSurah, meaningsOf, publicHeaders, quranApi, reciterPhoto, restUrl, textApi, verse };
+export { WELL_KNOWN, createStore, firstChoice, hasSurah, meaningsOf, publicHeaders, quranApi, reciterPhoto, restUrl, siteApi, textApi, verse };
 
 export const render = async (store, { path, lang, early, friday = false }) => {
   store.dispatch(languageShown(lang));
