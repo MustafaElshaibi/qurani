@@ -23,11 +23,14 @@ const put = async (name, request, response) => {
 };
 
 // Pages: the newest version when online, the saved one when not. A picture opened by its address is not a page.
+// The privacy pages carry their own text in the file, so they are not kept as the start page.
+const TEXT_PAGES = ["/privacy", "/delete-account"];
 const page = async (request) => {
   try {
     const response = await fetch(request);
     const isPage = response.headers.get("content-type")?.includes("text/html");
-    return isPage ? await put(SHELL, "/", response) : response;
+    const isText = TEXT_PAGES.includes(new URL(request.url).pathname.replace(/\/$/, ""));
+    return isPage && !isText ? await put(SHELL, "/", response) : response;
   } catch {
     return (await caches.match("/")) ?? Response.error();
   }

@@ -157,6 +157,9 @@ export const Register = () => {
         <Link to="/login" className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
           {t("signIn")}
         </Link>
+        <Link to="/privacy" className="flex min-h-11 w-fit items-center text-accent hover:underline">
+          {t("privacy")}
+        </Link>
       </p>
     </Frame>
   );

@@ -32,6 +32,9 @@ const Plan = lazy(load.plan);
 const Admin = lazy(() => import("./pages/Admin"));
 const Settings = lazy(load.settings);
 const Profile = lazy(() => import("./pages/Profile"));
+const policy = (name) => lazy(() => import("./pages/Policy").then((m) => ({ default: m[name] })));
+const Privacy = policy("Privacy");
+const DeleteAccount = policy("DeleteAccount");
 const NotFound = lazy(() => import("./pages/NotFound"));
 const account = (name) => lazy(() => import("./pages/Account").then((m) => ({ default: m[name] })));
 const Login = account("Login");
@@ -114,6 +117,8 @@ const App = () => {
               <Route path="/forget-password" element={<ForgotPassword />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/auth/confirm" element={<ConfirmAccount />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/delete-account" element={<DeleteAccount />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

@@ -372,5 +372,7 @@ export const strings = {
   crashed: ["Something stopped working on this page", "حدث خطأ في هذه الصفحة"],
   reload: ["Reload", "إعادة التحميل"],
   credits: ["Recitations from mp3quran.net. Qur’an text and translations from Quranpedia.", "التلاوات من mp3quran.net، ونص القرآن وترجماته من Quranpedia."],
+  privacy: ["Privacy policy", "سياسة الخصوصية"],
+  updatedOn: ["Updated {date}", "آخر تحديث: {date}"],
   madeBy: ["Made by Elshaibi", "من تطوير Elshaibi"],
 };

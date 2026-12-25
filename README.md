@@ -98,6 +98,10 @@ The site lives at `https://quran.elshaibi.com`. To move it, change that address 
 
 Keep `public/bimi-logo.svg` where it is, and don’t redirect the `vercel.app` address: mail services fetch the logo from there.
 
+## Privacy policy and account deletion
+
+`src/content/policy.js` holds the text of `/privacy` and `/delete-account`, for the site and the Android app, in both languages, with the public contact address. Google Play links to both pages. The build stops while the contact address is empty, and writes both pages as plain HTML too. When the site or the app starts to use data in another way, change the text and its date, and the Data safety form in Play Console.
+
 ## How it is laid out
 
 - `src/services`: the APIs, the audio element, Supabase (loaded only when needed)
