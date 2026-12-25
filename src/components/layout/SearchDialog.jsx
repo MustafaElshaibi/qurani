@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PiX } from "react-icons/pi";
 import { useReciters, useSuwar } from "../../hooks/useQuran";
+import { useHiddenTranslations } from "../../hooks/useReading";
 import { useGetAllRecitersQuery, useGetSuwarQuery, useSearchVersesQuery } from "../../services/api";
-import { latinDigits, matches, verseReference } from "../../lib/quran";
+import { READING, latinDigits, matches, verseReference } from "../../lib/quran";
 import { useT } from "../../i18n/useT";
 import Avatar from "../ui/Avatar";
 import { IconButton } from "../ui/Button";
@@ -32,6 +33,7 @@ const Search = ({ onClose }) => {
   const other = lang === "ar" ? "eng" : "ar";
   const { suwar } = useSuwar();
   const { reciters } = useReciters();
+  const showMeaning = !useHiddenTranslations().includes(READING.saheeh) && lang !== "ar";
   const { data: otherSuwar } = useGetSuwarQuery(other);
   const { data: otherReciters } = useGetAllRecitersQuery(other);
 
@@ -129,7 +131,7 @@ const Search = ({ onClose }) => {
                 <span lang="ar" dir="rtl" className="quran block truncate text-xl leading-loose [--verse-size:1.25rem]">
                   {item.verse.text}
                 </span>
-                {lang !== "ar" && (
+                {showMeaning && (
                   <span lang="en" className="line-clamp-2 text-sm text-muted">
                     {item.verse.meaning}
                   </span>

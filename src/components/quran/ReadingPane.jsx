@@ -24,7 +24,7 @@ const ReadingPane = ({ surah, track }) => {
   const dispatch = useDispatch();
   const [params] = useSearchParams();
   const { verseSize, lastRead } = useSelector((s) => s.settings);
-  const { reading, layout } = useReading();
+  const { reading, choiceHidden, layout } = useReading();
   const isCurrent = useSelector((s) => Boolean(track) && s.player.current?.id === track.id);
 
   const { data: verses, isError, refetch } = useGetVersesQuery(surah.id);
@@ -117,6 +117,14 @@ const ReadingPane = ({ surah, track }) => {
       <p className="mt-4 text-sm text-muted">
         {!isHafs ? t("notHafs") : timings ? t("followHint") : track && !timingLoading ? t("noTiming") : "\u00a0"}
       </p>
+      {layout === "verses" && choiceHidden && (
+        <p className="mt-2 text-sm">
+          {t("choiceHidden")}{" "}
+          <button type="button" onClick={() => dispatch(settingsChanged({ reading }))} className="min-h-11 font-medium underline">
+            {t("gotIt")}
+          </button>
+        </p>
+      )}
       {showMeanings && meanings.isError && (
         <p className="mt-2 text-sm text-danger">
           {t("meaningError")}{" "}
