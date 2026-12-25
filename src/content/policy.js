@@ -6,7 +6,7 @@
 // data in another way, change this page, its date and the form together.
 
 // The public address people write to about their data. The build stops while it is empty.
-export const CONTACT = "";
+export const CONTACT = "mustafa.elshaibi@elshaibi.com";
 export const UPDATED = "2026-12-25";
 
 const both = (en, ar) => [en, ar];
