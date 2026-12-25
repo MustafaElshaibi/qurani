@@ -2,1399 +2,1399 @@
 	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 	<url>
-		<loc>https://qurani-opal.vercel.app/</loc>
+		<loc>https://qurani.elshaibi.com/</loc>
 		<priority>1.0</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/chapters</loc>
+		<loc>https://qurani.elshaibi.com/chapters</loc>
 		<priority>0.8</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciters</loc>
+		<loc>https://qurani.elshaibi.com/reciters</loc>
 		<priority>0.9</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/1</loc>
+		<loc>https://qurani.elshaibi.com/surah/1</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/2</loc>
+		<loc>https://qurani.elshaibi.com/surah/2</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/3</loc>
+		<loc>https://qurani.elshaibi.com/surah/3</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/4</loc>
+		<loc>https://qurani.elshaibi.com/surah/4</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/5</loc>
+		<loc>https://qurani.elshaibi.com/surah/5</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/6</loc>
+		<loc>https://qurani.elshaibi.com/surah/6</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/7</loc>
+		<loc>https://qurani.elshaibi.com/surah/7</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/8</loc>
+		<loc>https://qurani.elshaibi.com/surah/8</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/9</loc>
+		<loc>https://qurani.elshaibi.com/surah/9</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/10</loc>
+		<loc>https://qurani.elshaibi.com/surah/10</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/11</loc>
+		<loc>https://qurani.elshaibi.com/surah/11</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/12</loc>
+		<loc>https://qurani.elshaibi.com/surah/12</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/13</loc>
+		<loc>https://qurani.elshaibi.com/surah/13</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/14</loc>
+		<loc>https://qurani.elshaibi.com/surah/14</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/15</loc>
+		<loc>https://qurani.elshaibi.com/surah/15</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/16</loc>
+		<loc>https://qurani.elshaibi.com/surah/16</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/17</loc>
+		<loc>https://qurani.elshaibi.com/surah/17</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/18</loc>
+		<loc>https://qurani.elshaibi.com/surah/18</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/19</loc>
+		<loc>https://qurani.elshaibi.com/surah/19</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/20</loc>
+		<loc>https://qurani.elshaibi.com/surah/20</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/21</loc>
+		<loc>https://qurani.elshaibi.com/surah/21</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/22</loc>
+		<loc>https://qurani.elshaibi.com/surah/22</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/23</loc>
+		<loc>https://qurani.elshaibi.com/surah/23</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/24</loc>
+		<loc>https://qurani.elshaibi.com/surah/24</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/25</loc>
+		<loc>https://qurani.elshaibi.com/surah/25</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/26</loc>
+		<loc>https://qurani.elshaibi.com/surah/26</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/27</loc>
+		<loc>https://qurani.elshaibi.com/surah/27</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/28</loc>
+		<loc>https://qurani.elshaibi.com/surah/28</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/29</loc>
+		<loc>https://qurani.elshaibi.com/surah/29</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/30</loc>
+		<loc>https://qurani.elshaibi.com/surah/30</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/31</loc>
+		<loc>https://qurani.elshaibi.com/surah/31</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/32</loc>
+		<loc>https://qurani.elshaibi.com/surah/32</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/33</loc>
+		<loc>https://qurani.elshaibi.com/surah/33</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/34</loc>
+		<loc>https://qurani.elshaibi.com/surah/34</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/35</loc>
+		<loc>https://qurani.elshaibi.com/surah/35</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/36</loc>
+		<loc>https://qurani.elshaibi.com/surah/36</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/37</loc>
+		<loc>https://qurani.elshaibi.com/surah/37</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/38</loc>
+		<loc>https://qurani.elshaibi.com/surah/38</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/39</loc>
+		<loc>https://qurani.elshaibi.com/surah/39</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/40</loc>
+		<loc>https://qurani.elshaibi.com/surah/40</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/41</loc>
+		<loc>https://qurani.elshaibi.com/surah/41</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/42</loc>
+		<loc>https://qurani.elshaibi.com/surah/42</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/43</loc>
+		<loc>https://qurani.elshaibi.com/surah/43</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/44</loc>
+		<loc>https://qurani.elshaibi.com/surah/44</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/45</loc>
+		<loc>https://qurani.elshaibi.com/surah/45</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/46</loc>
+		<loc>https://qurani.elshaibi.com/surah/46</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/47</loc>
+		<loc>https://qurani.elshaibi.com/surah/47</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/48</loc>
+		<loc>https://qurani.elshaibi.com/surah/48</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/49</loc>
+		<loc>https://qurani.elshaibi.com/surah/49</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/50</loc>
+		<loc>https://qurani.elshaibi.com/surah/50</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/51</loc>
+		<loc>https://qurani.elshaibi.com/surah/51</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/52</loc>
+		<loc>https://qurani.elshaibi.com/surah/52</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/53</loc>
+		<loc>https://qurani.elshaibi.com/surah/53</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/54</loc>
+		<loc>https://qurani.elshaibi.com/surah/54</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/55</loc>
+		<loc>https://qurani.elshaibi.com/surah/55</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/56</loc>
+		<loc>https://qurani.elshaibi.com/surah/56</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/57</loc>
+		<loc>https://qurani.elshaibi.com/surah/57</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/58</loc>
+		<loc>https://qurani.elshaibi.com/surah/58</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/59</loc>
+		<loc>https://qurani.elshaibi.com/surah/59</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/60</loc>
+		<loc>https://qurani.elshaibi.com/surah/60</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/61</loc>
+		<loc>https://qurani.elshaibi.com/surah/61</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/62</loc>
+		<loc>https://qurani.elshaibi.com/surah/62</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/63</loc>
+		<loc>https://qurani.elshaibi.com/surah/63</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/64</loc>
+		<loc>https://qurani.elshaibi.com/surah/64</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/65</loc>
+		<loc>https://qurani.elshaibi.com/surah/65</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/66</loc>
+		<loc>https://qurani.elshaibi.com/surah/66</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/67</loc>
+		<loc>https://qurani.elshaibi.com/surah/67</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/68</loc>
+		<loc>https://qurani.elshaibi.com/surah/68</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/69</loc>
+		<loc>https://qurani.elshaibi.com/surah/69</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/70</loc>
+		<loc>https://qurani.elshaibi.com/surah/70</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/71</loc>
+		<loc>https://qurani.elshaibi.com/surah/71</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/72</loc>
+		<loc>https://qurani.elshaibi.com/surah/72</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/73</loc>
+		<loc>https://qurani.elshaibi.com/surah/73</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/74</loc>
+		<loc>https://qurani.elshaibi.com/surah/74</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/75</loc>
+		<loc>https://qurani.elshaibi.com/surah/75</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/76</loc>
+		<loc>https://qurani.elshaibi.com/surah/76</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/77</loc>
+		<loc>https://qurani.elshaibi.com/surah/77</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/78</loc>
+		<loc>https://qurani.elshaibi.com/surah/78</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/79</loc>
+		<loc>https://qurani.elshaibi.com/surah/79</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/80</loc>
+		<loc>https://qurani.elshaibi.com/surah/80</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/81</loc>
+		<loc>https://qurani.elshaibi.com/surah/81</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/82</loc>
+		<loc>https://qurani.elshaibi.com/surah/82</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/83</loc>
+		<loc>https://qurani.elshaibi.com/surah/83</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/84</loc>
+		<loc>https://qurani.elshaibi.com/surah/84</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/85</loc>
+		<loc>https://qurani.elshaibi.com/surah/85</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/86</loc>
+		<loc>https://qurani.elshaibi.com/surah/86</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/87</loc>
+		<loc>https://qurani.elshaibi.com/surah/87</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/88</loc>
+		<loc>https://qurani.elshaibi.com/surah/88</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/89</loc>
+		<loc>https://qurani.elshaibi.com/surah/89</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/90</loc>
+		<loc>https://qurani.elshaibi.com/surah/90</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/91</loc>
+		<loc>https://qurani.elshaibi.com/surah/91</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/92</loc>
+		<loc>https://qurani.elshaibi.com/surah/92</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/93</loc>
+		<loc>https://qurani.elshaibi.com/surah/93</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/94</loc>
+		<loc>https://qurani.elshaibi.com/surah/94</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/95</loc>
+		<loc>https://qurani.elshaibi.com/surah/95</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/96</loc>
+		<loc>https://qurani.elshaibi.com/surah/96</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/97</loc>
+		<loc>https://qurani.elshaibi.com/surah/97</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/98</loc>
+		<loc>https://qurani.elshaibi.com/surah/98</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/99</loc>
+		<loc>https://qurani.elshaibi.com/surah/99</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/100</loc>
+		<loc>https://qurani.elshaibi.com/surah/100</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/101</loc>
+		<loc>https://qurani.elshaibi.com/surah/101</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/102</loc>
+		<loc>https://qurani.elshaibi.com/surah/102</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/103</loc>
+		<loc>https://qurani.elshaibi.com/surah/103</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/104</loc>
+		<loc>https://qurani.elshaibi.com/surah/104</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/105</loc>
+		<loc>https://qurani.elshaibi.com/surah/105</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/106</loc>
+		<loc>https://qurani.elshaibi.com/surah/106</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/107</loc>
+		<loc>https://qurani.elshaibi.com/surah/107</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/108</loc>
+		<loc>https://qurani.elshaibi.com/surah/108</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/109</loc>
+		<loc>https://qurani.elshaibi.com/surah/109</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/110</loc>
+		<loc>https://qurani.elshaibi.com/surah/110</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/111</loc>
+		<loc>https://qurani.elshaibi.com/surah/111</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/112</loc>
+		<loc>https://qurani.elshaibi.com/surah/112</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/113</loc>
+		<loc>https://qurani.elshaibi.com/surah/113</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/surah/114</loc>
+		<loc>https://qurani.elshaibi.com/surah/114</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/1</loc>
+		<loc>https://qurani.elshaibi.com/reciter/1</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/10</loc>
+		<loc>https://qurani.elshaibi.com/reciter/10</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/100</loc>
+		<loc>https://qurani.elshaibi.com/reciter/100</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/101</loc>
+		<loc>https://qurani.elshaibi.com/reciter/101</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/102</loc>
+		<loc>https://qurani.elshaibi.com/reciter/102</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/104</loc>
+		<loc>https://qurani.elshaibi.com/reciter/104</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/105</loc>
+		<loc>https://qurani.elshaibi.com/reciter/105</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/106</loc>
+		<loc>https://qurani.elshaibi.com/reciter/106</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/107</loc>
+		<loc>https://qurani.elshaibi.com/reciter/107</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/108</loc>
+		<loc>https://qurani.elshaibi.com/reciter/108</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/109</loc>
+		<loc>https://qurani.elshaibi.com/reciter/109</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/11</loc>
+		<loc>https://qurani.elshaibi.com/reciter/11</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/110</loc>
+		<loc>https://qurani.elshaibi.com/reciter/110</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/111</loc>
+		<loc>https://qurani.elshaibi.com/reciter/111</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/112</loc>
+		<loc>https://qurani.elshaibi.com/reciter/112</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/115</loc>
+		<loc>https://qurani.elshaibi.com/reciter/115</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/116</loc>
+		<loc>https://qurani.elshaibi.com/reciter/116</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/118</loc>
+		<loc>https://qurani.elshaibi.com/reciter/118</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/12</loc>
+		<loc>https://qurani.elshaibi.com/reciter/12</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/121</loc>
+		<loc>https://qurani.elshaibi.com/reciter/121</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/123</loc>
+		<loc>https://qurani.elshaibi.com/reciter/123</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/125</loc>
+		<loc>https://qurani.elshaibi.com/reciter/125</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/126</loc>
+		<loc>https://qurani.elshaibi.com/reciter/126</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/127</loc>
+		<loc>https://qurani.elshaibi.com/reciter/127</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/128</loc>
+		<loc>https://qurani.elshaibi.com/reciter/128</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/129</loc>
+		<loc>https://qurani.elshaibi.com/reciter/129</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/13</loc>
+		<loc>https://qurani.elshaibi.com/reciter/13</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/134</loc>
+		<loc>https://qurani.elshaibi.com/reciter/134</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/135</loc>
+		<loc>https://qurani.elshaibi.com/reciter/135</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/136</loc>
+		<loc>https://qurani.elshaibi.com/reciter/136</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/137</loc>
+		<loc>https://qurani.elshaibi.com/reciter/137</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/138</loc>
+		<loc>https://qurani.elshaibi.com/reciter/138</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/139</loc>
+		<loc>https://qurani.elshaibi.com/reciter/139</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/14</loc>
+		<loc>https://qurani.elshaibi.com/reciter/14</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/149</loc>
+		<loc>https://qurani.elshaibi.com/reciter/149</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/15</loc>
+		<loc>https://qurani.elshaibi.com/reciter/15</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/150</loc>
+		<loc>https://qurani.elshaibi.com/reciter/150</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/151</loc>
+		<loc>https://qurani.elshaibi.com/reciter/151</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/152</loc>
+		<loc>https://qurani.elshaibi.com/reciter/152</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/153</loc>
+		<loc>https://qurani.elshaibi.com/reciter/153</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/154</loc>
+		<loc>https://qurani.elshaibi.com/reciter/154</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/159</loc>
+		<loc>https://qurani.elshaibi.com/reciter/159</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/16</loc>
+		<loc>https://qurani.elshaibi.com/reciter/16</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/160</loc>
+		<loc>https://qurani.elshaibi.com/reciter/160</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/161</loc>
+		<loc>https://qurani.elshaibi.com/reciter/161</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/162</loc>
+		<loc>https://qurani.elshaibi.com/reciter/162</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/163</loc>
+		<loc>https://qurani.elshaibi.com/reciter/163</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/164</loc>
+		<loc>https://qurani.elshaibi.com/reciter/164</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/165</loc>
+		<loc>https://qurani.elshaibi.com/reciter/165</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/166</loc>
+		<loc>https://qurani.elshaibi.com/reciter/166</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/167</loc>
+		<loc>https://qurani.elshaibi.com/reciter/167</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/17</loc>
+		<loc>https://qurani.elshaibi.com/reciter/17</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/178</loc>
+		<loc>https://qurani.elshaibi.com/reciter/178</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/18</loc>
+		<loc>https://qurani.elshaibi.com/reciter/18</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/181</loc>
+		<loc>https://qurani.elshaibi.com/reciter/181</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/183</loc>
+		<loc>https://qurani.elshaibi.com/reciter/183</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/184</loc>
+		<loc>https://qurani.elshaibi.com/reciter/184</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/185</loc>
+		<loc>https://qurani.elshaibi.com/reciter/185</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/187</loc>
+		<loc>https://qurani.elshaibi.com/reciter/187</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/188</loc>
+		<loc>https://qurani.elshaibi.com/reciter/188</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/189</loc>
+		<loc>https://qurani.elshaibi.com/reciter/189</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/19</loc>
+		<loc>https://qurani.elshaibi.com/reciter/19</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/190</loc>
+		<loc>https://qurani.elshaibi.com/reciter/190</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/191</loc>
+		<loc>https://qurani.elshaibi.com/reciter/191</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/192</loc>
+		<loc>https://qurani.elshaibi.com/reciter/192</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/193</loc>
+		<loc>https://qurani.elshaibi.com/reciter/193</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/194</loc>
+		<loc>https://qurani.elshaibi.com/reciter/194</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/197</loc>
+		<loc>https://qurani.elshaibi.com/reciter/197</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/198</loc>
+		<loc>https://qurani.elshaibi.com/reciter/198</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/2</loc>
+		<loc>https://qurani.elshaibi.com/reciter/2</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/20</loc>
+		<loc>https://qurani.elshaibi.com/reciter/20</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/201</loc>
+		<loc>https://qurani.elshaibi.com/reciter/201</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/202</loc>
+		<loc>https://qurani.elshaibi.com/reciter/202</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/203</loc>
+		<loc>https://qurani.elshaibi.com/reciter/203</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/204</loc>
+		<loc>https://qurani.elshaibi.com/reciter/204</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/205</loc>
+		<loc>https://qurani.elshaibi.com/reciter/205</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/206</loc>
+		<loc>https://qurani.elshaibi.com/reciter/206</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/207</loc>
+		<loc>https://qurani.elshaibi.com/reciter/207</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/208</loc>
+		<loc>https://qurani.elshaibi.com/reciter/208</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/209</loc>
+		<loc>https://qurani.elshaibi.com/reciter/209</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/211</loc>
+		<loc>https://qurani.elshaibi.com/reciter/211</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21181</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21181</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21182</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21182</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21183</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21183</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21184</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21184</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21185</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21185</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/21186</loc>
+		<loc>https://qurani.elshaibi.com/reciter/21186</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/212</loc>
+		<loc>https://qurani.elshaibi.com/reciter/212</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/216</loc>
+		<loc>https://qurani.elshaibi.com/reciter/216</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/217</loc>
+		<loc>https://qurani.elshaibi.com/reciter/217</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/218</loc>
+		<loc>https://qurani.elshaibi.com/reciter/218</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/219</loc>
+		<loc>https://qurani.elshaibi.com/reciter/219</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/22</loc>
+		<loc>https://qurani.elshaibi.com/reciter/22</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/221</loc>
+		<loc>https://qurani.elshaibi.com/reciter/221</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/225</loc>
+		<loc>https://qurani.elshaibi.com/reciter/225</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/226</loc>
+		<loc>https://qurani.elshaibi.com/reciter/226</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/227</loc>
+		<loc>https://qurani.elshaibi.com/reciter/227</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/228</loc>
+		<loc>https://qurani.elshaibi.com/reciter/228</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/229</loc>
+		<loc>https://qurani.elshaibi.com/reciter/229</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/23</loc>
+		<loc>https://qurani.elshaibi.com/reciter/23</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/230</loc>
+		<loc>https://qurani.elshaibi.com/reciter/230</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/231</loc>
+		<loc>https://qurani.elshaibi.com/reciter/231</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/236</loc>
+		<loc>https://qurani.elshaibi.com/reciter/236</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/237</loc>
+		<loc>https://qurani.elshaibi.com/reciter/237</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/24</loc>
+		<loc>https://qurani.elshaibi.com/reciter/24</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/240</loc>
+		<loc>https://qurani.elshaibi.com/reciter/240</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/241</loc>
+		<loc>https://qurani.elshaibi.com/reciter/241</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/243</loc>
+		<loc>https://qurani.elshaibi.com/reciter/243</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/244</loc>
+		<loc>https://qurani.elshaibi.com/reciter/244</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/245</loc>
+		<loc>https://qurani.elshaibi.com/reciter/245</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/246</loc>
+		<loc>https://qurani.elshaibi.com/reciter/246</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/247</loc>
+		<loc>https://qurani.elshaibi.com/reciter/247</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/248</loc>
+		<loc>https://qurani.elshaibi.com/reciter/248</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/25</loc>
+		<loc>https://qurani.elshaibi.com/reciter/25</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/250</loc>
+		<loc>https://qurani.elshaibi.com/reciter/250</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/251</loc>
+		<loc>https://qurani.elshaibi.com/reciter/251</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/252</loc>
+		<loc>https://qurani.elshaibi.com/reciter/252</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/253</loc>
+		<loc>https://qurani.elshaibi.com/reciter/253</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/254</loc>
+		<loc>https://qurani.elshaibi.com/reciter/254</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/255</loc>
+		<loc>https://qurani.elshaibi.com/reciter/255</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/256</loc>
+		<loc>https://qurani.elshaibi.com/reciter/256</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/257</loc>
+		<loc>https://qurani.elshaibi.com/reciter/257</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/259</loc>
+		<loc>https://qurani.elshaibi.com/reciter/259</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/26</loc>
+		<loc>https://qurani.elshaibi.com/reciter/26</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/260</loc>
+		<loc>https://qurani.elshaibi.com/reciter/260</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/263</loc>
+		<loc>https://qurani.elshaibi.com/reciter/263</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/264</loc>
+		<loc>https://qurani.elshaibi.com/reciter/264</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/265</loc>
+		<loc>https://qurani.elshaibi.com/reciter/265</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/267</loc>
+		<loc>https://qurani.elshaibi.com/reciter/267</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/268</loc>
+		<loc>https://qurani.elshaibi.com/reciter/268</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/27</loc>
+		<loc>https://qurani.elshaibi.com/reciter/27</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/271</loc>
+		<loc>https://qurani.elshaibi.com/reciter/271</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/272</loc>
+		<loc>https://qurani.elshaibi.com/reciter/272</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/273</loc>
+		<loc>https://qurani.elshaibi.com/reciter/273</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/274</loc>
+		<loc>https://qurani.elshaibi.com/reciter/274</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/275</loc>
+		<loc>https://qurani.elshaibi.com/reciter/275</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/277</loc>
+		<loc>https://qurani.elshaibi.com/reciter/277</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/278</loc>
+		<loc>https://qurani.elshaibi.com/reciter/278</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/279</loc>
+		<loc>https://qurani.elshaibi.com/reciter/279</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/28</loc>
+		<loc>https://qurani.elshaibi.com/reciter/28</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/280</loc>
+		<loc>https://qurani.elshaibi.com/reciter/280</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/281</loc>
+		<loc>https://qurani.elshaibi.com/reciter/281</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/282</loc>
+		<loc>https://qurani.elshaibi.com/reciter/282</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/283</loc>
+		<loc>https://qurani.elshaibi.com/reciter/283</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/284</loc>
+		<loc>https://qurani.elshaibi.com/reciter/284</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/285</loc>
+		<loc>https://qurani.elshaibi.com/reciter/285</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/286</loc>
+		<loc>https://qurani.elshaibi.com/reciter/286</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/287</loc>
+		<loc>https://qurani.elshaibi.com/reciter/287</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/288</loc>
+		<loc>https://qurani.elshaibi.com/reciter/288</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/289</loc>
+		<loc>https://qurani.elshaibi.com/reciter/289</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/29</loc>
+		<loc>https://qurani.elshaibi.com/reciter/29</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/290</loc>
+		<loc>https://qurani.elshaibi.com/reciter/290</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/3</loc>
+		<loc>https://qurani.elshaibi.com/reciter/3</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/30</loc>
+		<loc>https://qurani.elshaibi.com/reciter/30</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/300</loc>
+		<loc>https://qurani.elshaibi.com/reciter/300</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/301</loc>
+		<loc>https://qurani.elshaibi.com/reciter/301</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/302</loc>
+		<loc>https://qurani.elshaibi.com/reciter/302</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/303</loc>
+		<loc>https://qurani.elshaibi.com/reciter/303</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/304</loc>
+		<loc>https://qurani.elshaibi.com/reciter/304</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/305</loc>
+		<loc>https://qurani.elshaibi.com/reciter/305</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/306</loc>
+		<loc>https://qurani.elshaibi.com/reciter/306</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/307</loc>
+		<loc>https://qurani.elshaibi.com/reciter/307</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/31</loc>
+		<loc>https://qurani.elshaibi.com/reciter/31</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/32</loc>
+		<loc>https://qurani.elshaibi.com/reciter/32</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/33</loc>
+		<loc>https://qurani.elshaibi.com/reciter/33</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/34</loc>
+		<loc>https://qurani.elshaibi.com/reciter/34</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/35</loc>
+		<loc>https://qurani.elshaibi.com/reciter/35</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/36</loc>
+		<loc>https://qurani.elshaibi.com/reciter/36</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/37</loc>
+		<loc>https://qurani.elshaibi.com/reciter/37</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/38</loc>
+		<loc>https://qurani.elshaibi.com/reciter/38</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/39</loc>
+		<loc>https://qurani.elshaibi.com/reciter/39</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/4</loc>
+		<loc>https://qurani.elshaibi.com/reciter/4</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/40</loc>
+		<loc>https://qurani.elshaibi.com/reciter/40</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/41</loc>
+		<loc>https://qurani.elshaibi.com/reciter/41</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/42</loc>
+		<loc>https://qurani.elshaibi.com/reciter/42</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/43</loc>
+		<loc>https://qurani.elshaibi.com/reciter/43</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/44</loc>
+		<loc>https://qurani.elshaibi.com/reciter/44</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/46</loc>
+		<loc>https://qurani.elshaibi.com/reciter/46</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/47</loc>
+		<loc>https://qurani.elshaibi.com/reciter/47</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/48</loc>
+		<loc>https://qurani.elshaibi.com/reciter/48</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/49</loc>
+		<loc>https://qurani.elshaibi.com/reciter/49</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/5</loc>
+		<loc>https://qurani.elshaibi.com/reciter/5</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/50</loc>
+		<loc>https://qurani.elshaibi.com/reciter/50</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/51</loc>
+		<loc>https://qurani.elshaibi.com/reciter/51</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/54</loc>
+		<loc>https://qurani.elshaibi.com/reciter/54</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/55</loc>
+		<loc>https://qurani.elshaibi.com/reciter/55</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/56</loc>
+		<loc>https://qurani.elshaibi.com/reciter/56</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/57</loc>
+		<loc>https://qurani.elshaibi.com/reciter/57</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/58</loc>
+		<loc>https://qurani.elshaibi.com/reciter/58</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/59</loc>
+		<loc>https://qurani.elshaibi.com/reciter/59</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/6</loc>
+		<loc>https://qurani.elshaibi.com/reciter/6</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/60</loc>
+		<loc>https://qurani.elshaibi.com/reciter/60</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/61</loc>
+		<loc>https://qurani.elshaibi.com/reciter/61</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/62</loc>
+		<loc>https://qurani.elshaibi.com/reciter/62</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/63</loc>
+		<loc>https://qurani.elshaibi.com/reciter/63</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/64</loc>
+		<loc>https://qurani.elshaibi.com/reciter/64</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/66</loc>
+		<loc>https://qurani.elshaibi.com/reciter/66</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/67</loc>
+		<loc>https://qurani.elshaibi.com/reciter/67</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/68</loc>
+		<loc>https://qurani.elshaibi.com/reciter/68</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/69</loc>
+		<loc>https://qurani.elshaibi.com/reciter/69</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/7</loc>
+		<loc>https://qurani.elshaibi.com/reciter/7</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/70</loc>
+		<loc>https://qurani.elshaibi.com/reciter/70</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/71</loc>
+		<loc>https://qurani.elshaibi.com/reciter/71</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/72</loc>
+		<loc>https://qurani.elshaibi.com/reciter/72</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/73</loc>
+		<loc>https://qurani.elshaibi.com/reciter/73</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/74</loc>
+		<loc>https://qurani.elshaibi.com/reciter/74</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/76</loc>
+		<loc>https://qurani.elshaibi.com/reciter/76</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/77</loc>
+		<loc>https://qurani.elshaibi.com/reciter/77</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/78</loc>
+		<loc>https://qurani.elshaibi.com/reciter/78</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/79</loc>
+		<loc>https://qurani.elshaibi.com/reciter/79</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/8</loc>
+		<loc>https://qurani.elshaibi.com/reciter/8</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/80</loc>
+		<loc>https://qurani.elshaibi.com/reciter/80</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/81</loc>
+		<loc>https://qurani.elshaibi.com/reciter/81</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/82</loc>
+		<loc>https://qurani.elshaibi.com/reciter/82</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/83</loc>
+		<loc>https://qurani.elshaibi.com/reciter/83</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/84</loc>
+		<loc>https://qurani.elshaibi.com/reciter/84</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/85</loc>
+		<loc>https://qurani.elshaibi.com/reciter/85</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/86</loc>
+		<loc>https://qurani.elshaibi.com/reciter/86</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/87</loc>
+		<loc>https://qurani.elshaibi.com/reciter/87</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/88</loc>
+		<loc>https://qurani.elshaibi.com/reciter/88</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/89</loc>
+		<loc>https://qurani.elshaibi.com/reciter/89</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/9</loc>
+		<loc>https://qurani.elshaibi.com/reciter/9</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/90</loc>
+		<loc>https://qurani.elshaibi.com/reciter/90</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/91</loc>
+		<loc>https://qurani.elshaibi.com/reciter/91</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/92</loc>
+		<loc>https://qurani.elshaibi.com/reciter/92</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/93</loc>
+		<loc>https://qurani.elshaibi.com/reciter/93</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/94</loc>
+		<loc>https://qurani.elshaibi.com/reciter/94</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/95</loc>
+		<loc>https://qurani.elshaibi.com/reciter/95</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/96</loc>
+		<loc>https://qurani.elshaibi.com/reciter/96</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/97</loc>
+		<loc>https://qurani.elshaibi.com/reciter/97</loc>
 		<priority>0.6</priority>
 	</url>
 	<url>
-		<loc>https://qurani-opal.vercel.app/reciter/98</loc>
+		<loc>https://qurani.elshaibi.com/reciter/98</loc>
 		<priority>0.6</priority>
 	</url>
 </urlset>
