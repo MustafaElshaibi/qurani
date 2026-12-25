@@ -47,7 +47,7 @@ Keys that start with `VITE_` end up in the browser. Use only the Supabase **publ
 These run on [Supabase](https://supabase.com). Without the two settings the site hides them and keeps everything on the device.
 
 1. Create a project, then apply `supabase/migrations` and deploy both functions in `supabase/functions` (`supabase link`, `supabase db push`, `supabase functions deploy`).
-2. Put the project address and the publishable key in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+2. Put the project address and the publishable key in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. In Vercel, tick **Production** for both under **Settings → Environment Variables**, then redeploy, or accounts stay hidden on the live site.
 3. In **Authentication → URL Configuration**, set the site’s address (`https://qurani.elshaibi.com`) as the Site URL. Under Redirect URLs, allow it with `/**` after it, and do the same for any test address.
 4. Set up mail with [Brevo](https://www.brevo.com), as below. Supabase’s own mail reaches only the project’s team, so visitors would get no confirmation or password mail.
 5. Sign up, then make yourself the first administrator in the SQL editor:

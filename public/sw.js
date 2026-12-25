@@ -22,10 +22,12 @@ const put = async (name, request, response) => {
   return response;
 };
 
-// Pages: the newest version when online, the saved one when not.
+// Pages: the newest version when online, the saved one when not. A picture opened by its address is not a page.
 const page = async (request) => {
   try {
-    return await put(SHELL, "/", await fetch(request));
+    const response = await fetch(request);
+    const isPage = response.headers.get("content-type")?.includes("text/html");
+    return isPage ? await put(SHELL, "/", response) : response;
   } catch {
     return (await caches.match("/")) ?? Response.error();
   }
